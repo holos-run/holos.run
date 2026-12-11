@@ -180,6 +180,9 @@ module:
     - source: pages
       target: content
       files: ["! **/examples/**"]
+    # The docsite contract (docs/contract.md), at /docs/contract/.
+    - source: ../docs
+      target: content/docs
     # The capability snapshot exported from holos-run/distro
     # (README.md, Capabilities).
     - source: data

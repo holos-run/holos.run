@@ -1,6 +1,6 @@
-{{/* Links to the page's source on GitHub. A page made by cmd/site-content
-     names its source in repo_source; Docsy's own links would point at the
-     generated file under site/content/. */ -}}
+{{/* Links to the page's source on GitHub. A generated page names its
+     source in repo_source; Docsy's own links would point at the generated
+     file under site/content/. */ -}}
 {{ $repo := site.Params.github_repo -}}
 {{ $branch := site.Params.github_branch | default "main" -}}
 {{ with .Params.repo_source -}}

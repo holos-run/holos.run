@@ -44,6 +44,12 @@ release at `/docs/<source>/`. Until a source publishes, its pages are not on
 the site, and `testdata/pending-urls.txt` lists the known URLs that wait for
 them (URL check, below).
 
+A source publishes by the docsite contract, `docs/contract.md` at the
+repository root, which `hugo.yaml` mounts at `/docs/contract/`. The Go
+module in `tools/` holds the code that applies it: package `docsite` finds
+and transforms the pages of a source, and the `docsite` command checks a
+source (`docsite check`) and makes CRD reference pages (`docsite crd`).
+
 The layouts that serve the holos docs read `/docs/holos/<version>/`:
 
 - `params.cli_versions` lists the versions, current first.
