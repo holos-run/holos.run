@@ -2,7 +2,7 @@
 description: An Istio and Envoy external authorizer that puts an OIDC login in front of Kubernetes API servers with impersonation.
 linkTitle: Authenticator
 source_path: docs/_index.md
-source_ref: v0.24.0
+source_ref: v0.24.1
 source_repo: holos-run/authenticator
 title: holos-authenticator
 ---
@@ -25,7 +25,7 @@ These pages are the docs of its latest release. The source is
 | --- | --- |
 | Image | `ghcr.io/holos-run/holos-authenticator` |
 | Releases | tags `vX.Y.Z`, images `ghcr.io/holos-run/holos-authenticator:vX.Y.Z` |
-| Manifests | [`config/crd`](https://github.com/holos-run/authenticator/tree/v0.24.0/config/crd) and [`config/deploy`](https://github.com/holos-run/authenticator/tree/v0.24.0/config/deploy), kustomize bases |
+| Manifests | [`config/crd`](https://github.com/holos-run/authenticator/tree/v0.24.1/config/crd) and [`config/deploy`](https://github.com/holos-run/authenticator/tree/v0.24.1/config/deploy), kustomize bases |
 
 Every release image is multi-arch, for linux/amd64 and linux/arm64, and
 carries a build provenance attestation. Check it with:

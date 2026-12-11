@@ -1,7 +1,7 @@
 ---
 description: The reference of each custom resource, made from its CustomResourceDefinition.
 source_path: docs/api/_index.md
-source_ref: v0.33.0
+source_ref: v0.33.1
 source_repo: holos-run/controller
 title: Custom resources
 ---
