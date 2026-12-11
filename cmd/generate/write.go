@@ -12,6 +12,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/holos-run/holos.run/internal/pins"
 	"github.com/holos-run/holos.run/tools/docsite"
 )
 
@@ -24,7 +25,7 @@ type output struct {
 
 // generate writes the files source s publishes into out, the content
 // directory, and returns how many it wrote.
-func generate(s source, base, out, pages string) (int, error) {
+func generate(s pins.Source, base, out, pages string) (int, error) {
 	tmp, err := os.MkdirTemp("", "generate-"+s.Name+"-")
 	if err != nil {
 		return 0, err
@@ -37,7 +38,7 @@ func generate(s source, base, out, pages string) (int, error) {
 
 	src := docsite.Source{Root: root, GitHub: s.Repo, Ref: s.Tag}
 	for _, d := range s.Docs {
-		src.Dirs = append(src.Dirs, docsite.Dir{Path: d.Path, SitePath: s.sitePath(d)})
+		src.Dirs = append(src.Dirs, docsite.Dir{Path: d.Path, SitePath: s.SitePath(d)})
 	}
 	res, err := docsite.Build(src)
 	if err != nil {
@@ -76,7 +77,7 @@ func generate(s source, base, out, pages string) (int, error) {
 // source front matter to each page. It fails when a capability page of s
 // would take the place of a page in pages, the company pages, or of a
 // capability page in out that s did not write.
-func plan(s source, files []docsite.File, out, pages string) ([]output, error) {
+func plan(s pins.Source, files []docsite.File, out, pages string) ([]output, error) {
 	subs := map[string]string{}
 	for _, d := range s.Docs {
 		subs[d.Path] = d.Sub
@@ -102,7 +103,7 @@ func plan(s source, files []docsite.File, out, pages string) ([]output, error) {
 				return nil, fmt.Errorf("%s: %w", f.Source, err)
 			}
 		} else {
-			sitePath := s.sitePath(docs{Path: f.Dir, Sub: sub})
+			sitePath := s.SitePath(pins.Docs{Path: f.Dir, Sub: sub})
 			if want := siteURL(sitePath, f.Path, f.Page); want != f.URL {
 				return nil, fmt.Errorf("%s: written to %s, Hugo serves it at %s, but docsite says %s", f.Source, f.Path, want, f.URL)
 			}
@@ -189,7 +190,7 @@ func siteURL(sitePath, p string, page bool) string {
 
 // withSource returns the page f with source_repo, source_ref and
 // source_path added to its front matter.
-func withSource(f docsite.File, s source) ([]byte, error) {
+func withSource(f docsite.File, s pins.Source) ([]byte, error) {
 	_, rest, err := splitFrontMatter(f.Content)
 	if err != nil {
 		return nil, err
@@ -267,7 +268,7 @@ func removeSource(out, name, repo string) error {
 }
 
 // prune removes what a source no longer pinned wrote to out.
-func prune(out string, srcs []source) error {
+func prune(out string, srcs []pins.Source) error {
 	names := map[string]bool{}
 	repos := map[string]bool{}
 	for _, s := range srcs {

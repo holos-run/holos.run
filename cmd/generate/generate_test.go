@@ -11,6 +11,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/holos-run/holos.run/internal/pins"
 )
 
 // isolateGit keeps the git of the person running the tests out of them,
@@ -86,7 +88,7 @@ func (f *fixture) release(tag string, files map[string]string) string {
 }
 
 // writePins writes a pins file of srcs and returns its path.
-func writePins(t *testing.T, srcs ...source) string {
+func writePins(t *testing.T, srcs ...pins.Source) string {
 	t.Helper()
 	var b strings.Builder
 	b.WriteString("package sources\n\nsources: {\n")
@@ -190,8 +192,8 @@ var others = map[string]string{
 	"capabilities/local.md":   "---\ntitle: Local\n---\n",
 }
 
-func widgets(commit, tag string) source {
-	return source{Name: "widgets", Repo: "acme/widgets", Tag: tag, Commit: commit, Docs: []docs{{Path: "docs"}}}
+func widgets(commit, tag string) pins.Source {
+	return pins.Source{Name: "widgets", Repo: "acme/widgets", Tag: tag, Commit: commit, Docs: []pins.Docs{{Path: "docs"}}}
 }
 
 func TestGenerate(t *testing.T) {
@@ -322,7 +324,7 @@ func TestGenerateFails(t *testing.T) {
 
 	tests := []struct {
 		name  string
-		src   source
+		src   pins.Source
 		out   map[string]string // more files in the content directory
 		pages map[string]string // the company pages
 		want  []string
@@ -347,7 +349,7 @@ func TestGenerateFails(t *testing.T) {
 		},
 		{
 			name: "page sets its URL",
-			src:  source{Name: "moved", Repo: "acme/moved", Tag: "v1.0.0", Commit: movedCommit, Docs: []docs{{Path: "docs"}}},
+			src:  pins.Source{Name: "moved", Repo: "acme/moved", Tag: "v1.0.0", Commit: movedCommit, Docs: []pins.Docs{{Path: "docs"}}},
 			want: []string{"docs/setup.md:3: url is not allowed"},
 		},
 		{
@@ -362,12 +364,12 @@ func TestGenerateFails(t *testing.T) {
 		},
 		{
 			name: "problems",
-			src:  source{Name: "broken", Repo: "acme/broken", Tag: "v1.0.0", Commit: badCommit, Docs: []docs{{Path: "docs"}}},
+			src:  pins.Source{Name: "broken", Repo: "acme/broken", Tag: "v1.0.0", Commit: badCommit, Docs: []pins.Docs{{Path: "docs"}}},
 			want: []string{"breaks the docsite contract", "docs/guide.md:3:", "missing.md", "docs/capabilities/identity.md", "Proof"},
 		},
 		{
 			name: "missing docs directory",
-			src:  source{Name: "widgets", Repo: "acme/widgets", Tag: "v1.0.0", Commit: goodCommit, Docs: []docs{{Path: "doc/hugo"}}},
+			src:  pins.Source{Name: "widgets", Repo: "acme/widgets", Tag: "v1.0.0", Commit: goodCommit, Docs: []pins.Docs{{Path: "doc/hugo"}}},
 			want: []string{"doc/hugo"},
 		},
 	}
@@ -393,140 +395,6 @@ func TestGenerateFails(t *testing.T) {
 				t.Error("a failed run changed the output")
 			}
 		})
-	}
-}
-
-func TestLoadPins(t *testing.T) {
-	const commit = "0123456789abcdef0123456789abcdef01234567"
-	tests := []struct {
-		name string
-		pins string
-		want []source
-		err  string
-	}{
-		{
-			name: "empty",
-			pins: "package sources\n\nsources: {}\n",
-		},
-		{
-			name: "two sources",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}]}
-sources: holos: {repo: "holos-run/holos", tag: "v0.108.1", commit: "` + commit + `", docs: [{path: "doc/hugo"}, {path: "docs", sub: "dev"}]}
-`,
-			want: []source{
-				{Name: "distro", Repo: "holos-run/distro", Tag: "v1.2.3", Commit: commit, Docs: []docs{{Path: "docs"}}},
-				{Name: "holos", Repo: "holos-run/holos", Tag: "v0.108.1", Commit: commit, Docs: []docs{{Path: "doc/hugo"}, {Path: "docs", Sub: "dev"}}},
-			},
-		},
-		{
-			name: "prerelease",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3-rc.1", commit: "` + commit + `", docs: [{path: "docs"}]}
-`,
-			err: "tag",
-		},
-		{
-			name: "short commit",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3", commit: "0123abc", docs: [{path: "docs"}]}
-`,
-			err: "commit",
-		},
-		{
-			name: "no docs",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3", commit: "` + commit + `", docs: []}
-`,
-			err: "docs",
-		},
-		{
-			name: "docs path leaves the repository",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "../docs"}]}
-`,
-			err: "path",
-		},
-		{
-			name: "two docs directories at one path",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}, {path: "doc"}]}
-`,
-			err: "/docs/distro/",
-		},
-		{
-			name: "two sources pin one repository",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}]}
-sources: distro2: {repo: "holos-run/distro", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}]}
-`,
-			err: "both pin holos-run/distro",
-		},
-		{
-			name: "name of a company page",
-			pins: `package sources
-sources: contract: {repo: "holos-run/contract", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}]}
-`,
-			err: "contract",
-		},
-		{
-			name: "repo with dots",
-			pins: `package sources
-sources: distro: {repo: "holos-run/..", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}]}
-`,
-			err: "repo",
-		},
-		{
-			name: "repo with a path",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro/../x", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}]}
-`,
-			err: "repo",
-		},
-		{
-			name: "repo with dots inside",
-			pins: `package sources
-sources: distro: {repo: "holos-run/a..b", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}]}
-`,
-			err: "repo",
-		},
-		{
-			name: "unknown field",
-			pins: `package sources
-sources: distro: {repo: "holos-run/distro", tag: "v1.2.3", commit: "` + commit + `", docs: [{path: "docs"}], branch: "main"}
-`,
-			err: "branch",
-		},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			p := filepath.Join(t.TempDir(), "sources.cue")
-			if err := os.WriteFile(p, []byte(tt.pins), 0o644); err != nil {
-				t.Fatal(err)
-			}
-			got, err := loadPins(p)
-			if tt.err != "" {
-				if err == nil || !strings.Contains(err.Error(), tt.err) {
-					t.Fatalf("err = %v, want one naming %q", err, tt.err)
-				}
-				return
-			}
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !slices.EqualFunc(got, tt.want, func(a, b source) bool {
-				return a.Name == b.Name && a.Repo == b.Repo && a.Tag == b.Tag && a.Commit == b.Commit && slices.Equal(a.Docs, b.Docs)
-			}) {
-				t.Errorf("got %+v, want %+v", got, tt.want)
-			}
-		})
-	}
-}
-
-// The pins file of the repository loads.
-func TestRepositoryPins(t *testing.T) {
-	if _, err := loadPins("../../sources.cue"); err != nil {
-		t.Fatal(err)
 	}
 }
 
