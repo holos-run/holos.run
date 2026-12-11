@@ -14,7 +14,7 @@ Post-quantum cryptography and agentic AI reach every enterprise through its
 vendors, and the vendors ship faster than most platforms can take a change.
 No single vendor can integrate the whole platform: each ships one piece, and
 none can manage every platform its customers run. Today every customer does
-that integration for itself, again on every upgrade.
+that integration for itself, on every upgrade.
 
 ## What Holos is
 
@@ -33,7 +33,7 @@ distributes is trusted as a result.
 
 The capabilities are integrated, so they change together. When a need
 arrives, such as post-quantum encryption, Holos distributes the change once,
-integrated with every vendor's work. Each name links to its page.
+integrated with every vendor's work.
 
 {{< capabilities compact="true" >}}
 
@@ -57,15 +57,13 @@ commitment on vendors that deliver new capabilities. A vendor targets Holos
 once, and delivers its control plane in any cloud with a committed spend
 program.
 
-**For infrastructure investors.** The same integrated platform runs on the
-buyer's own hardware, in a private cloud or at the edge. The hardware is
-ready before the software that runs on it is integrated; Holos closes that
-gap, and every platform Holos ships puts the infrastructure under it to work.
+**For infrastructure investors.** The same platform runs on the buyer's own
+hardware, in a private cloud or at the edge, and every platform Holos ships
+puts the infrastructure under it to work.
 
 ## Next step: a discussion
 
 Holos Distributes, Inc. is seeking investment, to bolster the security of the
-distribution and to secure the company's future.
-
-1. The executive deck: [holos.run/briefing](/briefing/)
-2. Start the discussion with Jeff McCune: [{{< param booking_url >}}]({{< param booking_url >}})
+distribution and to secure the company's future. See the
+[executive deck](/briefing/), and start the discussion with Jeff McCune at
+[{{< param booking_url >}}]({{< param booking_url >}}).
