@@ -118,12 +118,12 @@ spec:
 		"title: Widget\n",
 		"| Scope | Cluster |",
 		"| Versions | `v1` (served, storage), `v0` |",
-		"- **Field:** `spec.size`\\\n  **Type:** `integer`\\\n  **Required:** yes\\\n  **Description:** Default: `3`.\n",
-		"- **Field:** `spec.mode`\\\n  **Type:** `string`\\\n  **Required:** no\\\n  **Description:** One of: `fast`, `slow`.\n",
-		"- **Field:** `spec.labels`\\\n  **Type:** `map[string]string`\\\n  **Required:** no\n",
-		"- **Field:** `spec.port`\\\n  **Type:** `int or string`\\\n  **Required:** no\n",
-		"- **Field:** `spec.parts`\\\n  **Type:** `[]object`\\\n  **Required:** no\n",
-		"- **Field:** `spec.parts[].name`\\\n  **Type:** `string`\\\n  **Required:** no\\\n  **Description:** The &lt;name&gt; of a | part.\n",
+		"#### `spec.size`\n\n**Type:** `integer`\\\n**Required:** yes\\\n**Description:** Default: `3`.\n",
+		"#### `spec.mode`\n\n**Type:** `string`\\\n**Required:** no\\\n**Description:** One of: `fast`, `slow`.\n",
+		"#### `spec.labels`\n\n**Type:** `map[string]string`\\\n**Required:** no\n",
+		"#### `spec.port`\n\n**Type:** `int or string`\\\n**Required:** no\n",
+		"#### `spec.parts`\n\n**Type:** `[]object`\\\n**Required:** no\n",
+		"#### `spec.parts[].name`\n\n**Type:** `string`\\\n**Required:** no\\\n**Description:** The &lt;name&gt; of a | part.\n",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("want %q in:\n%s", want, body)

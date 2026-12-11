@@ -128,6 +128,12 @@ h3, .h3 { font-size: $h3-font-size; }
     background-color: transparent;
   }
 
+  // A CRD reference page has a heading for each field, its path in code.
+  // Code is smaller than text by default; in a heading it is the title.
+  > h4 > code {
+    font-size: 1.125rem;
+  }
+
   .highlight pre,
   pre {
     background-color: $sol-base02;
@@ -167,8 +173,7 @@ h3, .h3 { font-size: $h3-font-size; }
     overflow-wrap: anywhere;
   }
 
-  // Code in a cell, such as a CRD field path like
-  // spec.clientRoles[].clientRef, may wrap anywhere, so a long path does not
+  // Code in a cell, such as a long path, may wrap anywhere, so it does not
   // widen its column until the table scrolls.
   table code {
     overflow-wrap: anywhere;
