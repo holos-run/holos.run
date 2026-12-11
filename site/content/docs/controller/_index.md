@@ -2,7 +2,7 @@
 description: A Kubernetes controller that manages Keycloak, Quay and Agent Substrate from custom resources.
 linkTitle: Controller
 source_path: docs/_index.md
-source_ref: v0.33.0
+source_ref: v0.33.1
 source_repo: holos-run/controller
 title: holos-controller
 ---
@@ -23,7 +23,7 @@ These pages are the docs of its latest release. The source is
 | --- | --- |
 | Image | `ghcr.io/holos-run/holos-controller` |
 | Releases | tags `vX.Y.Z`, images `ghcr.io/holos-run/holos-controller:vX.Y.Z` |
-| Manifests | [`config/crd`](https://github.com/holos-run/controller/tree/v0.33.0/config/crd) and [`config/deploy`](https://github.com/holos-run/controller/tree/v0.33.0/config/deploy), kustomize bases |
+| Manifests | [`config/crd`](https://github.com/holos-run/controller/tree/v0.33.1/config/crd) and [`config/deploy`](https://github.com/holos-run/controller/tree/v0.33.1/config/deploy), kustomize bases |
 
 Every release image is multi-arch, for linux/amd64 and linux/arm64, and
 carries a build provenance attestation. Check it with:

@@ -130,7 +130,7 @@ day, after a maintainer merges the pull request that bumps the source.
 Add the tool to the `go.mod` of the source:
 
 ```sh
-go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@v0.2.0
+go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@v0.3.0
 ```
 
 The tool is in the module `github.com/holos-run/holos.run/tools`, in the
