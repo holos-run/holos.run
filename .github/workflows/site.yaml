@@ -87,8 +87,27 @@ jobs:
           go version
           node --version
 
+      # gofmt walks every directory, so this covers both Go modules.
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "${unformatted}" ]; then
+            echo "gofmt -l lists files to format:"
+            echo "${unformatted}"
+            exit 1
+          fi
+
       - name: go test
-        run: go test ./...
+        run: |
+          go vet ./...
+          go test ./...
+
+      # The docsite tool is a Go module of its own in tools/ (AGENTS.md).
+      - name: go test tools
+        working-directory: tools
+        run: |
+          go vet ./...
+          go test ./...
 
       # Production build, as hack/site.sh build runs it. The analytics beacon
       # token is public, so it is a variable, and is set only for main, so

@@ -15,7 +15,9 @@ latest release.
 | `site/static/_redirects` | The redirects Cloudflare Pages serves, for every URL holos.run has served. |
 | `site/testdata/` | The URLs the URL check proves, and the lists of URLs it skips. |
 | `hack/site.sh` | Serves or builds the site. |
-| `cmd/` | The programs of the root Go module: `logo` draws the logo, `url-list` lists the known URLs, `site-content` is the start of the generator. |
+| `cmd/` | The programs of the root Go module: `logo` draws the logo, `url-list` lists the known URLs. |
+| `docs/contract.md` | The docsite contract every source follows, published at `/docs/contract/`. |
+| `tools/` | A Go module of its own, `github.com/holos-run/holos.run/tools`, tagged `tools/vX.Y.Z`. `tools/docsite` finds and transforms the pages of a source; `tools/cmd/docsite` is the `check` and `crd` command a source runs. Keep it at `go 1.25.0`, with no Hugo or Kubernetes dependencies. |
 | `internal/urlcheck/` | The URL check, a Go test over the built site. |
 | `.github/workflows/site.yaml` | Builds and checks the site; its deploy jobs are off until turned on (`site/README.md`, CI and deploys). |
 
@@ -24,7 +26,9 @@ latest release.
 Before a pull request, from the repository root:
 
 ```sh
-go test ./...
+go vet ./... && go test ./...
+(cd tools && go vet ./... && go test ./...)
+gofmt -l .
 hack/site.sh build
 URL_CHECK_REQUIRE_SITE=1 go test -count=1 ./internal/urlcheck/
 ```
