@@ -16,8 +16,24 @@ import { AxeBuilder } from "@axe-core/playwright";
 
 const PAGES = [
   "/",
-  // The docs pages of each source join the list as the sources publish them.
   "/docs/",
+  // The docs of each source, as its release publishes them. The holos docs:
+  // the landing page, a tutorial with tabs and a readfile with line numbers,
+  // an API reference, an older version's page with its version note, and a
+  // code map page, which is HTML from the source.
+  "/docs/holos/",
+  "/docs/holos/v1beta1/tutorial/hello-holos/",
+  "/docs/holos/v1beta1/api/core/",
+  "/docs/holos/v1alpha6/tutorial/kustomize/",
+  "/docs/holos/v1beta1/codemap/",
+  "/docs/distro/",
+  "/docs/distro/getting-started/",
+  "/docs/controller/",
+  // A CRD reference, whose wide tables wrap their field paths.
+  "/docs/controller/api/clients/",
+  "/docs/authenticator/",
+  "/docs/secrets-manager/",
+  "/docs/contract/",
   "/post-quantum/",
   "/capabilities/",
   "/capabilities/signed-and-governed-delivery/",

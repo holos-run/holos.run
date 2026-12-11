@@ -41,9 +41,7 @@ one-page briefing, Post-quantum, Security, License, Privacy, the blog and
 The docs of each source repository, holos, distro, controller,
 authenticator and secrets-manager, are published from the source's latest
 release at `/docs/<source>/`, written to `content/` by `go generate` (Docs
-from the sources, below). Until a source publishes, its pages are not on
-the site, and `testdata/pending-urls.txt` lists the known URLs that wait for
-them (URL check, below).
+from the sources, below).
 
 A source publishes by the docsite contract, `docs/contract.md` at the
 repository root, which `hugo.yaml` mounts at `/docs/contract/`. The Go
@@ -127,10 +125,10 @@ A capability is a page of type `capabilities` at `/capabilities/<slug>/`,
 in the form of the contract's capability pages: `title`, `group`,
 `outcome`, `planned`, `components`, `projects` and `vendors` in its front
 matter, and a body of three sections, What it does, How Holos delivers it and
-Evidence. Its `weight` orders it within its group. holos-run/distro will
-publish them into `content/capabilities/`. Until it does,
-`pages/capabilities/<slug>.md` holds a snapshot taken from distro at the
-import commit of this repository.
+Evidence. Its `weight` orders it within its group. holos-run/distro
+publishes them from its `docs/capabilities/`, and `go generate` writes them
+to `content/capabilities/`. `pages/capabilities/_index.md` is the list page
+at `/capabilities/`.
 
 - `params.capability_groups` in `hugo.yaml` lists the groups, Secure,
   Contain, Control, Monitor, Evaluate and Platform, in the order the lists
@@ -180,7 +178,12 @@ red and orange are never text, so the site meets WCAG AA.
 accents lightened the same way. `assets/scss/_styles_project.scss` holds the
 rest: Docsy's alerts as base02 boxes with base1 text and the accent in the
 border alone, and a print stylesheet in Solarized Light colours with the
-navigation hidden, so a page saves as a readable PDF.
+navigation hidden, so a page saves as a readable PDF. A table takes the
+whole docs column, and code in a cell wraps, so a CRD reference's long
+field paths do not make it scroll. The holos code map's own styles,
+`assets/scss/_codemap.scss`, come from the library's
+`scripts/codemap-to-docsy.py`; `_styles_project.scss` lightens its colours
+that fall below AA, gives it print colours, and wraps its code blocks.
 
 The one-page briefing, `pages/executives/briefing.md`, sets
 `page_class: hr-briefing`, which `layouts/page.html` adds to the page, and
@@ -267,9 +270,6 @@ rule hides, and a rule, static or dynamic, that matches a page the site
 serves, since Pages follows a redirect before it looks for a file. A splat
 `*` must match at least one character, since Cloudflare does not say it
 matches none, so `/a/` needs a static rule beside `/a/*`. The package comment lists the subset of Pages' rules it implements.
-`testdata/pending-urls.txt` lists the URLs of pages a source has not
-published yet, each followed by ` # ` and the source; the check skips them.
-It goes once every source is pinned.
 
 After `hack/site.sh build`, from the repository root:
 
@@ -284,19 +284,26 @@ dynamic ones (`*`, `:name`).
 `testdata/urls.txt` is generated, and committed so CI needs no clones.
 `cmd/url-list` scans local clones of the repositories that link to
 holos.run (their tracked text files, without `vendor/`, `node_modules/` or
-this site's own sources), the old Docusaurus site's `sitemap.xml` and
-`_redirects`, and `testdata/urls-blog.txt`. Its header names the sources,
-how many URLs each gave, and the command that wrote it. Regenerate it when a
-repository gains holos.run links, with the clones side by side and a build
-of the old site (`npm run build` in holos-run/holos `doc/website`, at a
-commit that still has it), from the repository root:
+a Hugo site's own sources), a `sitemap.xml`, and lists of paths. Its header
+names the sources, how many URLs each gave, and the command that wrote it.
+The first list was made from the old Docusaurus site's sitemap and
+`_redirects`; the file keeps every URL it has held, since it reads itself
+with `-list`. Each run adds the clones' links, the pages of this build, from
+`public/sitemap.xml`, so a page that moves later needs a redirect, and the
+source of each static rule in `static/_redirects`, so the check proves
+where each rule lands.
+This repository is not scanned: its own links are test fixtures and the
+site's sources. Regenerate it when a repository gains holos.run links or a
+source publishes new pages, after `hack/site.sh build`, with the clones side
+by side, from the repository root:
 
 ```sh
 go run ./cmd/url-list -out site/testdata/urls.txt \
-  -sitemap ../holos/doc/website/build/sitemap.xml \
+  -sitemap site/public/sitemap.xml \
+  -list site/testdata/urls.txt \
   -list site/testdata/urls-blog.txt \
-  -list ../holos/doc/website/static/_redirects \
-  ../holos ../holos.run ../distro ../controller ../authenticator ../secrets-manager \
+  -list site/static/_redirects \
+  ../holos ../distro ../controller ../authenticator ../secrets-manager \
   ../stacks ../machines-api ../flyctl ../onyx-foss ../substrate
 ```
 
@@ -312,8 +319,12 @@ resolve fails the check until it is taken off, so the list only shrinks.
 [axe](https://github.com/dequelabs/axe-core) in Chromium against the home
 page, `/docs/`, `/post-quantum/`, `/capabilities/`, `/capabilities/signed-and-governed-delivery/`,
 `/clusters/`, `/developers/`, `/executives/`, `/executives/briefing/`,
-`/privacy/`, `/404.html`, the blog, About, Security and License, on screen
-and in print, and fails on any WCAG 2.0 or 2.1
+`/privacy/`, `/404.html`, the blog, About, Security and License, and one or
+more pages of each source: the holos docs' landing page, a tutorial with
+tabs and line numbers, an API reference, an older version's page and the
+code map, distro's landing page and getting-started guide, the landing
+pages of controller, authenticator and secrets-manager, a CRD reference and
+the contract, on screen and in print, and fails on any WCAG 2.0 or 2.1
 A or AA violation. An embedded YouTube player is YouTube's page, so it is left
 out. It has its own `package.json`, so the site's PostCSS dependencies stay as
 they are. After `hack/site.sh build`:

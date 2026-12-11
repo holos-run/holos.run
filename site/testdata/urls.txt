@@ -1,28 +1,32 @@
 # holos.run URLs, as path and fragment, that the site must answer:
 # each is served, or redirected by static/_redirects to a page that is,
-# and its fragment names an id on that page (tools/url-check). Generated;
+# and its fragment names an id on that page (internal/urlcheck). Generated;
 # do not edit. Regenerate (site/README.md, URL check) with:
-#   go run ./tools/url-list -out site/testdata/urls.txt -sitemap ../holos/doc/website/build/sitemap.xml -list site/testdata/urls-blog.txt -list ../holos/doc/website/static/_redirects ../holos ../distro ../controller ../authenticator ../secrets-manager ../stacks ../machines-api ../flyctl ../onyx-foss ../substrate
+#   go run ./cmd/url-list -out site/testdata/urls.txt -sitemap site/public/sitemap.xml -list site/testdata/urls.txt -list site/testdata/urls-blog.txt -list site/static/_redirects ../holos ../distro ../controller ../authenticator ../secrets-manager ../stacks ../machines-api ../flyctl ../onyx-foss ../substrate
 # Sources, with the distinct URLs found in each:
-#   ../holos: 50
-#   ../distro: 23
-#   ../controller: 0
-#   ../authenticator: 0
-#   ../secrets-manager: 1
+#   ../holos: 52
+#   ../distro: 29
+#   ../controller: 2
+#   ../authenticator: 2
+#   ../secrets-manager: 3
 #   ../stacks: 25
 #   ../machines-api: 0
 #   ../flyctl: 0
-#   ../onyx-foss: 0
+#   ../onyx-foss: 1
 #   ../substrate: 0
-#   sitemap ../holos/doc/website/build/sitemap.xml: 70
+#   sitemap site/public/sitemap.xml: 161
+#   list site/testdata/urls.txt: 328
 #   list site/testdata/urls-blog.txt: 20
-#   list ../holos/doc/website/static/_redirects: 32
-# Total: 148
+#   list site/static/_redirects: 110
+# Total: 384
 /
+/about/
 /blog/
 /blog/announcing-holos/
+/blog/archive
 /blog/archive/
 /blog/atom.xml
+/blog/authors
 /blog/authors/
 /blog/developer-certificate-of-origin/
 /blog/feed.json
@@ -37,26 +41,56 @@
 /blog/validators-feature/
 /blog/why-cue-for-configuration/
 /capabilities/
+/capabilities/agent-and-mcp-control/
+/capabilities/certificates-and-trust/
+/capabilities/controls-and-evidence/
+/capabilities/developer-delivery/
+/capabilities/durable-workflows/
+/capabilities/identity/
+/capabilities/monitoring/
+/capabilities/secrets/
+/capabilities/signed-and-governed-delivery/
+/capabilities/zero-trust-network/
+/clusters/
+/developers/
 /developers/#learn-holos-by-hand
+/distro/promote/breakglass
+/distro/promote/worker
+/distro/render/v1
 /docs
 /docs/
+/docs/adr
+/docs/adr/
+/docs/agents
+/docs/agents/
+/docs/api
+/docs/api/
 /docs/api/author
 /docs/api/author/
+/docs/api/author/v1alpha4
+/docs/api/author/v1alpha4/
 /docs/api/author/v1alpha4/#Helm
 /docs/api/author/v1alpha4/#Kubernetes
 /docs/api/author/v1alpha4/#Kustomize
+/docs/api/author/v1alpha5
+/docs/api/author/v1alpha5/
 /docs/api/author/v1alpha5/#Helm
 /docs/api/author/v1alpha5/#Kubernetes
 /docs/api/author/v1alpha5/#Kustomize
+/docs/api/author/v1alpha6
+/docs/api/author/v1alpha6/
 /docs/api/author/v1alpha6/#Helm
 /docs/api/author/v1alpha6/#Kubernetes
 /docs/api/author/v1alpha6/#Kustomize
 /docs/api/author/v1alpha6/#Platform
+/docs/api/author/v1beta1
+/docs/api/author/v1beta1/
 /docs/api/author/v1beta1/#Helm
 /docs/api/author/v1beta1/#Kubernetes
 /docs/api/author/v1beta1/#Kustomize
 /docs/api/core
 /docs/api/core/
+/docs/api/core/v1alpha4
 /docs/api/core/v1alpha4/
 /docs/api/core/v1alpha4/#BuildPlan
 /docs/api/core/v1alpha4/#Chart
@@ -65,19 +99,165 @@
 /docs/api/core/v1alpha4/#Resources
 /docs/api/core/v1alpha4/#Values
 /docs/api/core/v1alpha4/#buildplan
+/docs/api/core/v1alpha5
+/docs/api/core/v1alpha5/
+/docs/api/core/v1alpha6
+/docs/api/core/v1alpha6/
+/docs/api/core/v1beta1
+/docs/api/core/v1beta1/
+/docs/authenticator/
+/docs/authenticator/api/
+/docs/authenticator/api/backends/
+/docs/authenticator/api/groupgrants/
+/docs/capabilities
+/docs/capabilities/
+/docs/cli
+/docs/cli/
+/docs/codemap
+/docs/codemap/
+/docs/codemap/holos-v1beta1
+/docs/codemap/holos-v1beta1/
 /docs/comparison
 /docs/comparison/
+/docs/contract/
+/docs/controller/
+/docs/controller/api/
+/docs/controller/api/atespaces/
+/docs/controller/api/clients/
+/docs/controller/api/groupattributes/
+/docs/controller/api/groupmemberships/
+/docs/controller/api/groups/
+/docs/controller/api/instances/
+/docs/controller/api/organizations/
+/docs/controller/api/referencegrants/
+/docs/controller/api/repositories/
+/docs/controller/api/users/
+/docs/distro/
+/docs/distro/adr/
+/docs/distro/adr/0001-talos-cluster-profile/
+/docs/distro/adr/0002-oidc-id-tokens/
+/docs/distro/adr/0003-control-plane-service-contract/
+/docs/distro/capabilities/
+/docs/distro/getting-started/
+/docs/distro/glossary/
+/docs/distro/go-module/
+/docs/distro/releases/
+/docs/distro/releases/v0.1.0/
+/docs/distro/releases/v0.2.0/
+/docs/distro/releases/v0.3.0/
+/docs/distro/sites/
+/docs/getting-started
+/docs/getting-started/
+/docs/glossary
+/docs/glossary/
+/docs/go-module
+/docs/go-module/
 /docs/guides
 /docs/guides/
 /docs/guides/helm
 /docs/guides/helm/
+/docs/guides/local-cluster
 /docs/guides/local-cluster/
+/docs/holos/
+/docs/holos/v1alpha5/
+/docs/holos/v1alpha5/api/
+/docs/holos/v1alpha5/api/author/
+/docs/holos/v1alpha5/api/core/
+/docs/holos/v1alpha5/glossary/
+/docs/holos/v1alpha5/support/
+/docs/holos/v1alpha5/topics/
+/docs/holos/v1alpha5/topics/architecture/
+/docs/holos/v1alpha5/topics/comparison/
+/docs/holos/v1alpha5/topics/gitops/
+/docs/holos/v1alpha5/topics/gitops/argocd-application/
+/docs/holos/v1alpha5/topics/gitops/flux-kustomization/
+/docs/holos/v1alpha5/topics/kargo/
+/docs/holos/v1alpha5/topics/local-cluster/
+/docs/holos/v1alpha5/topics/oci-helm-charts/
+/docs/holos/v1alpha5/topics/private-helm/
+/docs/holos/v1alpha5/topics/structures/
+/docs/holos/v1alpha5/topics/structures/clusters/
+/docs/holos/v1alpha5/topics/structures/environments/
+/docs/holos/v1alpha5/tutorial/
+/docs/holos/v1alpha5/tutorial/cue/
+/docs/holos/v1alpha5/tutorial/hello-holos/
+/docs/holos/v1alpha5/tutorial/helm-values/
+/docs/holos/v1alpha5/tutorial/kustomize/
+/docs/holos/v1alpha5/tutorial/overview/
+/docs/holos/v1alpha5/tutorial/setup/
+/docs/holos/v1alpha5/tutorial/validators/
+/docs/holos/v1alpha6/
+/docs/holos/v1alpha6/api/
+/docs/holos/v1alpha6/api/author/
+/docs/holos/v1alpha6/api/core/
+/docs/holos/v1alpha6/glossary/
+/docs/holos/v1alpha6/support/
+/docs/holos/v1alpha6/topics/
+/docs/holos/v1alpha6/topics/architecture/
+/docs/holos/v1alpha6/topics/comparison/
+/docs/holos/v1alpha6/topics/gitops/
+/docs/holos/v1alpha6/topics/gitops/argocd-application/
+/docs/holos/v1alpha6/topics/gitops/flux-kustomization/
+/docs/holos/v1alpha6/topics/kargo/
+/docs/holos/v1alpha6/topics/local-cluster/
+/docs/holos/v1alpha6/topics/oci-helm-charts/
+/docs/holos/v1alpha6/topics/private-helm/
+/docs/holos/v1alpha6/topics/structures/
+/docs/holos/v1alpha6/topics/structures/clusters/
+/docs/holos/v1alpha6/topics/structures/environments/
+/docs/holos/v1alpha6/tutorial/
+/docs/holos/v1alpha6/tutorial/cue/
+/docs/holos/v1alpha6/tutorial/hello-holos/
+/docs/holos/v1alpha6/tutorial/helm-values/
+/docs/holos/v1alpha6/tutorial/kustomize/
+/docs/holos/v1alpha6/tutorial/overview/
+/docs/holos/v1alpha6/tutorial/setup/
+/docs/holos/v1alpha6/tutorial/validators/
+/docs/holos/v1beta1/
+/docs/holos/v1beta1/api/
+/docs/holos/v1beta1/api/author/
+/docs/holos/v1beta1/api/core/
+/docs/holos/v1beta1/codemap/
+/docs/holos/v1beta1/codemap/architecture/
+/docs/holos/v1beta1/codemap/dag/
+/docs/holos/v1beta1/codemap/dedupe/
+/docs/holos/v1beta1/codemap/engine/
+/docs/holos/v1beta1/codemap/goroutines/
+/docs/holos/v1beta1/codemap/manifest/
+/docs/holos/v1beta1/codemap/reference/
+/docs/holos/v1beta1/codemap/tasksets/
+/docs/holos/v1beta1/topics/
+/docs/holos/v1beta1/topics/architecture/
+/docs/holos/v1beta1/topics/comparison/
+/docs/holos/v1beta1/topics/gitops/
+/docs/holos/v1beta1/topics/gitops/argocd-application/
+/docs/holos/v1beta1/topics/gitops/flux-kustomization/
+/docs/holos/v1beta1/topics/kargo/
+/docs/holos/v1beta1/topics/local-cluster/
+/docs/holos/v1beta1/topics/oci-helm-charts/
+/docs/holos/v1beta1/topics/private-helm/
+/docs/holos/v1beta1/topics/structures/
+/docs/holos/v1beta1/topics/structures/clusters/
+/docs/holos/v1beta1/topics/structures/environments/
+/docs/holos/v1beta1/tutorial/
+/docs/holos/v1beta1/tutorial/cue/
+/docs/holos/v1beta1/tutorial/glossary/
+/docs/holos/v1beta1/tutorial/hello-holos/
+/docs/holos/v1beta1/tutorial/helm-values/
+/docs/holos/v1beta1/tutorial/kustomize/
+/docs/holos/v1beta1/tutorial/overview/
+/docs/holos/v1beta1/tutorial/setup/
+/docs/holos/v1beta1/tutorial/support/
+/docs/holos/v1beta1/tutorial/validators/
+/docs/holos/v1beta1/upgrade/
 /docs/install
 /docs/install/
 /docs/kargo
 /docs/kargo/
 /docs/local-cluster
 /docs/local-cluster/
+/docs/next
+/docs/next/
 /docs/next/api/author/#Helm
 /docs/next/api/author/#Kubernetes
 /docs/next/api/author/#Kustomize
@@ -85,10 +265,21 @@
 /docs/overview/
 /docs/quickstart
 /docs/quickstart/
+/docs/releases
+/docs/releases/
+/docs/secrets-manager/
+/docs/secrets-manager/authentication/
+/docs/secrets-manager/hostname-configuration/
+/docs/secrets-manager/observability/
+/docs/secrets-manager/rbac/
+/docs/secrets-manager/secrets/
 /docs/setup
 /docs/setup/
+/docs/sites
+/docs/sites/
 /docs/support
 /docs/support/
+/docs/technical-overview
 /docs/technical-overview/
 /docs/topics
 /docs/topics/
@@ -111,6 +302,7 @@
 /docs/tutorial/hello-holos/
 /docs/tutorial/helm-values/
 /docs/tutorial/kustomize/
+/docs/tutorial/local/k3d
 /docs/tutorial/local/k3d/
 /docs/tutorial/overview/
 /docs/tutorial/overview/#getting-help
@@ -118,6 +310,9 @@
 /docs/tutorial/setup/#dependencies
 /docs/tutorial/support/
 /docs/tutorial/validators/
+/docs/v1alpha4
+/docs/v1alpha4/
+/docs/v1alpha5
 /docs/v1alpha5/
 /docs/v1alpha5/api/
 /docs/v1alpha5/api/author/
@@ -132,6 +327,8 @@
 /docs/v1alpha5/api/core/#Generator
 /docs/v1alpha5/api/core/#Transformer
 /docs/v1alpha5/api/core/#Validator
+/docs/v1alpha5/common/example-component
+/docs/v1alpha5/common/example-component-integrate
 /docs/v1alpha5/common/example-component-integrate/
 /docs/v1alpha5/common/example-component/
 /docs/v1alpha5/glossary/
@@ -157,10 +354,13 @@
 /docs/v1alpha5/tutorial/setup/
 /docs/v1alpha5/tutorial/setup/#dependencies
 /docs/v1alpha5/tutorial/validators/
+/docs/v1alpha6
 /docs/v1alpha6/
 /docs/v1alpha6/api/
 /docs/v1alpha6/api/author/
 /docs/v1alpha6/api/core/
+/docs/v1alpha6/common/example-component
+/docs/v1alpha6/common/example-component-integrate
 /docs/v1alpha6/common/example-component-integrate/
 /docs/v1alpha6/common/example-component/
 /docs/v1alpha6/glossary/
@@ -185,13 +385,21 @@
 /docs/v1alpha6/tutorial/overview/
 /docs/v1alpha6/tutorial/setup/
 /docs/v1alpha6/tutorial/validators/
+/docs/v1beta1
 /docs/v1beta1/
 /docs/v1beta1/api/
 /docs/v1beta1/api/author/
 /docs/v1beta1/api/core/
 /docs/v1beta1/upgrade/
+/executives/
+/executives/briefing/
 /img/cards/announcing-holos.png
 /img/cards/guides-helm-2.png
 /img/cards/validators.png
 /img/cards/why-cue.png
+/license/
+/markdown-page
 /markdown-page/
+/post-quantum/
+/privacy/
+/security/

@@ -16,4 +16,35 @@ package sources
 // The commit is the one the tag names:
 //
 //	git ls-remote https://github.com/holos-run/distro 'refs/tags/v1.2.3^{}'
-sources: {}
+sources: {
+	holos: {
+		repo:   "holos-run/holos"
+		tag:    "v0.108.2"
+		commit: "3b254866cf04dd72466b24e49586469bc1dfd74e"
+		docs: [{path: "doc/hugo"}]
+	}
+	distro: {
+		repo:   "holos-run/distro"
+		tag:    "v0.3.0"
+		commit: "13867eef924c93253b270ee6eec2e4d14db7efba"
+		docs: [{path: "docs"}]
+	}
+	controller: {
+		repo:   "holos-run/controller"
+		tag:    "v0.33.0"
+		commit: "6554799b22e8203855ee5bb85a7382e91159a5ac"
+		docs: [{path: "docs"}]
+	}
+	authenticator: {
+		repo:   "holos-run/authenticator"
+		tag:    "v0.24.0"
+		commit: "c157e849325a62b73a36fe4c4b96ba2b383f5bce"
+		docs: [{path: "docs"}]
+	}
+	"secrets-manager": {
+		repo:   "holos-run/secrets-manager"
+		tag:    "v0.21.0"
+		commit: "37856739b2cf4646f37b0266acf806637ee98855"
+		docs: [{path: "docs/user"}]
+	}
+}

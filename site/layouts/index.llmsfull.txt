@@ -2,15 +2,27 @@
 
 > Every page of the Holos docs in one Markdown file. Index: {{ "llms.txt" | absURL }}
 {{- with site.GetPage "/docs" }}
-{{- $pages := slice . }}
-{{- range .RegularPages.ByWeight }}{{ $pages = $pages | append . }}{{ end }}
-{{- /* The Holos CLI section's own page only: llms.txt links its pages,
-       which would more than double the bundle. */}}
+{{- template "llms-full-page" . }}
+{{- range .RegularPages.ByWeight }}{{ template "llms-full-page" . }}{{ end }}
+{{- /* Each source, page by page in sidebar order. The Holos CLI section's
+       own page only: llms.txt links its pages, which would more than double
+       the bundle. */}}
 {{- range .Sections.ByWeight }}
-{{- $pages = $pages | append . }}
-{{- range .RegularPages.ByWeight }}{{ $pages = $pages | append . }}{{ end }}
+{{- template "llms-full-page" . }}
+{{- if ne .Path "/docs/holos" }}{{ template "llms-full-tree" . }}{{ end }}
 {{- end }}
-{{- range $pages }}
+{{- end }}
+
+{{- define "llms-full-tree" -}}
+{{- range .Pages.ByWeight }}
+{{- if not .Params.toc_hide }}
+{{- template "llms-full-page" . }}
+{{- if .IsSection }}{{ template "llms-full-tree" . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end -}}
+
+{{- define "llms-full-page" }}
 
 ================================================================================
 PAGE: {{ .Title }}
@@ -21,5 +33,4 @@ MARKDOWN: {{ .Permalink }}
 ================================================================================
 
 {{ partial "raw-markdown.html" . -}}
-{{- end }}
-{{- end }}
+{{- end -}}

@@ -11,12 +11,12 @@ latest release.
 | Path | What |
 | --- | --- |
 | `site/` | The Hugo site, a Go module of its own for Docsy. `site/README.md` says how to build it and how each part works. |
-| `site/pages/` | The pages of the company, written here, and the capability snapshot, `site/pages/capabilities/<slug>.md`, until distro publishes its own. |
-| `site/content/` | Generated: the pages of each source, written by `go generate ./...` from the release `sources.cue` pins. Never edit them by hand. |
+| `site/pages/` | The pages of the company, written here. |
+| `site/content/` | Generated: the pages of each source, and distro's capability pages, written by `go generate ./...` from the release `sources.cue` pins. Never edit them by hand. |
 | `sources.cue`, `sources_schema.cue` | The pins file: the release, commit and docs directories of each source, and its schema. |
 | `generate.go` | The `go generate` line that runs `cmd/generate`. |
 | `site/static/_redirects` | The redirects Cloudflare Pages serves, for every URL holos.run has served. |
-| `site/testdata/` | The URLs the URL check proves, and the lists of URLs it skips. |
+| `site/testdata/` | The URLs the URL check proves, and the list of dead URLs it skips. |
 | `hack/site.sh` | Serves or builds the site. |
 | `cmd/` | The programs of the root Go module: `generate` writes the pages of each source into `site/content/`, `logo` draws the logo, `url-list` lists the known URLs. |
 | `docs/contract.md` | The docsite contract every source follows, published at `/docs/contract/`. |

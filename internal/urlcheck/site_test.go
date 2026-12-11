@@ -12,9 +12,6 @@ var (
 	publicDir = filepath.Join("..", "..", "site", "public")
 	urlsFile  = filepath.Join("..", "..", "site", "testdata", "urls.txt")
 	deadFile  = filepath.Join("..", "..", "site", "testdata", "dead-urls.txt")
-	// pendingFile lists the URLs of pages a source has not published yet,
-	// which the check skips. It is removed once every source is pinned.
-	pendingFile = filepath.Join("..", "..", "site", "testdata", "pending-urls.txt")
 )
 
 // TestURLs checks every URL of site/testdata/urls.txt against the built
@@ -42,10 +39,6 @@ func TestURLs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	pending, err := ReadList(pendingFile)
-	if err != nil && !os.IsNotExist(err) {
-		t.Fatal(err)
-	}
 	listed := map[string]bool{}
 	for _, e := range urls {
 		listed[e.URL] = true
@@ -61,18 +54,7 @@ func TestURLs(t *testing.T) {
 		isDead[e.URL] = true
 	}
 
-	isPending := map[string]bool{}
-	for _, e := range pending {
-		switch {
-		case e.Comment == "":
-			t.Errorf("pending-urls.txt line %d: %s has no \" # source\"", e.Line, e.URL)
-		case !listed[e.URL]:
-			t.Errorf("pending-urls.txt line %d: %s is not in urls.txt; take it off pending-urls.txt", e.Line, e.URL)
-		}
-		isPending[e.URL] = true
-	}
-
-	var passed, skipped, waiting int
+	var passed, skipped int
 	for _, e := range urls {
 		r := site.Check(e.URL)
 		chain := ""
@@ -84,13 +66,11 @@ func TestURLs(t *testing.T) {
 			t.Errorf("%s now resolves%s; take it off site/testdata/dead-urls.txt", e.URL, chain)
 		case isDead[e.URL]:
 			skipped++
-		case isPending[e.URL]:
-			waiting++
 		case r.Err != nil:
 			t.Errorf("%s: %v%s", e.URL, r.Err, chain)
 		default:
 			passed++
 		}
 	}
-	t.Logf("%d URLs: %d pass, %d known dead, %d pending a source, %d rules in _redirects", len(urls), passed, skipped, waiting, len(site.Rules))
+	t.Logf("%d URLs: %d pass, %d known dead, %d rules in _redirects", len(urls), passed, skipped, len(site.Rules))
 }

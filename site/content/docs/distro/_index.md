@@ -1,0 +1,42 @@
+---
+description: A Kubernetes platform written in CUE, rendered into plain manifests that Argo CD syncs to Talos clusters.
+linkTitle: Distro
+source_path: docs/_index.md
+source_ref: v0.3.0
+source_repo: holos-run/distro
+title: Holos distro
+---
+
+
+The Holos distro is a Kubernetes platform written in CUE. The `holos` CLI
+renders it into plain manifests, and Argo CD syncs them to Talos clusters. Its
+brand is the fictional Bank of the Salish Sea, set in one place,
+[`holos/brand.cue`](https://github.com/holos-run/distro/blob/v0.3.0/holos/brand.cue), so a vendor's distribution sets its
+own brand there and the names follow.
+
+The distro is young. It has one maintainer, releases tagged `v*`, and
+contracts that still change between releases. These pages are the docs of its
+latest release. The source is
+[holos-run/distro](https://github.com/holos-run/distro) on GitHub.
+
+## Where to start
+
+Climb it one rung at a time:
+
+1. **Look.** Clone, render and read the manifests, on Linux or macOS, with no
+   cluster.
+2. **Build.** `tidepool`, a cluster of your own on one 16 GB Linux machine,
+   with your own workload on it behind sign-in.
+3. **Run it for real.** Talos on Proxmox as the maintainer's clusters run it,
+   then a cloud, which it has not run on yet.
+
+- [Getting started](/docs/distro/getting-started/) has the commands, from a clone to
+  your own workload on tidepool.
+- [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.3.0/AGENTS.md) says,
+  for you or your coding agent, how far each claim can be checked, what each
+  rung takes, and where to stop and ask.
+- [`README.md`](https://github.com/holos-run/distro/blob/v0.3.0/README.md) says
+  what the distro is for and which projects it brings together.
+- [Capabilities](/docs/distro/capabilities/) lists what the distro does for a platform.
+- [Glossary](/docs/distro/glossary/) defines the distro's own words.
+- [Releases](/docs/distro/releases/) has the notes of each release.
