@@ -110,6 +110,11 @@
 /docs/codemap/                 /docs/holos/v1beta1/codemap/ 301
 /docs/codemap/holos-v1beta1    /docs/holos/v1beta1/codemap/ 301
 /docs/codemap/holos-v1beta1/   /docs/holos/v1beta1/codemap/ 301
+# The docsite contract is for the maintainers of a source, not for readers
+# of the site. The sources' AGENTS.md and CI comments of their released tags
+# link /docs/contract/, so it goes to the file on GitHub.
+/docs/contract                 https://github.com/holos-run/holos.run/blob/main/docs/contract.md 301
+/docs/contract/                https://github.com/holos-run/holos.run/blob/main/docs/contract.md 301
 # It served distro's README.md at /docs/, its AGENTS.md at /docs/agents/,
 # and each page of distro's docs/ at /docs/<page>/. distro publishes them at
 # /docs/distro/ now. /docs/ stays the docs home. AGENTS.md no longer

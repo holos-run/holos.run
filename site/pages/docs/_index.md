@@ -16,5 +16,5 @@ this site shows them at the repository's latest release.
 | [Secrets manager](/docs/secrets-manager/) | A web console and API for Kubernetes Secrets, with OIDC sign-in and role-based access control. | [holos-run/secrets-manager](https://github.com/holos-run/secrets-manager) |
 
 Each source publishes its docs under `/docs/<source>/` by following
-[the docsite contract](/docs/contract/). Each page links to its file on GitHub
+the docsite contract. Each page links to its file on GitHub
 at that release.

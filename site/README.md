@@ -44,7 +44,8 @@ release at `/docs/<source>/`, written to `content/` by `go generate` (Docs
 from the sources, below).
 
 A source publishes by the docsite contract, `docs/contract.md` at the
-repository root, which `hugo.yaml` mounts at `/docs/contract/`. The Go
+repository root. The contract is for maintainers, so the site does not
+publish it: `/docs/contract/` redirects to the file on GitHub. The Go
 module in `tools/` holds the code that applies it: package `docsite` finds
 and transforms the pages of a source, and the `docsite` command checks a
 source (`docsite check`) and makes CRD reference pages (`docsite crd`).

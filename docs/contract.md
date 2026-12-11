@@ -1,12 +1,12 @@
----
-title: "The docsite contract"
-linkTitle: "Contract"
-description: "The rules a source repository follows to publish its docs on holos.run, and the tool that checks them."
----
+# The docsite contract
+
+The rules a source repository follows to publish its docs on holos.run, and
+the tool that checks them. This file is for the maintainers of a source. It
+is not published on the site.
 
 holos.run publishes the docs of each Holos source repository at its latest
 release. A source keeps its docs in its own repository, in one or more docs
-directories, such as `docs` or `doc/hugo`. This page is the contract between
+directories, such as `docs` or `doc/hugo`. This file is the contract between
 a source and the site. The `docsite` tool checks a source against it.
 
 ## What publishes

@@ -8,8 +8,8 @@ sources: [Name=string]: #Source & {name: Name}
 // #Source is one source repository, pinned to one release.
 #Source: {
 	// name is the URL segment of the source, such as distro. It must not
-	// be a page of the site under /docs/: contract is docs/contract.md, which
-	// site/hugo.yaml mounts at /docs/contract/.
+	// be a path of the site under /docs/: /docs/contract/ redirects to
+	// docs/contract.md on GitHub (site/static/_redirects).
 	name: =~"^[a-z0-9]([a-z0-9-]*[a-z0-9])?$" & !="contract"
 	// repo is the repository on GitHub, as owner/name. Each part starts
 	// with a letter or digit, so neither is . or .., and each source pins
