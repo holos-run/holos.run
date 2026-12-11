@@ -130,8 +130,8 @@ h3, .h3 { font-size: $h3-font-size; }
 
   // A CRD reference page has a heading for each field, its path in code.
   // Code is smaller than text by default; in a heading it is the title.
-  > h4 > code {
-    font-size: 1.125rem;
+  > h2 > code {
+    font-size: 1.5rem;
   }
 
   .highlight pre,
@@ -802,4 +802,13 @@ h3, .h3 { font-size: $h3-font-size; }
       color: $hr-print-heading;
     }
   }
+}
+
+// The table of contents of a CRD reference page lists each field path in
+// code. A smaller face with no box fits most paths on one line; a longer
+// one still wraps.
+#TableOfContents code {
+  font-size: 0.75rem;
+  padding: 0;
+  background-color: transparent;
 }

@@ -5,20 +5,24 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"path"
 	"slices"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
 )
 
-// CRDPage is a reference page made from a CustomResourceDefinition.
+// CRDPage is a reference page of one version of a CustomResourceDefinition.
 type CRDPage struct {
-	// Name is the file name of the page, such as "backends.md".
+	// Name is the path of the page, the version and the plural, such as
+	// "v1alpha1/backends.md".
 	Name string
 	// Kind is the kind of the custom resource.
 	Kind string
 	// Group is the API group of the custom resource.
-	Group   string
+	Group string
+	// Version is the API version the page describes, such as "v1alpha1".
+	Version string
 	Content []byte
 }
 
@@ -78,7 +82,8 @@ func (s *schemaOrBool) UnmarshalYAML(n *yaml.Node) error {
 }
 
 // CRDPages reads YAML documents and returns a reference page for each
-// CustomResourceDefinition among them, in the order they appear. It skips
+// served version of each CustomResourceDefinition among them, in the order
+// they appear. It skips
 // documents of other kinds.
 func CRDPages(r io.Reader) ([]CRDPage, error) {
 	dec := yaml.NewDecoder(r)
@@ -95,61 +100,28 @@ func CRDPages(r io.Reader) ([]CRDPage, error) {
 		if c.Kind != "CustomResourceDefinition" || !strings.HasPrefix(c.APIVersion, "apiextensions.k8s.io/") {
 			continue
 		}
-		p, err := crdPage(&c)
+		ps, err := crdPages(&c)
 		if err != nil {
 			return nil, fmt.Errorf("document %d: %w", n, err)
 		}
-		pages = append(pages, p)
+		pages = append(pages, ps...)
 	}
 }
 
-func crdPage(c *crd) (CRDPage, error) {
+// crdPages returns a page for each served version of c that has a schema.
+func crdPages(c *crd) ([]CRDPage, error) {
 	names := c.Spec.Names
 	if names.Kind == "" {
-		return CRDPage{}, errors.New("CustomResourceDefinition has no spec.names.kind")
+		return nil, errors.New("CustomResourceDefinition has no spec.names.kind")
 	}
 	name := strings.ToLower(names.Plural)
 	if name == "" {
 		name = strings.ToLower(names.Kind)
 	}
-	if strings.ContainsAny(name, `/\`) || strings.Contains(name, "..") {
-		return CRDPage{}, fmt.Errorf("CustomResourceDefinition %s: the name %q cannot be a file name", names.Kind, name)
-	}
-	p := CRDPage{Name: name + ".md", Kind: names.Kind, Group: c.Spec.Group}
-
-	// The storage version, or the last served one, describes the resource.
-	var root *schema
-	for _, v := range c.Spec.Versions {
-		if v.Served && v.Schema.OpenAPIV3Schema != nil && (root == nil || v.Storage) {
-			root = v.Schema.OpenAPIV3Schema
-		}
-	}
-	desc := ""
-	if root != nil {
-		desc = firstSentence(root.Description)
-	}
-	if desc == "" {
-		desc = fmt.Sprintf("Reference of the %s custom resource.", names.Kind)
+	if !safeName(name) {
+		return nil, fmt.Errorf("CustomResourceDefinition %s: the name %q cannot be a file name", names.Kind, name)
 	}
 
-	var body strings.Builder
-	if root != nil && root.Description != "" {
-		body.WriteString(escape(root.Description) + "\n\n")
-	}
-	body.WriteString("| | |\n| --- | --- |\n")
-	row := func(k, v string) {
-		if v != "" {
-			fmt.Fprintf(&body, "| %s | %s |\n", k, v)
-		}
-	}
-	row("Group", code(c.Spec.Group))
-	row("Kind", code(names.Kind))
-	row("List kind", code(names.ListKind))
-	row("Plural", code(names.Plural))
-	row("Singular", code(names.Singular))
-	row("Short names", codeList(names.ShortNames))
-	row("Categories", codeList(names.Categories))
-	row("Scope", c.Spec.Scope)
 	var versions []string
 	for _, v := range c.Spec.Versions {
 		var notes []string
@@ -168,75 +140,132 @@ func crdPage(c *crd) (CRDPage, error) {
 		}
 		versions = append(versions, s)
 	}
-	row("Versions", strings.Join(versions, ", "))
 
+	var pages []CRDPage
 	for _, v := range c.Spec.Versions {
-		if !v.Served || v.Schema.OpenAPIV3Schema == nil {
+		root := v.Schema.OpenAPIV3Schema
+		if !v.Served || root == nil {
 			continue
 		}
-		s := v.Schema.OpenAPIV3Schema
-		fmt.Fprintf(&body, "\n## %s\n", v.Name)
-		for _, top := range sortedKeys(s.Properties) {
+		if !safeName(v.Name) {
+			return nil, fmt.Errorf("CustomResourceDefinition %s: the version %q cannot be a directory name", names.Kind, v.Name)
+		}
+		desc := firstSentence(root.Description)
+		if desc == "" {
+			desc = fmt.Sprintf("Reference of the %s custom resource.", names.Kind)
+		}
+
+		var body strings.Builder
+		if root.Description != "" {
+			body.WriteString(escape(root.Description) + "\n\n")
+		}
+		body.WriteString("| | |\n| --- | --- |\n")
+		row := func(k, v string) {
+			if v != "" {
+				fmt.Fprintf(&body, "| %s | %s |\n", k, v)
+			}
+		}
+		row("API version", code(c.Spec.Group+"/"+v.Name))
+		row("Kind", code(names.Kind))
+		row("List kind", code(names.ListKind))
+		row("Plural", code(names.Plural))
+		row("Singular", code(names.Singular))
+		row("Short names", codeList(names.ShortNames))
+		row("Categories", codeList(names.Categories))
+		row("Scope", c.Spec.Scope)
+		row("Versions", strings.Join(versions, ", "))
+
+		// Each field, spec and status among them, is a top-level heading,
+		// so each is in the table of contents and has an anchor.
+		var rows []fieldRow
+		for _, top := range sortedKeys(root.Properties) {
 			if top == "apiVersion" || top == "kind" || top == "metadata" {
 				continue
 			}
-			prop := s.Properties[top]
-			fmt.Fprintf(&body, "\n### %s\n\n", top)
-			if prop.Description != "" {
-				body.WriteString(escape(prop.Description) + "\n\n")
-			}
-			var rows []fieldRow
-			if len(prop.Properties) > 0 {
-				flatten(top, prop, &rows)
-			} else {
-				addField(top, prop, slices.Contains(s.Required, top), &rows)
-			}
-			if len(rows) == 0 {
-				fmt.Fprintf(&body, "%s has no fields.\n", code(top))
-				continue
-			}
-			for i, r := range rows {
-				if i > 0 {
-					body.WriteString("\n")
-				}
-				writeField(&body, r)
-			}
+			addField(top, root.Properties[top], slices.Contains(root.Required, top), &rows)
 		}
-	}
+		for _, r := range rows {
+			body.WriteString("\n")
+			writeField(&body, r)
+		}
 
-	fm := map[string]any{
-		"docsite":     true,
-		"title":       names.Kind,
-		"description": desc,
+		fm := map[string]any{
+			"docsite":     true,
+			"title":       names.Kind,
+			"description": desc,
+		}
+		content, err := render(fm, body.String())
+		if err != nil {
+			return nil, err
+		}
+		pages = append(pages, CRDPage{
+			Name:    v.Name + "/" + name + ".md",
+			Kind:    names.Kind,
+			Group:   c.Spec.Group,
+			Version: v.Name,
+			Content: content,
+		})
 	}
-	content, err := render(fm, body.String())
-	if err != nil {
-		return CRDPage{}, err
-	}
-	p.Content = content
-	return p, nil
+	return pages, nil
 }
 
-// CRDIndex returns a section page that lists the reference pages.
-func CRDIndex(pages []CRDPage) []byte {
+// safeName reports whether s can be one file or directory name.
+func safeName(s string) bool {
+	return s != "" && !strings.ContainsAny(s, `/\`) && !strings.Contains(s, "..")
+}
+
+// CRDIndexes returns the section pages that list the reference pages, by
+// path: _index.md lists the versions, and <version>/_index.md lists the
+// kinds of one version.
+func CRDIndexes(pages []CRDPage) map[string][]byte {
 	sorted := slices.Clone(pages)
 	slices.SortFunc(sorted, func(a, b CRDPage) int {
+		if c := strings.Compare(a.Version, b.Version); c != 0 {
+			return c
+		}
 		if c := strings.Compare(a.Group, b.Group); c != 0 {
 			return c
 		}
 		return strings.Compare(a.Kind, b.Kind)
 	})
-	var body strings.Builder
-	body.WriteString("| Kind | Group |\n| --- | --- |\n")
+	byVersion := map[string][]CRDPage{}
+	var versions []string
 	for _, p := range sorted {
-		fmt.Fprintf(&body, "| [%s](%s) | %s |\n", p.Kind, p.Name, code(p.Group))
+		if _, ok := byVersion[p.Version]; !ok {
+			versions = append(versions, p.Version)
+		}
+		byVersion[p.Version] = append(byVersion[p.Version], p)
 	}
+
+	out := map[string][]byte{}
+	var top strings.Builder
+	top.WriteString("| Version | Kinds |\n| --- | --- |\n")
+	for _, v := range versions {
+		var kinds []string
+		for _, p := range byVersion[v] {
+			kinds = append(kinds, fmt.Sprintf("[%s](%s)", p.Kind, p.Name))
+		}
+		fmt.Fprintf(&top, "| [%s](%s/_index.md) | %s |\n", v, v, strings.Join(kinds, ", "))
+
+		var body strings.Builder
+		body.WriteString("| Kind | Group |\n| --- | --- |\n")
+		for _, p := range byVersion[v] {
+			fmt.Fprintf(&body, "| [%s](%s) | %s |\n", p.Kind, path.Base(p.Name), code(p.Group))
+		}
+		out[v+"/_index.md"] = section(v, fmt.Sprintf("The custom resources of API version %s.", v), body.String())
+	}
+	out["_index.md"] = section("Custom resources",
+		"The reference of each custom resource, by API version, made from its CustomResourceDefinition.", top.String())
+	return out
+}
+
+func section(title, description, body string) []byte {
 	fm := map[string]any{
 		"docsite":     true,
-		"title":       "Custom resources",
-		"description": "The reference of each custom resource, made from its CustomResourceDefinition.",
+		"title":       title,
+		"description": description,
 	}
-	content, _ := render(fm, body.String()) // a map of strings always encodes
+	content, _ := render(fm, body) // a map of strings always encodes
 	return content
 }
 
@@ -342,16 +371,15 @@ func escape(s string) string {
 	return b.String()
 }
 
-// writeField writes one field as a heading, so each field has an anchor a
-// link can point to, followed by a line for each of its type, required and
-// description. A heading keeps a long field path on one line, where a narrow
-// table column breaks it at each character.
+// writeField writes one field as a top-level heading, so each field has an
+// anchor a link can point to and an entry in the table of contents,
+// followed by a line for each of its type, required and description.
 func writeField(w *strings.Builder, r fieldRow) {
 	req := "no"
 	if r.required {
 		req = "yes"
 	}
-	fmt.Fprintf(w, "#### %s\n\n", code(r.path))
+	fmt.Fprintf(w, "## %s\n\n", code(r.path))
 	fmt.Fprintf(w, "**Type:** %s\\\n", code(r.typ))
 	fmt.Fprintf(w, "**Required:** %s", req)
 	if d := oneLine(r.desc); d != "" {
