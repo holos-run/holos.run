@@ -120,6 +120,56 @@ when `site/content/` differs from what is committed, so the committed pages
 always match the pins. Hugo builds from the committed pages, with no clone.
 `.gitattributes` marks them generated, so a diff on GitHub folds them.
 
+## The bump bot
+
+`.github/workflows/bump.yaml` runs `cmd/bump` once a day, and on demand
+with an optional `source` input. For each source it:
+
+1. lists the tags of the repository and takes the highest release `vX.Y.Z`
+   above the pinned tag. Prereleases and other tags do not count. A source
+   with no newer release is left alone;
+2. checks that the pinned tag still names the pinned commit, and fails the
+   source if the tag moved or is gone;
+3. writes the new tag and its commit into `sources.cue`, runs
+   `go run ./cmd/generate -source <name>`, and commits both on top of
+   `main`. It commits on `bot/bump-<name>-next`, then force-moves
+   `bot/bump-<name>` to the commit, so a failed commit leaves the pull
+   request as it was;
+4. opens a pull request from that branch, or updates the one already open.
+   Its body names the old and new tags and commits and links the compare
+   view of the two releases.
+
+Each source runs in a job of its own, so a broken release fails its own
+job and no other. A run leaves an open pull request alone while it still
+proposes the newest release on top of the head of `main`.
+
+A person reviews each pull request, its pages and its preview, and merges
+it. The workflow never merges. It commits through GitHub's
+`createCommitOnBranch` mutation, which signs the commit and makes the App
+its author. The commit has no `Signed-off-by` trailer; the DCO check passes
+a pull request a bot opened. The App's setup is in CI and deploys, below.
+
+The bot force-resets the `bot/bump-*` branches, so do not push to them by
+hand; a push there is lost on the next run. Closing a bump pull request does
+not decline the release: the next run opens it again. To hold a source back,
+leave its pull request open and unmerged: the bot keeps it current but
+never merges it.
+
+To see what it would do, with no token and no change, from the repository
+root:
+
+```sh
+go run ./cmd/bump -dry-run
+go run ./cmd/bump -dry-run -source holos
+```
+
+To run it for real by hand, set `GITHUB_TOKEN` to a token that can write
+contents and pull requests of holos-run/holos.run, and leave out
+`-dry-run`. It refuses to run while `sources.cue` or `site/content` has
+uncommitted changes, and puts both back as `HEAD` has them after each
+source. `-list` prints the names of the sources as JSON, which the workflow
+uses for its jobs.
+
 ## Capabilities
 
 A capability is a page of type `capabilities` at `/capabilities/<slug>/`,
@@ -425,7 +475,7 @@ environment's secrets and variables are on its own page.
 | Variable | `SITE_PREVIEW_ENABLED` | Repository | `true` turns previews on. |
 | Variable | `SITE_PRODUCTION_ENABLED` | Repository | `true` turns production deploys on. |
 | Environment | `holos-run-bump` | Environments | Deployment branches limited to `main` alone. Only the bump workflow names it. |
-| Variable | `BUMP_APP_ID` | Environment `holos-run-bump` | The App ID of the GitHub App below. |
+| Variable | `BUMP_APP_ID` | Repository | The App ID of the GitHub App below. Set, it turns the bump workflow on. It is a repository variable so that the workflow names the environment only once it is set. |
 | Secret | `BUMP_APP_PRIVATE_KEY` | Environment `holos-run-bump` | The whole `.pem` private key of the GitHub App, from `-----BEGIN` to `-----END`. |
 
 A Pages token reaches every project in the account, go.holos.run's among
@@ -478,16 +528,21 @@ holds for the bot's branches.
      permission at No access, and every organization and account
      permission too.
    - Where can this GitHub App be installed: Only on this account.
-2. Create the App. On its page, copy the App ID into `BUMP_APP_ID`. Under
-   Private keys, Generate a private key; the browser downloads a `.pem` file.
+2. Create the App. On its page, note the App ID. Under Private keys,
+   Generate a private key; the browser downloads a `.pem` file.
 3. Install App, holos-run, Only select repositories: holos-run/holos.run
    alone.
 4. Make the `holos-run-bump` environment with its deployment branch rule
-   (`main` alone). Add the variable `BUMP_APP_ID` and the secret
-   `BUMP_APP_PRIVATE_KEY`, the contents of the `.pem` file. Then delete the
-   `.pem` file; a new key can be generated at any time.
+   (`main` alone). Add the secret `BUMP_APP_PRIVATE_KEY`, the contents of
+   the `.pem` file. Then delete the `.pem` file; a new key can be generated
+   at any time.
 5. Do not add the App to the bypass list of the `main` ruleset. Its pull
    requests pass the same checks as anyone's, and a person merges them.
+6. Last, set the repository variable `BUMP_APP_ID` to the App ID. The next
+   scheduled run, or a manual run of the bump workflow on `main`, opens a
+   pull request for each source with a newer release.
+
+Until `BUMP_APP_ID` is set, each run skips the bump and its summary says so.
 
 The preview build runs a pull request's code, the Go tests and Hugo,
 but holds no secret; the preview job runs none of it and only uploads the

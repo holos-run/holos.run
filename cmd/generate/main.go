@@ -21,6 +21,8 @@ import (
 	"fmt"
 	"io"
 	"os"
+
+	"github.com/holos-run/holos.run/internal/pins"
 )
 
 func main() {
@@ -51,12 +53,12 @@ type options struct {
 
 // run generates the sources opts names, and logs a line a source to w.
 func run(opts options, w io.Writer) error {
-	srcs, err := loadPins(opts.pins)
+	srcs, err := pins.Load(opts.pins)
 	if err != nil {
 		return err
 	}
 	if opts.source != "" {
-		var one []source
+		var one []pins.Source
 		for _, s := range srcs {
 			if s.Name == opts.source {
 				one = append(one, s)

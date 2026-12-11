@@ -1,0 +1,121 @@
+# Proposes the newest release of each source in sources.cue, once a day and
+# on demand: cmd/bump writes the new pin, generates the source's pages, and
+# opens or updates a pull request from bot/bump-<name>. A person reviews and
+# merges it; this workflow never merges, and its GitHub App is not on the
+# bypass list of the main ruleset (site/README.md, The bump bot).
+#
+# The job that writes holds a token of the bump App, minted in the
+# holos-run-bump environment, which opens for main alone. The App's commits
+# go through GitHub's createCommitOnBranch mutation, so GitHub signs them,
+# and its pull requests start the site and DCO workflows as anyone's do.
+# GITHUB_TOKEN reads the repository and nothing more. It never uses
+# pull_request_target.
+#
+# The workflow is off until the repository variable BUMP_APP_ID is set. It
+# is a repository variable, not an environment one, so a job "if" can read
+# it and no run names holos-run-bump before it exists: a run that names an
+# environment that does not exist creates it without protection.
+name: bump
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: The source to bump, by name; every source when empty.
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  off:
+    name: Off
+    if: vars.BUMP_APP_ID == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: the bump bot is off
+        run: |
+          echo "Bump skipped: the bump bot is off; set the repository variable BUMP_APP_ID to turn it on (site/README.md, The bump bot's GitHub App)." >> "${GITHUB_STEP_SUMMARY}"
+
+  sources:
+    name: Sources
+    if: vars.BUMP_APP_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      # The input reaches the program through the environment, never
+      # through an expression in the script.
+      - name: list
+        id: list
+        env:
+          SOURCE: ${{ inputs.source }}
+        run: |
+          names="$(go run ./cmd/bump -list -source "${SOURCE}")"
+          echo "names=${names}" >> "${GITHUB_OUTPUT}"
+
+  bump:
+    name: Bump ${{ matrix.source }}
+    needs: sources
+    # -source names one source, so the list is empty only when sources.cue
+    # pins none.
+    if: needs.sources.outputs.names != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Holds BUMP_APP_PRIVATE_KEY, and opens for main alone.
+    environment: holos-run-bump
+    strategy:
+      # A broken release fails its own source and no other.
+      fail-fast: false
+      matrix:
+        source: ${{ fromJSON(needs.sources.outputs.names) }}
+    concurrency:
+      group: bump-${{ matrix.source }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      # A token of the App for holos.run alone, with the App's permissions:
+      # contents and pull requests, read and write. It expires within the
+      # hour, and the action revokes it when the job ends.
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        id: token
+        with:
+          app-id: ${{ vars.BUMP_APP_ID }}
+          private-key: ${{ secrets.BUMP_APP_PRIVATE_KEY }}
+          owner: holos-run
+          repositories: holos.run
+
+      - name: bump
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ steps.token.outputs.token }}
+          SOURCE: ${{ matrix.source }}
+        run: |
+          echo "### ${SOURCE}" >> "${GITHUB_STEP_SUMMARY}"
+          go run ./cmd/bump -source "${SOURCE}" -repo "${GITHUB_REPOSITORY}" | tee -a "${GITHUB_STEP_SUMMARY}"
