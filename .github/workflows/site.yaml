@@ -155,8 +155,8 @@ jobs:
           echo "Preview skipped: the pull request comes from a fork, which gets no secrets." >> "${GITHUB_STEP_SUMMARY}"
 
       # Deploys are off until the maintainer opts in with a variable, so no
-      # run names the holos-run-site environment before it exists with its
-      # branch rule (site/README.md, CI and deploys).
+      # run names the holos-run-site-preview or holos-run-site environment
+      # before it exists (site/README.md, CI and deploys).
       - name: previews are off
         if: github.event_name == 'pull_request' && vars.SITE_PREVIEW_ENABLED != 'true'
         run: |
@@ -210,6 +210,9 @@ jobs:
       vars.SITE_PREVIEW_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Holds CLOUDFLARE_PREVIEW_API_TOKEN, so no other job or workflow can
+    # read it.
+    environment: holos-run-site-preview
     permissions:
       contents: read
       pull-requests: write
@@ -226,7 +229,7 @@ jobs:
           CLOUDFLARE_PREVIEW_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
         run: |
           missing=()
-          [ -n "${CLOUDFLARE_PREVIEW_API_TOKEN}" ] || missing+=("secret CLOUDFLARE_PREVIEW_API_TOKEN")
+          [ -n "${CLOUDFLARE_PREVIEW_API_TOKEN}" ] || missing+=("secret CLOUDFLARE_PREVIEW_API_TOKEN (environment holos-run-site-preview)")
           [ -n "${CLOUDFLARE_ACCOUNT_ID}" ] || missing+=("variable CLOUDFLARE_ACCOUNT_ID")
           [ -n "${CLOUDFLARE_PAGES_PROJECT}" ] || missing+=("variable CLOUDFLARE_PAGES_PROJECT")
           if [ "${#missing[@]}" -gt 0 ]; then

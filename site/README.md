@@ -403,35 +403,90 @@ pushes.
 Both deploys are off until turned on, and the run summary says which
 variable turns each on. Once on, a deploy whose secret or variables are
 missing is skipped, not failed, with a line in the run summary naming what is
-missing. Everything below is made in holos-run/holos.run's settings, with
-exactly these names:
+missing.
+
+### Settings
+
+Everything below is made in holos-run/holos.run's settings, with exactly
+these names. Repository variables are under Settings, Secrets and variables,
+Actions, Variables. Environments are under Settings, Environments; an
+environment's secrets and variables are on its own page.
 
 | Kind | Name | Where | Value |
 | --- | --- | --- | --- |
 | Variable | `CLOUDFLARE_ACCOUNT_ID` | Repository | The Cloudflare account that holds the Pages project. |
 | Variable | `CLOUDFLARE_PAGES_PROJECT` | Repository | The Pages project's name; a direct-upload project with `main` as its production branch. |
 | Variable | `CLOUDFLARE_ANALYTICS_TOKEN` | Repository | The Web Analytics beacon token. It is public, in every page, so a variable, not a secret; only `main` builds set it. |
-| Secret | `CLOUDFLARE_PREVIEW_API_TOKEN` | Repository | A token with Cloudflare Pages edit rights, for previews. |
-| Environment | `holos-run-site` | Environments | Deployment branches limited to `main` alone (selected branches, `main`). |
+| Environment | `holos-run-site-preview` | Environments | No deployment branch rule: a preview deploys from a pull request's branch. |
+| Secret | `CLOUDFLARE_PREVIEW_API_TOKEN` | Environment `holos-run-site-preview` | A token with Cloudflare Pages edit rights, for previews. |
+| Environment | `holos-run-site` | Environments | Deployment branches limited to `main` alone (Selected branches and tags, the rule `main`). |
 | Secret | `CLOUDFLARE_API_TOKEN` | Environment `holos-run-site` | A token with Cloudflare Pages edit rights, for production. |
 | Variable | `SITE_PREVIEW_ENABLED` | Repository | `true` turns previews on. |
 | Variable | `SITE_PRODUCTION_ENABLED` | Repository | `true` turns production deploys on. |
+| Environment | `holos-run-bump` | Environments | Deployment branches limited to `main` alone. Only the bump workflow names it. |
+| Variable | `BUMP_APP_ID` | Environment `holos-run-bump` | The App ID of the GitHub App below. |
+| Secret | `BUMP_APP_PRIVATE_KEY` | Environment `holos-run-bump` | The whole `.pem` private key of the GitHub App, from `-----BEGIN` to `-----END`. |
 
 A Pages token reaches every project in the account, go.holos.run's among
 them, unless Cloudflare lets it be scoped to one project; if it does, scope
-both tokens to the site's Pages project. The production token lives only in
-the protected environment, which only a run on `main` can open. A run that
-names an environment that does not exist creates it without protection, so
-the production job does not name `holos-run-site` until
-`SITE_PRODUCTION_ENABLED` is set. Turn deploys on in this order:
+both tokens to the site's Pages project. Each token lives only in its own
+environment, so only the job that names the environment can read it, and the
+production environment opens only for a run on `main`. A run that names an
+environment that does not exist creates it without protection, so neither
+deploy job names its environment until its `SITE_*_ENABLED` variable is set.
 
-1. Make the Pages project, and set `CLOUDFLARE_ACCOUNT_ID`,
-   `CLOUDFLARE_PAGES_PROJECT` and `CLOUDFLARE_ANALYTICS_TOKEN`.
-2. Add `CLOUDFLARE_PREVIEW_API_TOKEN`, then set `SITE_PREVIEW_ENABLED` to
-   `true`.
-3. Make the `holos-run-site` environment and its deployment branch rule
-   (`main` alone), add `CLOUDFLARE_API_TOKEN` to it, and only then set
-   `SITE_PRODUCTION_ENABLED` to `true`.
+### Cloudflare
+
+Turn deploys on in this order:
+
+1. In Cloudflare, Workers & Pages, Create, Pages, Use direct upload: make the
+   Pages project, with `main` as its production branch. Upload any small
+   folder to create it; the workflow deploys the site. Set
+   `CLOUDFLARE_ACCOUNT_ID` (on the account's overview page) and
+   `CLOUDFLARE_PAGES_PROJECT` (the project's name).
+2. In Cloudflare, Analytics & Logs, Web Analytics: add the site and copy the
+   token from its JavaScript snippet into `CLOUDFLARE_ANALYTICS_TOKEN`.
+3. In Cloudflare, My Profile, API Tokens, Create Token, Custom token: make
+   two tokens, each with the permission Account, Cloudflare Pages, Edit, on
+   this account alone. Name one for previews and one for production.
+4. Make the `holos-run-site-preview` environment, add the preview token to it
+   as `CLOUDFLARE_PREVIEW_API_TOKEN`, then set `SITE_PREVIEW_ENABLED` to
+   `true`. The next pull request from a branch of this repository gets a
+   comment with its preview URL.
+5. Make the `holos-run-site` environment and its deployment branch rule
+   (`main` alone), add the production token to it as `CLOUDFLARE_API_TOKEN`,
+   and only then set `SITE_PRODUCTION_ENABLED` to `true`. The next push to
+   `main`, or a manual run of the workflow on `main`, deploys to the project's
+   `pages.dev` address.
+
+### The bump bot's GitHub App
+
+The bump workflow opens a pull request when a source makes a new release. It
+uses a token of a GitHub App, since a pull request that `GITHUB_TOKEN` opens
+starts no workflow, so its checks would never run. The App commits through
+GitHub's API, which signs the commits, so the signed-commit rule of `main`
+holds for the bot's branches.
+
+1. In the holos-run organization, Settings, Developer settings, GitHub Apps,
+   New GitHub App:
+   - GitHub App name: `holos-run-bump`, or any free name.
+   - Homepage URL: `https://holos.run`.
+   - Webhook: clear Active. The App needs no events.
+   - Repository permissions: Contents, Read and write; Pull requests, Read
+     and write. Metadata, Read-only, is set for you. Leave every other
+     permission at No access, and every organization and account
+     permission too.
+   - Where can this GitHub App be installed: Only on this account.
+2. Create the App. On its page, copy the App ID into `BUMP_APP_ID`. Under
+   Private keys, Generate a private key; the browser downloads a `.pem` file.
+3. Install App, holos-run, Only select repositories: holos-run/holos.run
+   alone.
+4. Make the `holos-run-bump` environment with its deployment branch rule
+   (`main` alone). Add the variable `BUMP_APP_ID` and the secret
+   `BUMP_APP_PRIVATE_KEY`, the contents of the `.pem` file. Then delete the
+   `.pem` file; a new key can be generated at any time.
+5. Do not add the App to the bypass list of the `main` ruleset. Its pull
+   requests pass the same checks as anyone's, and a person merges them.
 
 The preview build runs a pull request's code, the Go tests and Hugo,
 but holds no secret; the preview job runs none of it and only uploads the
