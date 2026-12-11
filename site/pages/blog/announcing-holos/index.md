@@ -22,21 +22,21 @@ manifests pattern as a data pipeline to fully render manifests generated from
 title: Rendering Overview
 ---
 graph LR
-    Platform[<a href="https://holos.run/docs/v1alpha5/api/author/#Platform">Platform</a>]
-    Component[<a href="https://holos.run/docs/v1alpha5/api/author/#ComponentConfig">Components</a>]
+    Platform[<a href="/docs/holos/v1alpha5/api/author/#Platform">Platform</a>]
+    Component[<a href="/docs/holos/v1alpha5/api/author/#ComponentConfig">Components</a>]
 
-    Helm[<a href="https://holos.run/docs/v1alpha5/api/author/#Helm">Helm</a>]
-    Kustomize[<a href="https://holos.run/docs/v1alpha5/api/author/#Kustomize">Kustomize</a>]
-    Kubernetes[<a href="https://holos.run/docs/v1alpha5/api/author/#Kubernetes">Kubernetes</a>]
+    Helm[<a href="/docs/holos/v1alpha5/api/author/#Helm">Helm</a>]
+    Kustomize[<a href="/docs/holos/v1alpha5/api/author/#Kustomize">Kustomize</a>]
+    Kubernetes[<a href="/docs/holos/v1alpha5/api/author/#Kubernetes">Kubernetes</a>]
 
-    BuildPlan[<a href="https://holos.run/docs/v1alpha5/api/core/#BuildPlan">BuildPlan</a>]
+    BuildPlan[<a href="/docs/holos/v1alpha5/api/core/#BuildPlan">BuildPlan</a>]
 
-    ResourcesArtifact[<a href="https://holos.run/docs/v1alpha5/api/core/#Artifact">Resources<br/>Artifact</a>]
-    GitOpsArtifact[<a href="https://holos.run/docs/v1alpha5/api/core/#Artifact">GitOps<br/>Artifact</a>]
+    ResourcesArtifact[<a href="/docs/holos/v1alpha5/api/core/#Artifact">Resources<br/>Artifact</a>]
+    GitOpsArtifact[<a href="/docs/holos/v1alpha5/api/core/#Artifact">GitOps<br/>Artifact</a>]
 
-    Generators[<a href="https://holos.run/docs/v1alpha5/api/core/#Generator">Generators</a>]
-    Transformers[<a href="https://holos.run/docs/v1alpha5/api/core/#Transformer">Transformers</a>]
-    Validators[<a href="https://holos.run/docs/v1alpha5/api/core/#Validator">Validators</a>]
+    Generators[<a href="/docs/holos/v1alpha5/api/core/#Generator">Generators</a>]
+    Transformers[<a href="/docs/holos/v1alpha5/api/core/#Transformer">Transformers</a>]
+    Validators[<a href="/docs/holos/v1alpha5/api/core/#Validator">Validators</a>]
     Files[Manifest<br/>Files]
 
     Platform --> Component
@@ -127,8 +127,8 @@ software into Kubernetes like we felt.
 [Open Infrastructure Services]: https://openinfrastructure.co/
 [Why are we templating YAML]: https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=https%3A%2F%2Fleebriggs.co.uk%2Fblog%2F2019%2F02%2F07%2Fwhy-are-we-templating-yaml&sort=byDate&type=story
 
-[Tutorial]: /docs/v1alpha5/tutorial/overview/
-[Topics]: /docs/v1alpha5/topics/
+[Tutorial]: /docs/holos/v1alpha5/tutorial/overview/
+[Topics]: /docs/holos/v1alpha5/topics/
 
 [Holos]: https://holos.run/
 [Helm]: https://helm.sh/

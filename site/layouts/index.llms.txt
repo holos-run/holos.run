@@ -20,9 +20,7 @@ Holos is built in the open in several repositories, chief among them holos-run/d
 ## {{ .LinkTitle }}
 
 {{ template "llms-entry" . }}
-{{- range .RegularPages.ByWeight }}
-{{ template "llms-entry" . }}
-{{- end }}
+{{- template "llms-tree" . }}
 {{- end }}
 {{- end }}
 {{- end }}

@@ -152,6 +152,27 @@ h3, .h3 { font-size: $h3-font-size; }
   table {
     color: $sol-base1;
   }
+
+  // A table takes the whole column. Docsy caps it at 80%, as it does prose,
+  // which leaves too little room for a reference table's Description.
+  > table {
+    max-width: 100%;
+  }
+
+  // A code block in an alert wraps its long lines: a block that scrolls
+  // must take the keyboard focus, and an alert's is narrower than the page.
+  .alert pre,
+  .alert pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  // Code in a cell, such as a CRD field path like
+  // spec.clientRoles[].clientRef, may wrap anywhere, so a long path does not
+  // widen its column until the table scrolls.
+  table code {
+    overflow-wrap: anywhere;
+  }
 }
 
 // Navbar: base02, with the menu in base1 and the active item in base2.
@@ -687,6 +708,93 @@ h3, .h3 { font-size: $h3-font-size; }
       li {
         margin: 0 10pt 0 0;
       }
+    }
+  }
+}
+
+// The code map of the holos docs (_codemap.scss, which the library's
+// scripts/codemap-to-docsy.py writes), held to WCAG AA. On screen its dim
+// text, yellow and red accents and warning title measure 3.9 to 4.4 on
+// base02, a code comment 2.83, and the terminal's title 3.97 on its bar.
+// Each is lightened to 4.7 or more. In print the map takes the Solarized
+// Light colours of the rest of the page, since its cards, callouts and code
+// would keep their dark backgrounds.
+.codemap {
+  --text-dim: #{$sol-base1};
+  --text-faint: #{$sol-base1};
+  --accent-2: #c9a000;
+  --accent-3: #f07a75;
+
+  .callout.warn .co-title,
+  .tag.confirm {
+    color: #e0a856;
+  }
+
+  .tok-com {
+    color: #949cae;
+  }
+
+  // The command in a terminal's title bar sets its colour inline.
+  .terminal .tbar span {
+    color: #8a93a6 !important;
+  }
+
+  // A code block wraps its long lines, so it never scrolls: a scrolling
+  // block would need to take the keyboard focus.
+  pre,
+  pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media print {
+  .codemap {
+    --bg: #{$hr-print-bg};
+    --bg-elev: #{$hr-print-bg};
+    --bg-sunken: #{$hr-print-bg};
+    --code-bg: #{$hr-print-bg};
+    --code-fg: #{$hr-print-text};
+    --text: #{$hr-print-text};
+    --text-dim: #{$hr-print-text};
+    --text-faint: #{$hr-print-text};
+    --border: #{$sol-base1};
+    --accent: #{$hr-print-link};
+    --accent-2: #7a5c00;
+    --accent-3: #b3261e;
+    --accent-soft: #{$hr-print-bg};
+    --accent-2-soft: #{$hr-print-bg};
+
+    .callout.warn .co-title,
+    .tag.confirm,
+    .tok-fn {
+      color: #9a4a00;
+    }
+
+    // The code tokens in Solarized Light's accents, darkened to AA on base2
+    // and base3.
+    .tok-key {
+      color: $hr-print-link;
+    }
+
+    .tok-str {
+      color: #4d6600;
+    }
+
+    .tok-num {
+      color: #7a5c00;
+    }
+
+    // The print stylesheet keeps code on base2, where base01 is 4.39.
+    .tok-com,
+    .tok-punc {
+      color: $hr-print-heading;
+    }
+
+    .lede,
+    .card h3,
+    .card h4 {
+      color: $hr-print-heading;
     }
   }
 }
