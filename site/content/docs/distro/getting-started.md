@@ -1,6 +1,6 @@
 ---
 source_path: docs/getting-started.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: 'The distro is climbed in three rungs, each a choice to go further: look at a render, build a cluster on your own machine with a workload of yours on it, then run it for real. This guide is where the commands for the first two are written, from a clone to your own workload behind sign-in; follow it alone, top to bottom. AGENTS.md says what each rung takes and what tidepool does to your machine, and terms with a meaning of their own here are in the glossary.'
 title: Getting started
@@ -11,7 +11,7 @@ The distro is climbed in three rungs, each a choice to go further: look at a
 render, build a cluster on your own machine with a workload of yours on it,
 then run it for real. This guide is where the commands for the first two are
 written, from a clone to your own workload behind sign-in; follow it alone,
-top to bottom. [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.3.0/AGENTS.md) says what each rung takes and what
+top to bottom. [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.3.1/AGENTS.md) says what each rung takes and what
 tidepool does to your machine, and terms with a meaning of their own here are
 in the [glossary](/docs/distro/glossary/).
 
@@ -194,7 +194,7 @@ This guide forks, because its goal is your own workload.
   does), and `certutil` for the browser's trust.
 - Ports 443, 80 and 5001 free on the loopback, and tidepool's subnet free:
   `subnet` in
-  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.3.0/providers/talos/clusters/tidepool/talosvm.json)
+  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.3.1/providers/talos/clusters/tidepool/talosvm.json)
   names it.
 - A GitHub account, and a way to push to your fork from this machine: an SSH
   key or a token.
@@ -561,7 +561,7 @@ Logging in with kubectl for `kubectl` as yourself through Keycloak.
 
 **Temporal.** On shipyard, the one cluster that runs Temporal, a claim opts
 in with `temporal: true`, and its owners and editors run workers for its
-workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.3.0/docs/temporal.md) is
+workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.3.1/docs/temporal.md) is
 the guide, from opting in to a worker and what to check when a call is
 refused.
 

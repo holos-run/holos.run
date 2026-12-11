@@ -18,7 +18,7 @@ projects:
   - name: BuildKit
     url: https://github.com/moby/buildkit
 source_path: docs/capabilities/signed-and-governed-delivery.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: Argo CD syncs a cluster only from commits signed by a trusted key, and images are stored in a registry inside the platform.
 title: Signed and governed delivery

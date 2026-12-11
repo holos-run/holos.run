@@ -1,6 +1,6 @@
 ---
 source_path: docs/capabilities/README.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: A capability is what the distribution does for a platform, such as identity for people and agents or a zero-trust network, built from components that upstream projects and their vendors make. The list, with each capability's components, projects and vendors, is on the website at holos.run/capabilities.
 title: Capabilities
@@ -14,7 +14,7 @@ components, projects and vendors, is on the website at
 [holos.run/capabilities](https://holos.run/capabilities/).
 
 The capabilities are defined in CUE in
-[`holos/capabilities/`](https://github.com/holos-run/distro/tree/v0.3.0/holos/capabilities). Each names its verb
+[`holos/capabilities/`](https://github.com/holos-run/distro/tree/v0.3.1/holos/capabilities). Each names its verb
 (secure, contain, control, monitor or evaluate) or the platform group, a
 one-line outcome, the components that deliver it as the registry knows them,
 the upstream projects, and the vendors who publicly sell a commercial offer on
@@ -26,9 +26,9 @@ page lists the components that deliver it.
 Each capability has one page in this directory, named by its slug, such as
 [`identity.md`](/capabilities/identity/). holos.run publishes it at
 `/capabilities/<slug>/` under the
-[docsite contract](https://holos.run/docs/contract/). The front matter of the
+[docsite contract](https://github.com/holos-run/holos.run/blob/main/docs/contract.md). The front matter of the
 page is made from the CUE by `go generate ./...`
-([`cmd/capability-pages`](https://github.com/holos-run/distro/tree/v0.3.0/cmd/capability-pages)), and is committed. Do
+([`cmd/capability-pages`](https://github.com/holos-run/distro/tree/v0.3.1/cmd/capability-pages)), and is committed. Do
 not edit it by hand. The prose below it is written by hand, in three sections,
 `## What it does`, `## How Holos delivers it` and `## Evidence`. The site
 places the projects and vendors after the first section and the components

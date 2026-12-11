@@ -9,7 +9,7 @@ projects:
     note: The holos-run fork of the command-line tool, which talks to the platform's machines-api.
     url: https://github.com/holos-run/flyctl
 source_path: docs/capabilities/developer-delivery.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: A developer deploys an app and its previews with a stock command-line tool, inside the platform's guard rails.
 title: Developer delivery

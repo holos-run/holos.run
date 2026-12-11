@@ -5,7 +5,7 @@ outcome: Holos offers a robust configuration layer that lets your existing SRE, 
 planned: true
 projects: []
 source_path: docs/capabilities/monitoring.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: Holos offers a robust configuration layer that lets your existing SRE, platform and product teams add the dashboards and alerts they need most.
 title: Monitoring

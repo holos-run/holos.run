@@ -19,7 +19,7 @@ projects:
     note: A helper the components that need a login in front of them render, not a component of its own.
     url: https://oauth2-proxy.github.io/oauth2-proxy/
 source_path: docs/capabilities/identity.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: People sign in through one identity provider that federates to your existing enterprise SSO provider, so no users are migrated. Product engineering and platform teams keep authorization and RBAC, with their groups in git and enforced at the Kubernetes API; security teams keep authentication and can revoke credentials quickly. Agents and workloads carry identities of their own.
 title: Identity for people and agents

@@ -12,7 +12,7 @@ projects:
   - name: Holos Secrets Manager
     url: https://github.com/holos-run/secrets-manager
 source_path: docs/capabilities/secrets.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: Platform secrets are made in one place and copied to the workloads that need them, never written to git.
 title: Secrets

@@ -19,7 +19,7 @@ projects:
   - name: Gateway API
     url: https://gateway-api.sigs.k8s.io/
 source_path: docs/capabilities/zero-trust-network.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at waypoints and gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
 title: Zero-trust network

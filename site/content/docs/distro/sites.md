@@ -1,6 +1,6 @@
 ---
 source_path: docs/sites.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: 'This guide is for a fork that runs clusters at a site of its own: a few hosts, a network and a resolver, as the garage is for holos-run/distro. It says where the site''s real values go, how to render and build with them, and what a fork commits, so that a public fork does not publish its network.'
 title: A site of your own
@@ -13,7 +13,7 @@ what a fork commits, so that a public fork does not publish its network.
 
 A site's values are its addresses, its domains, its owners and its Ceph
 cluster: `sites.<name>` and the site's clusters in
-[`holos/clusters.cue`](https://github.com/holos-run/distro/blob/v0.3.0/holos/clusters.cue), and each cluster's
+[`holos/clusters.cue`](https://github.com/holos-run/distro/blob/v0.3.1/holos/clusters.cue), and each cluster's
 `talosvm.json`. They do not go in the fork. The public CUE holds the site and
 its clusters with example values as defaults, and the real values are in a
 site directory, kept outside the checkout, in a private repository of its
@@ -60,13 +60,13 @@ A site directory is laid out as the garage's is:
 - **`network.json`** is the node network of every Proxmox cluster of the
   site: `nodeSubnet`, `gateway`, `nameserver` and the `reservations` no node
   may take, such as the ingress Gateways' addresses. Its format and checks are
-  in [The site's node network](https://github.com/holos-run/distro/blob/v0.3.0/providers/talos/README.md#the-sites-node-network).
+  in [The site's node network](https://github.com/holos-run/distro/blob/v0.3.1/providers/talos/README.md#the-sites-node-network).
 - **`clusters/<cluster>/talosvm.json`** is the cluster's config for
   `talosvm`, its Talos version, sizes and first address
-  ([Config](https://github.com/holos-run/distro/blob/v0.3.0/providers/talos/README.md#config)), and
+  ([Config](https://github.com/holos-run/distro/blob/v0.3.1/providers/talos/README.md#config)), and
   **`clusters/<cluster>/systemd/`** holds the cluster's systemd drop-ins,
   such as the etcd snapshot timer's
-  ([etcd snapshots](https://github.com/holos-run/distro/blob/v0.3.0/providers/talos/README.md#etcd-snapshots)).
+  ([etcd snapshots](https://github.com/holos-run/distro/blob/v0.3.1/providers/talos/README.md#etcd-snapshots)).
 
 The site directory must be outside the fork's checkout: `cmd/render` refuses
 a site directory in the git checkout, or one whose `cue/` is, links resolved.
@@ -74,9 +74,9 @@ a site directory in the git checkout, or one whose `cue/` is, links resolved.
 ## Adding a site and its clusters
 
 1. **Add the site and its clusters to the public CUE**, in
-   `holos/clusters.cue`, as [Clusters](https://github.com/holos-run/distro/blob/v0.3.0/holos/README.md#clusters) and
+   `holos/clusters.cue`, as [Clusters](https://github.com/holos-run/distro/blob/v0.3.1/holos/README.md#clusters) and
    [Adding a
-   cluster](https://github.com/holos-run/distro/blob/v0.3.0/holos/README.md#adding-a-cluster) say, with every value the
+   cluster](https://github.com/holos-run/distro/blob/v0.3.1/holos/README.md#adding-a-cluster) say, with every value the
    site sets written as a default that is an example value: an address in
    RFC 5737's documentation networks, `192.0.2.0/24`, `198.51.100.0/24` and
    `203.0.113.0/24`, and a name under `example.com`, `example.net`,
@@ -117,7 +117,7 @@ a site directory in the git checkout, or one whose `cue/` is, links resolved.
 
    Its pins go in `holos/pins/alpha.cue`, a copy of another cluster's with
    the name changed ([Adding a
-   cluster](https://github.com/holos-run/distro/blob/v0.3.0/holos/README.md#adding-a-cluster), step 2). `source` is where
+   cluster](https://github.com/holos-run/distro/blob/v0.3.1/holos/README.md#adding-a-cluster), step 2). `source` is where
    the cluster's Argo CD syncs from. A fork's own cluster follows the fork,
    not `upstream`, which is holos-run/distro's `main` with the garage's
    signing keys: `fork.repoURL` is the fork's repository, from
@@ -178,7 +178,7 @@ a site directory in the git checkout, or one whose `cue/` is, links resolved.
    the `fsid` above, so check those by hand. It does not
    read a CustomResourceDefinition, or a name under `.invalid` or
    `.localhost` (`cmd/render/main.go`, A site directory;
-   [Render](https://github.com/holos-run/distro/blob/v0.3.0/holos/README.md#render)).
+   [Render](https://github.com/holos-run/distro/blob/v0.3.1/holos/README.md#render)).
 
 4. **Know where the render can deploy from.** A public fork cannot deploy
    its site's values from git today. Every cluster's Argo CD syncs a git
@@ -186,7 +186,7 @@ a site directory in the git checkout, or one whose `cue/` is, links resolved.
    the example values; a cluster that synced it would run with them.
    Deploying the site's render as an artifact, outside git, needs the render
    worker, which is not built yet ([What the fork commits](#what-the-fork-commits),
-   below). [Adding a cluster](https://github.com/holos-run/distro/blob/v0.3.0/holos/README.md#adding-a-cluster) renders
+   below). [Adding a cluster](https://github.com/holos-run/distro/blob/v0.3.1/holos/README.md#adding-a-cluster) renders
    with `render.sh`, merges and syncs from git, so its steps 3 and on deploy
    your site's values only from a private fork.
 
@@ -196,15 +196,15 @@ a site directory in the git checkout, or one whose `cue/` is, links resolved.
    restart a Proxmox cluster without one. It also needs `PROXMOX_URL`,
    `PROXMOX_TOKEN_ID` and `PROXMOX_TOKEN_SECRET` in the environment, and the
    Proxmox cluster's CA in a file ([Credentials and the
-   CA](https://github.com/holos-run/distro/blob/v0.3.0/providers/proxmox/README.md#credentials-and-the-ca)):
+   CA](https://github.com/holos-run/distro/blob/v0.3.1/providers/proxmox/README.md#credentials-and-the-ca)):
 
    ```sh
    HOLOS_SITE_DIR=<site directory> go run ./providers/talos/cmd/talosvm create -cluster alpha -dry-run
    ```
 
    The rest of the cluster's steps are [Adding a
-   cluster](https://github.com/holos-run/distro/blob/v0.3.0/holos/README.md#adding-a-cluster) and [Bringing a cluster
-   up](https://github.com/holos-run/distro/blob/v0.3.0/providers/talos/README.md#bringing-a-cluster-up).
+   cluster](https://github.com/holos-run/distro/blob/v0.3.1/holos/README.md#adding-a-cluster) and [Bringing a cluster
+   up](https://github.com/holos-run/distro/blob/v0.3.1/providers/talos/README.md#bringing-a-cluster-up).
    After a change to the site directory,
    `HOLOS_SITE_DIR=<site directory> go test ./providers/talos/...` checks
    every cluster's `talosvm.json` against `network.json` and each other's
