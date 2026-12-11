@@ -224,9 +224,6 @@ module:
     # (README.md, Docs from the sources).
     - source: content
       target: content
-    # The docsite contract (docs/contract.md), at /docs/contract/.
-    - source: ../docs
-      target: content/docs
     - source: layouts
       target: layouts
     - source: static
