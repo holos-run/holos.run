@@ -1,7 +1,7 @@
 ---
 description: The secret data model, the web console workflows, and how pods consume secrets.
 source_path: docs/user/secrets.md
-source_ref: v0.21.0
+source_ref: v0.21.1
 source_repo: holos-run/secrets-manager
 title: Secrets
 ---

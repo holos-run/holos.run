@@ -1,7 +1,7 @@
 ---
 description: Sign in to the secrets manager with OIDC and PKCE, through an external OIDC provider in production.
 source_path: docs/user/authentication.md
-source_ref: v0.21.0
+source_ref: v0.21.1
 source_repo: holos-run/secrets-manager
 title: Authentication
 ---
@@ -138,7 +138,7 @@ Why:
 
 - **Access tokens are opaque to the client.** OAuth 2.0 defines the access token as a credential whose format the client does not interpret ([RFC 6749, Section 1.4](https://datatracker.ietf.org/doc/html/rfc6749#section-1.4)). Its format and claims vary by provider: Dex issues JWT access tokens with the client ID as `aud`, while Keycloak issues access tokens with no `aud` (or `aud: account`) unless an audience mapper is configured.
 - **ID tokens are well defined.** OpenID Connect requires the ID token to be a signed JWT with specified claims, including `iss`, `sub`, `aud` (which must contain the client ID), and `exp`, plus `email` and `groups` when the corresponding scopes are requested ([OpenID Connect Core 1.0, Section 2](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)).
-- **The server verifies an ID token.** It rejects any token whose `aud` does not contain `--client-id`. An access token from Keycloak fails this check, so sending it makes every RPC return `Unauthenticated`. See [SECURITY.md](https://github.com/holos-run/secrets-manager/blob/v0.21.0/SECURITY.md) for each validation step.
+- **The server verifies an ID token.** It rejects any token whose `aud` does not contain `--client-id`. An access token from Keycloak fails this check, so sending it makes every RPC return `Unauthenticated`. See [SECURITY.md](https://github.com/holos-run/secrets-manager/blob/v0.21.1/SECURITY.md) for each validation step.
 
 On token refresh, the console requests the `openid` scope so the provider returns a new ID token with the refreshed tokens. If a provider does not return an ID token on refresh, the console keeps the previous one, which is rejected once its `exp` passes.
 

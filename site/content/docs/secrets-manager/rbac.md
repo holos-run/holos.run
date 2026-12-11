@@ -1,7 +1,7 @@
 ---
 description: Organization, project and secret grants, and the permissions each role gives.
 source_path: docs/user/rbac.md
-source_ref: v0.21.0
+source_ref: v0.21.1
 source_repo: holos-run/secrets-manager
 title: Access control
 ---
@@ -13,7 +13,7 @@ Holos Secrets Manager uses a three-tier access control model combining **organiz
 
 An **organization** is a Kubernetes Namespace with the name `{namespace-prefix}{organization-prefix}{name}` (defaults: `holos-` namespace prefix, `org-` organization prefix) and the label `holos.run/resource-type=organization`. Permission grants are stored as annotations on the Namespace resource.
 
-Organization grants authorize only organization-level operations (viewing the org, managing IAM bindings). They do **not** cascade to projects or secrets (see [ADR 007](https://github.com/holos-run/secrets-manager/blob/v0.21.0/docs/adrs/007-org-grants-no-cascade.md)). Users see only organizations where they have at least viewer-level access.
+Organization grants authorize only organization-level operations (viewing the org, managing IAM bindings). They do **not** cascade to projects or secrets (see [ADR 007](https://github.com/holos-run/secrets-manager/blob/v0.21.1/docs/adrs/007-org-grants-no-cascade.md)). Users see only organizations where they have at least viewer-level access.
 
 ### Creating Organizations
 
@@ -29,7 +29,7 @@ The creator is automatically added as owner on the new organization.
 
 A **project** is a Kubernetes Namespace with the name `{namespace-prefix}{project-prefix}{name}` (defaults: `holos-` namespace prefix, `prj-` project prefix) and the label `holos.run/resource-type=project`. Projects are global resources — the `holos.run/organization` label is optional and represents an IAM association, not a containment relationship. The project name is stored in the `holos.run/project` label. Permission grants are stored as annotations on the Namespace resource.
 
-Project grants cascade to all secrets within the project. Users see only projects where they have at least viewer-level access (directly or via an associated organization).
+Project grants cascade to all secrets within the project. Users see only projects where they hold a project grant of at least viewer level. An organization grant does not show a project.
 
 ## Namespace Prefix Scheme
 
@@ -88,7 +88,7 @@ Cascade behavior is defined by an explicit permission table per scope. Each tabl
 
 `SECRETS_READ` is never cascaded — reading secret data always requires a direct per-secret grant.
 
-Organization grants have no cascade tables — they never cascade to projects or secrets ([ADR 007](https://github.com/holos-run/secrets-manager/blob/v0.21.0/docs/adrs/007-org-grants-no-cascade.md)).
+Organization grants have no cascade tables — they never cascade to projects or secrets ([ADR 007](https://github.com/holos-run/secrets-manager/blob/v0.21.1/docs/adrs/007-org-grants-no-cascade.md)).
 
 ## Grant Annotations
 
