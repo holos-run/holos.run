@@ -1,0 +1,197 @@
+# The holos.run website. See README.md.
+#
+# The deploy workflow may override baseURL for a preview.
+baseURL: 'https://holos.run/'
+locale: 'en-US'
+title: 'Holos'
+
+enableRobotsTXT: true
+
+# Last-modified dates of a source's pages would come from the commit that
+# published them here, not from the source, so they are left off.
+enableGitInfo: false
+
+# Tags alone, for the blog: served at /blog/tags/ and /blog/tags/<tag>/,
+# the URLs the Docusaurus blog gave them (permalinks below).
+taxonomies:
+  tag: tags
+
+security:
+  allowContent:
+    - '^text/html$'
+    - '^text/markdown$'
+  # Hugo runs PostCSS under Node's permission model, which needs Node 22.
+  node:
+    permissions:
+      allowRead: ["*"]
+
+# A page that embeds a YouTube video, such as a Holos CLI page, uses
+# youtube-nocookie.com, which sets no cookie until the video plays, as the
+# site promises no cookies of its own.
+privacy:
+  youTube:
+    privacyEnhanced: true
+
+menu:
+  main:
+    - name: "Capabilities"
+      weight: 10
+      pageRef: "/capabilities"
+    - name: "Post-quantum"
+      weight: 20
+      pageRef: "/post-quantum"
+    - name: "For executives"
+      weight: 30
+      pageRef: "/executives"
+    - name: "Developers"
+      weight: 40
+      pageRef: "/developers"
+    - name: "Docs"
+      weight: 50
+      pageRef: "/docs"
+    - name: "Blog"
+      weight: 60
+      pageRef: "/blog"
+    - name: "GitHub"
+      weight: 70
+      pre: "<i class='fab fa-github pe-1'></i>"
+      url: "https://github.com/holos-run"
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+      # Match GitHub's heading IDs so anchors in docs/ keep working.
+      autoHeadingIDType: github
+  highlight:
+    guessSyntax: false
+    # Classes, not inline styles, so assets/scss/_chroma.scss can hold the
+    # colours to WCAG AA on the code background.
+    noClasses: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+    ordered: false
+
+mediaTypes:
+  text/llms:
+    suffixes:
+      - txt
+  text/llms-full:
+    suffixes:
+      - txt
+
+outputFormats:
+  LLMS:
+    mediaType: text/llms
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  LLMSFULL:
+    mediaType: text/llms-full
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [HTML, LLMS, LLMSFULL]
+  section: [HTML, MARKDOWN]
+  page: [HTML, MARKDOWN]
+
+# A blog post keeps /blog/<slug>/, the slug in its front matter, as on
+# Docusaurus, and so do the tag pages.
+permalinks:
+  page:
+    blog: /blog/:slug/
+  taxonomy:
+    tags: /blog/tags/
+  term:
+    tags: /blog/tags/:slug/
+
+params:
+  # The version menu of the holos docs (layouts/_partials/cli-version-menu.html),
+  # shown only under /docs/holos/. The first is current.
+  cli_versions:
+    - version: v1beta1
+      label: "v1beta1 (current)"
+    - version: v1alpha6
+      label: "v1alpha6"
+    - version: v1alpha5
+      label: "v1alpha5"
+
+  description: "Holos is a distribution of the CNCF ecosystem for regulated companies: the capabilities projects and vendors build, integrated into one governed platform."
+  # The social card of every page without an image of its own, in Hugo's
+  # Open Graph and Twitter card tags, which Docsy's head includes. A blog
+  # post's featured-card.png comes first. Made from
+  # assets/images/social-card.svg (README.md, Social cards).
+  images:
+    - images/social-card.png
+  github_repo: "https://github.com/holos-run/holos.run"
+  github_branch: "main"
+
+  copyright:
+    authors: "The Holos Authors"
+    from_year: 2024
+
+  # The Book a briefing button in the navbar.
+  booking_url: "https://cal.com/jeffmccune"
+
+  # Cloudflare Web Analytics. The snippet is left out while the token is
+  # empty; set it in the deploy, for example with HUGOxPARAMSxCLOUDFLARE_ANALYTICS_TOKEN.
+  cloudflare_analytics_token: ""
+
+  offlineSearch: true
+  offlineSearchSummaryLength: 140
+
+  mermaid:
+    # Pinned, since Docsy fetches the script from a CDN at build time.
+    version: "11.12.1"
+    theme: dark
+
+  ui:
+    navbar_logo: false
+    sidebar_menu_compact: true
+    sidebar_menu_foldable: true
+    sidebar_search_disable: false
+    breadcrumb_disable: false
+    showLightDarkModeMenu: false
+    feedback:
+      enable: false
+
+  links:
+    user:
+      - name: "Discord"
+        url: "https://discord.gg/JgDVbNpye7"
+        icon: "fab fa-discord"
+    developer:
+      - name: "GitHub"
+        url: "https://github.com/holos-run"
+        icon: "fab fa-github"
+
+module:
+  hugoVersion:
+    extended: true
+    min: 0.163.3
+  mounts:
+    # The pages of the company, written here.
+    - source: pages
+      target: content
+      files: ["! **/examples/**"]
+    # The capability snapshot exported from holos-run/distro
+    # (README.md, Capabilities).
+    - source: data
+      target: data
+    - source: layouts
+      target: layouts
+    - source: static
+      target: static
+    # Holds assets/capabilities/<slug>.md, the prose of each capability,
+    # which pages/capabilities/_content.gotmpl reads beside the data.
+    - source: assets
+      target: assets
+  imports:
+    - path: github.com/google/docsy
+      disable: false

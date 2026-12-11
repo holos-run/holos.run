@@ -1,0 +1,8 @@
+{{/* The capability data, site/data/capabilities.json, a snapshot exported
+     from holos-run/distro holos/capabilities (site/README.md, Capabilities).
+     A build without it fails, rather than showing an empty list. */ -}}
+{{ $data := hugo.Data.capabilities -}}
+{{ if not $data -}}
+  {{ errorf "site/data/capabilities.json is missing: it is the snapshot exported from holos-run/distro (site/README.md, Capabilities)" -}}
+{{ end -}}
+{{ return $data -}}
