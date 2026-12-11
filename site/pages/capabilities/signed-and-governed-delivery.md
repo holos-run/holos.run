@@ -1,5 +1,37 @@
 ---
-docsite: false
+title: Signed and governed delivery
+summary: Argo CD syncs a cluster only from commits signed by a trusted key,
+  and images are stored in a registry inside the platform.
+type: capabilities
+group: control
+weight: 20
+outcome: Argo CD syncs a cluster only from commits signed by a trusted key, and
+  images are stored in a registry inside the platform.
+planned: false
+components:
+- argocd
+- argocd-apps
+- kro
+- quay
+- product-buildkit
+projects:
+- name: Argo CD
+  url: https://argo-cd.readthedocs.io/
+- name: KRO
+  url: https://kro.run/
+- name: Quay
+  url: https://www.projectquay.io/
+- name: BuildKit
+  url: https://github.com/moby/buildkit
+vendors:
+- name: Akuity
+  offer: Akuity Platform
+  project: Argo CD
+  url: https://akuity.io/akuity-platform
+- name: Red Hat
+  offer: Red Hat Quay
+  project: Quay
+  url: https://www.redhat.com/en/technologies/cloud-computing/quay
 ---
 
 ## What it does

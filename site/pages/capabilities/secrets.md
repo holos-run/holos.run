@@ -1,5 +1,23 @@
 ---
-docsite: false
+title: Secrets
+summary: Platform secrets are made in one place and copied to the workloads
+  that need them, never written to git.
+type: capabilities
+group: secure
+weight: 30
+outcome: Platform secrets are made in one place and copied to the workloads that
+  need them, never written to git.
+planned: false
+components:
+- external-secrets
+- management-namespaces
+- secrets-manager
+projects:
+- name: External Secrets Operator
+  url: https://external-secrets.io/
+- name: Holos Secrets Manager
+  url: https://github.com/holos-run/secrets-manager
+vendors: []
 ---
 
 ## What it does

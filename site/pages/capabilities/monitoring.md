@@ -1,5 +1,16 @@
 ---
-docsite: false
+title: Monitoring
+summary: Holos offers a robust configuration layer that lets your existing
+  SRE, platform and product teams add the dashboards and alerts they need most.
+type: capabilities
+group: monitor
+weight: 10
+outcome: Holos offers a robust configuration layer that lets your existing SRE,
+  platform and product teams add the dashboards and alerts they need most.
+planned: true
+components: []
+projects: []
+vendors: []
 ---
 
 ## What it does

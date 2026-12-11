@@ -3,10 +3,14 @@
      links work outside the site. Used by all.md and the llms-full.txt
      bundle. The holos docs, published from holos-run/holos under /docs/holos/,
      are made of shortcodes, which cli-markdown.html turns into Markdown;
-     site-shortcodes-markdown.html does the same for the site's own. */ -}}
+     site-shortcodes-markdown.html does the same for the site's own. A
+     capability page is the whole page, from capabilities/markdown.html. A
+     page go generate wrote names its source. */ -}}
 {{- $body := .RawContent -}}
 {{- if or (eq .Path "/docs/holos") (strings.HasPrefix .Path "/docs/holos/") -}}
   {{- $body = partial "cli-markdown.html" . -}}
+{{- else if and .IsPage (eq .Type "capabilities") -}}
+  {{- $body = partial "capabilities/markdown.html" . -}}
 {{- end -}}
 {{- $page := . -}}
 {{- $body = partial "site-shortcodes-markdown.html" $body -}}
@@ -40,7 +44,7 @@
 {{- with or .Params.description .Params.summary -}}
   {{- $header = printf "%s> %s\n\n" $header (replaceRE `\s+` " " (strings.TrimSpace .)) -}}
 {{- end -}}
-{{- with .Params.repo_source -}}
-  {{- $header = printf "%sSource: %s/blob/%s/%s\n\n" $header site.Params.github_repo (site.Params.github_branch | default "main") . -}}
+{{- with .Params.source_repo -}}
+  {{- $header = printf "%sSource: https://github.com/%s/blob/%s/%s\n\n" $header . $.Params.source_ref $.Params.source_path -}}
 {{- end -}}
 {{- return (printf "%s%s\n" $header $body) -}}

@@ -1,5 +1,21 @@
 ---
-docsite: false
+title: Developer delivery
+summary: A developer deploys an app and its previews with a stock command-line
+  tool, inside the platform's guard rails.
+type: capabilities
+group: platform
+weight: 10
+outcome: A developer deploys an app and its previews with a stock command-line
+  tool, inside the platform's guard rails.
+planned: false
+components:
+- machines-api
+projects:
+- name: flyctl
+  url: https://github.com/holos-run/flyctl
+  note: The holos-run fork of the command-line tool, which talks to the platform's
+    machines-api.
+vendors: []
 ---
 
 ## What it does

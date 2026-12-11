@@ -111,7 +111,46 @@ permalinks:
   term:
     tags: /blog/tags/:slug/
 
+cascade:
+  # The holos docs read the files its tests write with readfile; those files
+  # are page resources, not pages, and stay out of public/.
+  - target:
+      path: '{/docs/holos,/docs/holos/**}'
+    build:
+      publishResources: false
+  # Search indexes the current version alone, so a result is not doubled.
+  - target:
+      path: '{/docs/holos/v1alpha6,/docs/holos/v1alpha6/**,/docs/holos/v1alpha5,/docs/holos/v1alpha5/**}'
+    exclude_search: true
+  # v1beta1 first in the sidebar. Its _index.md sets no weight.
+  - target:
+      path: /docs/holos/v1beta1
+    weight: 10
+  - target:
+      path: /docs/holos/v1alpha6
+    weight: 20
+  - target:
+      path: /docs/holos/v1alpha5
+    weight: 30
+
 params:
+  # The groups of the capability pages, in the order the lists show them
+  # (layouts/_partials/capabilities/data.html). A capability page names
+  # its group by slug.
+  capability_groups:
+    - slug: secure
+      title: Secure
+    - slug: contain
+      title: Contain
+    - slug: control
+      title: Control
+    - slug: monitor
+      title: Monitor
+    - slug: evaluate
+      title: Evaluate
+    - slug: platform
+      title: Platform
+
   # The version menu of the holos docs (layouts/_partials/cli-version-menu.html),
   # shown only under /docs/holos/. The first is current.
   cli_versions:
@@ -180,19 +219,18 @@ module:
     - source: pages
       target: content
       files: ["! **/examples/**"]
+    # The pages go generate writes from the release each source pins in
+    # ../sources.cue: /docs/<source>/ and the capability pages
+    # (README.md, Docs from the sources).
+    - source: content
+      target: content
     # The docsite contract (docs/contract.md), at /docs/contract/.
     - source: ../docs
       target: content/docs
-    # The capability snapshot exported from holos-run/distro
-    # (README.md, Capabilities).
-    - source: data
-      target: data
     - source: layouts
       target: layouts
     - source: static
       target: static
-    # Holds assets/capabilities/<slug>.md, the prose of each capability,
-    # which pages/capabilities/_content.gotmpl reads beside the data.
     - source: assets
       target: assets
   imports:

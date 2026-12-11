@@ -1,0 +1,4 @@
+# go generate writes these from the releases sources.cue pins
+# (site/README.md, Docs from the sources).
+site/content/docs/** linguist-generated
+site/content/capabilities/** linguist-generated

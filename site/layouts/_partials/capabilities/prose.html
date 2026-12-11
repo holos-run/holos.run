@@ -1,0 +1,28 @@
+{{/* The three sections of a capability page's body, "## What it does",
+     "## How Holos delivers it" and "## Evidence", in any order, as a dict
+     with the keys does, delivers and evidence, which the layout places
+     between the parts it renders from the front matter. A missing or
+     unknown section, or text before the first section, fails the build.
+     It splits on every line that starts with "## ", even in a code fence;
+     docsite check refuses such a line in a fence, so a source's page never
+     has one. Takes the page. */ -}}
+{{ $sections := dict "What it does" "does" "How Holos delivers it" "delivers" "Evidence" "evidence" -}}
+{{ $parts := split (printf "\n%s" .RawContent) "\n## " -}}
+{{ with strings.TrimSpace (index $parts 0) -}}
+  {{ errorf "%s has text before its first section: %q" $.Path . -}}
+{{ end -}}
+{{ $prose := dict -}}
+{{ range after 1 $parts -}}
+  {{ $heading := strings.TrimSpace (index (split . "\n") 0) -}}
+  {{ $key := index $sections $heading -}}
+  {{ if not $key -}}
+    {{ errorf "%s has an unknown section %q: the sections are What it does, How Holos delivers it and Evidence" $.Path $heading -}}
+  {{ end -}}
+  {{ $prose = merge $prose (dict $key (strings.TrimSpace (replaceRE `\A[^\n]*\n?` "" .))) -}}
+{{ end -}}
+{{ range $heading, $key := $sections -}}
+  {{ if not (index $prose $key) -}}
+    {{ errorf "%s has no section %q" $.Path $heading -}}
+  {{ end -}}
+{{ end -}}
+{{ return $prose -}}

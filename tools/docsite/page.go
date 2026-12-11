@@ -116,6 +116,7 @@ func (b *builder) transform(e *entry) (File, bool) {
 		}
 	}
 	nproblems := len(b.problems)
+	b.checkURLKeys(e.repo, pg)
 	body := pg.body
 	markdown := path.Ext(e.repo) == ".md"
 	rw := rewriter{b: b, file: e.repo}
@@ -143,7 +144,13 @@ func (b *builder) transform(e *entry) (File, bool) {
 	if markdown {
 		_, desc := fm["description"]
 		_, sum := fm["summary"]
-		if !desc && !sum {
+		outcome, _ := fm["outcome"].(string)
+		switch {
+		case desc || sum:
+		case f.Capability && strings.TrimSpace(outcome) != "":
+			// A capability page's summary is its outcome.
+			fm["summary"] = outcome
+		default:
 			if s := inferSummary(body); s != "" {
 				fm["summary"] = s
 			}
@@ -217,4 +224,36 @@ func inferSummary(body string) string {
 	s = mdLinkRE.ReplaceAllString(s, "$1")
 	s = strings.NewReplacer("`", "", "**", "", "__", "").Replace(s)
 	return whitespace.ReplaceAllString(strings.TrimSpace(s), " ")
+}
+
+// urlKeys are the front matter keys that move a page, or add a URL for it,
+// outside the path the site gives it.
+var urlKeys = []string{"aliases", "permalink", "slug", "url"}
+
+// checkURLKeys reports a front matter key that would let a page leave the
+// path the site gives it, at the top level or in a cascade.
+func (b *builder) checkURLKeys(file string, pg *page) {
+	for _, k := range urlKeys {
+		if _, ok := pg.fm[k]; ok {
+			b.problem(file, pg.keyLine(k), "%s is not allowed: the site decides where a page publishes", k)
+		}
+	}
+	var cascades []any
+	switch c := pg.fm["cascade"].(type) {
+	case map[string]any:
+		cascades = []any{c}
+	case []any:
+		cascades = c
+	}
+	for _, c := range cascades {
+		m, ok := c.(map[string]any)
+		if !ok {
+			continue
+		}
+		for _, k := range urlKeys {
+			if _, ok := m[k]; ok {
+				b.problem(file, pg.keyLine("cascade"), "cascade sets %s, which is not allowed: the site decides where a page publishes", k)
+			}
+		}
+	}
 }
