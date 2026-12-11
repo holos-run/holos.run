@@ -166,6 +166,33 @@
 /blog/the-rendered-manifests-pattern  https://akuity.io/blog/the-rendered-manifests-pattern 301
 /blog/the-rendered-manifest-pattern   https://akuity.io/blog/the-rendered-manifests-pattern 301
 
+# The CRD reference pages moved under their API version, as
+# /docs/<source>/api/<version>/<plural>/; each was v1alpha1.
+/docs/authenticator/api/backends               /docs/authenticator/api/v1alpha1/backends/ 301
+/docs/authenticator/api/backends/              /docs/authenticator/api/v1alpha1/backends/ 301
+/docs/authenticator/api/groupgrants            /docs/authenticator/api/v1alpha1/groupgrants/ 301
+/docs/authenticator/api/groupgrants/           /docs/authenticator/api/v1alpha1/groupgrants/ 301
+/docs/controller/api/atespaces                 /docs/controller/api/v1alpha1/atespaces/ 301
+/docs/controller/api/atespaces/                /docs/controller/api/v1alpha1/atespaces/ 301
+/docs/controller/api/clients                   /docs/controller/api/v1alpha1/clients/ 301
+/docs/controller/api/clients/                  /docs/controller/api/v1alpha1/clients/ 301
+/docs/controller/api/groupattributes           /docs/controller/api/v1alpha1/groupattributes/ 301
+/docs/controller/api/groupattributes/          /docs/controller/api/v1alpha1/groupattributes/ 301
+/docs/controller/api/groupmemberships          /docs/controller/api/v1alpha1/groupmemberships/ 301
+/docs/controller/api/groupmemberships/         /docs/controller/api/v1alpha1/groupmemberships/ 301
+/docs/controller/api/groups                    /docs/controller/api/v1alpha1/groups/ 301
+/docs/controller/api/groups/                   /docs/controller/api/v1alpha1/groups/ 301
+/docs/controller/api/instances                 /docs/controller/api/v1alpha1/instances/ 301
+/docs/controller/api/instances/                /docs/controller/api/v1alpha1/instances/ 301
+/docs/controller/api/organizations             /docs/controller/api/v1alpha1/organizations/ 301
+/docs/controller/api/organizations/            /docs/controller/api/v1alpha1/organizations/ 301
+/docs/controller/api/referencegrants           /docs/controller/api/v1alpha1/referencegrants/ 301
+/docs/controller/api/referencegrants/          /docs/controller/api/v1alpha1/referencegrants/ 301
+/docs/controller/api/repositories              /docs/controller/api/v1alpha1/repositories/ 301
+/docs/controller/api/repositories/             /docs/controller/api/v1alpha1/repositories/ 301
+/docs/controller/api/users                     /docs/controller/api/v1alpha1/users/ 301
+/docs/controller/api/users/                    /docs/controller/api/v1alpha1/users/ 301
+
 # Dynamic rules, after every static one. Each splat matches one character or
 # more, so each bare path, with and without its slash, has a static rule
 # above. A specific splat comes before a broader one that would match it.

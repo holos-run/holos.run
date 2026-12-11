@@ -2,7 +2,7 @@
 description: A Kubernetes controller that manages Keycloak, Quay and Agent Substrate from custom resources.
 linkTitle: Controller
 source_path: docs/_index.md
-source_ref: v0.33.2
+source_ref: v0.33.3
 source_repo: holos-run/controller
 title: holos-controller
 ---
@@ -23,7 +23,7 @@ These pages are the docs of its latest release. The source is
 | --- | --- |
 | Image | `ghcr.io/holos-run/holos-controller` |
 | Releases | tags `vX.Y.Z`, images `ghcr.io/holos-run/holos-controller:vX.Y.Z` |
-| Manifests | [`config/crd`](https://github.com/holos-run/controller/tree/v0.33.2/config/crd) and [`config/deploy`](https://github.com/holos-run/controller/tree/v0.33.2/config/deploy), kustomize bases |
+| Manifests | [`config/crd`](https://github.com/holos-run/controller/tree/v0.33.3/config/crd) and [`config/deploy`](https://github.com/holos-run/controller/tree/v0.33.3/config/deploy), kustomize bases |
 
 Every release image is multi-arch, for linux/amd64 and linux/arm64, and
 carries a build provenance attestation. Check it with:
@@ -39,16 +39,16 @@ The [reference](/docs/controller/api/) lists every field of each kind.
 
 | Kind | Group | What it manages |
 | --- | --- | --- |
-| [Instance](/docs/controller/api/instances/) | `keycloak.holos.run` | How to reach one Keycloak server and realm. The other `keycloak.holos.run` kinds refer to it. |
-| [Group](/docs/controller/api/groups/) | `keycloak.holos.run` | A Keycloak group, its client roles and its custodians. |
-| [GroupMembership](/docs/controller/api/groupmemberships/) | `keycloak.holos.run` | The users and service accounts in one group. |
-| [GroupAttribute](/docs/controller/api/groupattributes/) | `keycloak.holos.run` | One value in one attribute of a group, shared with other resources. |
-| [User](/docs/controller/api/users/) | `keycloak.holos.run` | A Keycloak user. |
-| [Client](/docs/controller/api/clients/) | `keycloak.holos.run` | A Keycloak OIDC client, its roles, mappers and secret. |
-| [Organization](/docs/controller/api/organizations/) | `quay.holos.run` | A Quay organization and its robot accounts. |
-| [Repository](/docs/controller/api/repositories/) | `quay.holos.run` | A Quay repository. |
-| [ReferenceGrant](/docs/controller/api/referencegrants/) | `security.holos.run` | Which namespaces may refer to resources in this one. |
-| [Atespace](/docs/controller/api/atespaces/) | `substrate.holos.run` | An atespace in Agent Substrate and its access policy. |
+| [Instance](/docs/controller/api/v1alpha1/instances/) | `keycloak.holos.run` | How to reach one Keycloak server and realm. The other `keycloak.holos.run` kinds refer to it. |
+| [Group](/docs/controller/api/v1alpha1/groups/) | `keycloak.holos.run` | A Keycloak group, its client roles and its custodians. |
+| [GroupMembership](/docs/controller/api/v1alpha1/groupmemberships/) | `keycloak.holos.run` | The users and service accounts in one group. |
+| [GroupAttribute](/docs/controller/api/v1alpha1/groupattributes/) | `keycloak.holos.run` | One value in one attribute of a group, shared with other resources. |
+| [User](/docs/controller/api/v1alpha1/users/) | `keycloak.holos.run` | A Keycloak user. |
+| [Client](/docs/controller/api/v1alpha1/clients/) | `keycloak.holos.run` | A Keycloak OIDC client, its roles, mappers and secret. |
+| [Organization](/docs/controller/api/v1alpha1/organizations/) | `quay.holos.run` | A Quay organization and its robot accounts. |
+| [Repository](/docs/controller/api/v1alpha1/repositories/) | `quay.holos.run` | A Quay repository. |
+| [ReferenceGrant](/docs/controller/api/v1alpha1/referencegrants/) | `security.holos.run` | Which namespaces may refer to resources in this one. |
+| [Atespace](/docs/controller/api/v1alpha1/atespaces/) | `substrate.holos.run` | An atespace in Agent Substrate and its access policy. |
 
 ## Credentials
 

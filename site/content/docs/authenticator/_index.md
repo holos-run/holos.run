@@ -2,7 +2,7 @@
 description: An Istio and Envoy external authorizer that puts an OIDC login in front of Kubernetes API servers with impersonation.
 linkTitle: Authenticator
 source_path: docs/_index.md
-source_ref: v0.24.2
+source_ref: v0.24.3
 source_repo: holos-run/authenticator
 title: holos-authenticator
 ---
@@ -25,7 +25,7 @@ These pages are the docs of its latest release. The source is
 | --- | --- |
 | Image | `ghcr.io/holos-run/holos-authenticator` |
 | Releases | tags `vX.Y.Z`, images `ghcr.io/holos-run/holos-authenticator:vX.Y.Z` |
-| Manifests | [`config/crd`](https://github.com/holos-run/authenticator/tree/v0.24.2/config/crd) and [`config/deploy`](https://github.com/holos-run/authenticator/tree/v0.24.2/config/deploy), kustomize bases |
+| Manifests | [`config/crd`](https://github.com/holos-run/authenticator/tree/v0.24.3/config/crd) and [`config/deploy`](https://github.com/holos-run/authenticator/tree/v0.24.3/config/deploy), kustomize bases |
 
 Every release image is multi-arch, for linux/amd64 and linux/arm64, and
 carries a build provenance attestation. Check it with:
@@ -69,8 +69,8 @@ The [reference](/docs/authenticator/api/) lists every field of each kind.
 
 | Kind | What it configures |
 | --- | --- |
-| [Backend](/docs/authenticator/api/backends/) | One API server the authorizer fronts: its host, upstream URL, OIDC client, group mapping, credential and delegated impersonation. |
-| [GroupGrant](/docs/authenticator/api/groupgrants/) | Groups added to one Backend's `anyOf` allowlist, with an object of their own. |
+| [Backend](/docs/authenticator/api/v1alpha1/backends/) | One API server the authorizer fronts: its host, upstream URL, OIDC client, group mapping, credential and delegated impersonation. |
+| [GroupGrant](/docs/authenticator/api/v1alpha1/groupgrants/) | Groups added to one Backend's `anyOf` allowlist, with an object of their own. |
 
 ## Configuration
 
