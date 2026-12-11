@@ -1,7 +1,7 @@
 ---
 description: Set the public URL, the OIDC issuer and the listen address, directly or behind a reverse proxy.
 source_path: docs/user/hostname-configuration.md
-source_ref: v0.21.0
+source_ref: v0.21.1
 source_repo: holos-run/secrets-manager
 title: Hostname configuration
 ---

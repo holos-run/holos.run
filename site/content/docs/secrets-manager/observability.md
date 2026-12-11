@@ -1,7 +1,7 @@
 ---
 description: Audit log attributes and actions, and how to query them in Datadog.
 source_path: docs/user/observability.md
-source_ref: v0.21.0
+source_ref: v0.21.1
 source_repo: holos-run/secrets-manager
 title: Observability
 ---

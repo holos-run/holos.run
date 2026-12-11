@@ -2,7 +2,7 @@
 description: A web console and API for Kubernetes Secrets, with OIDC sign-in and access grants by organization, project and secret.
 linkTitle: Secrets manager
 source_path: docs/user/_index.md
-source_ref: v0.21.0
+source_ref: v0.21.1
 source_repo: holos-run/secrets-manager
 title: Holos Secrets Manager
 ---
