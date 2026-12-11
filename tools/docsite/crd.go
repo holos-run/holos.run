@@ -342,20 +342,20 @@ func escape(s string) string {
 	return b.String()
 }
 
-// writeField writes one field as a list item with a line for each of its
-// name, type, required and description. The caller puts a blank line
-// between items, which spaces them apart. A list keeps a long field path on
-// one line, where a narrow table column breaks it at each character.
+// writeField writes one field as a heading, so each field has an anchor a
+// link can point to, followed by a line for each of its type, required and
+// description. A heading keeps a long field path on one line, where a narrow
+// table column breaks it at each character.
 func writeField(w *strings.Builder, r fieldRow) {
 	req := "no"
 	if r.required {
 		req = "yes"
 	}
-	fmt.Fprintf(w, "- **Field:** %s\\\n", code(r.path))
-	fmt.Fprintf(w, "  **Type:** %s\\\n", code(r.typ))
-	fmt.Fprintf(w, "  **Required:** %s", req)
+	fmt.Fprintf(w, "#### %s\n\n", code(r.path))
+	fmt.Fprintf(w, "**Type:** %s\\\n", code(r.typ))
+	fmt.Fprintf(w, "**Required:** %s", req)
 	if d := oneLine(r.desc); d != "" {
-		fmt.Fprintf(w, "\\\n  **Description:** %s", d)
+		fmt.Fprintf(w, "\\\n**Description:** %s", d)
 	}
 	w.WriteString("\n")
 }
