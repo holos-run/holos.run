@@ -195,13 +195,11 @@ func crdPage(c *crd) (CRDPage, error) {
 				fmt.Fprintf(&body, "%s has no fields.\n", code(top))
 				continue
 			}
-			body.WriteString("| Field | Type | Required | Description |\n| --- | --- | --- | --- |\n")
-			for _, r := range rows {
-				req := ""
-				if r.required {
-					req = "yes"
+			for i, r := range rows {
+				if i > 0 {
+					body.WriteString("\n")
 				}
-				fmt.Fprintf(&body, "| %s | %s | %s | %s |\n", code(r.path), r.typ, req, cell(r.desc))
+				writeField(&body, r)
 			}
 		}
 	}
@@ -344,11 +342,27 @@ func escape(s string) string {
 	return b.String()
 }
 
-// cell makes a description fit in one table cell.
-func cell(s string) string {
-	s = escape(s)
-	s = strings.ReplaceAll(s, "|", `\|`)
-	return whitespace.ReplaceAllString(strings.TrimSpace(s), " ")
+// writeField writes one field as a list item with a line for each of its
+// name, type, required and description. The caller puts a blank line
+// between items, which spaces them apart. A list keeps a long field path on
+// one line, where a narrow table column breaks it at each character.
+func writeField(w *strings.Builder, r fieldRow) {
+	req := "no"
+	if r.required {
+		req = "yes"
+	}
+	fmt.Fprintf(w, "- **Field:** %s\\\n", code(r.path))
+	fmt.Fprintf(w, "  **Type:** %s\\\n", code(r.typ))
+	fmt.Fprintf(w, "  **Required:** %s", req)
+	if d := oneLine(r.desc); d != "" {
+		fmt.Fprintf(w, "\\\n  **Description:** %s", d)
+	}
+	w.WriteString("\n")
+}
+
+// oneLine makes a description fit on one line of a list item.
+func oneLine(s string) string {
+	return whitespace.ReplaceAllString(strings.TrimSpace(escape(s)), " ")
 }
 
 // firstSentence is the first sentence of a description, on one line.
