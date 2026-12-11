@@ -1,0 +1,40 @@
+{{/* The Markdown of a capability page, for its Markdown form
+     (/capabilities/<slug>/index.md) and llms-full.txt: the whole page, the
+     prose and the projects, vendors and components from the front matter,
+     in the order layouts/capabilities/page.html shows them. Takes the
+     page. */ -}}
+{{ $prose := partial "capabilities/prose.html" . -}}
+{{ $c := .Params -}}
+{{ $md := slice -}}
+{{ $md = $md | append (printf "## What it does\n\n%s" $prose.does) -}}
+{{ $who := slice "## Who builds it" -}}
+{{ with $c.projects -}}
+  {{ $items := slice -}}
+  {{ range . -}}
+    {{ $items = $items | append (printf "- [%s](%s)%s" .name .url (cond (isset . "note") (printf ": %s" (.note | default "")) "")) -}}
+  {{ end -}}
+  {{ $who = $who | append (printf "The open source projects it is built from:\n\n%s" (delimit $items "\n")) -}}
+{{ else -}}
+  {{ $who = $who | append "No project is chosen yet." -}}
+{{ end -}}
+{{ with $c.vendors -}}
+  {{ $items := slice -}}
+  {{ range . -}}
+    {{ $items = $items | append (printf "- %s, [%s](%s), on %s" .name .offer .url .project) -}}
+  {{ end -}}
+  {{ $who = $who | append (printf "Vendors who sell a commercial offer on these projects:\n\n%s" (delimit $items "\n")) -}}
+{{ end -}}
+{{ $md = $md | append (delimit $who "\n\n") -}}
+{{ $how := slice (printf "## How Holos delivers it\n\n%s" $prose.delivers) -}}
+{{ with $c.components -}}
+  {{ $rows := slice -}}
+  {{ range . -}}
+    {{ $rows = $rows | append (printf "- `%s`" .) -}}
+  {{ end -}}
+  {{ $how = $how | append (printf "Holos renders these components of the distro:\n\n%s" (delimit $rows "\n")) -}}
+{{ else -}}
+  {{ $how = $how | append "No component of the distro delivers it yet." -}}
+{{ end -}}
+{{ $md = $md | append (delimit $how "\n\n") -}}
+{{ $md = $md | append (printf "## Evidence\n\n%s" $prose.evidence) -}}
+{{ return delimit $md "\n\n" -}}

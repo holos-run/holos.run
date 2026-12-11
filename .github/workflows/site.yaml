@@ -102,6 +102,22 @@ jobs:
           go vet ./...
           go test ./...
 
+      # The pages under site/content are what go generate writes from the
+      # releases sources.cue pins, so a pull request that changes a pin
+      # commits the pages too, and Hugo builds from the committed pages
+      # (site/README.md, Docs from the sources). It clones each pinned
+      # source from GitHub, read only.
+      - name: generated pages are committed
+        run: |
+          go generate ./...
+          git diff --exit-code -- site/content
+          untracked="$(git status --porcelain --untracked-files=all -- site/content)"
+          if [ -n "${untracked}" ]; then
+            echo "go generate changed site/content; run it and commit the result:"
+            echo "${untracked}"
+            exit 1
+          fi
+
       # The docsite tool is a Go module of its own in tools/ (AGENTS.md).
       - name: go test tools
         working-directory: tools

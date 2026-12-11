@@ -1,5 +1,27 @@
 ---
-docsite: false
+title: Durable workflows
+summary: Teams run long-lived workflows that survive restarts, with each team's
+  namespace and workers kept apart.
+type: capabilities
+group: platform
+weight: 20
+outcome: Teams run long-lived workflows that survive restarts, with each team's
+  namespace and workers kept apart.
+planned: false
+components:
+- temporal
+- temporal-worker-controller-crds
+- temporal-worker-controller
+projects:
+- name: Temporal
+  url: https://temporal.io/
+- name: Temporal Worker Controller
+  url: https://github.com/temporalio/temporal-worker-controller
+vendors:
+- name: Temporal Technologies
+  offer: Temporal Cloud
+  project: Temporal
+  url: https://temporal.io/cloud
 ---
 
 ## What it does

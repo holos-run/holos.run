@@ -503,6 +503,8 @@ func TestCapability(t *testing.T) {
 		{"empty lists", page(with("vendors", "[]"), sections), nil},
 		{"no title", page(without("title"), sections), []string{"docs/cap.md:1: capability page has no title", "docs/cap.md:17: no title in the front matter and no leading # heading"}},
 		{"no group", page(without("group"), sections), []string{"docs/cap.md:1: capability page has no group"}},
+		{"empty outcome", page(with("outcome", `""`), sections), []string{"docs/cap.md:4: capability outcome must be a non-empty string"}},
+		{"section line in a fence", page(good, "## What it does\n\n```\n## Not a section\n```\n\n## How Holos delivers it\n\nx\n\n## Evidence\n\nx\n"), []string{`docs/cap.md:22: capability page has a line that starts with "## " in a code fence, which the site would read as a section; indent it`}},
 		{"no outcome", page(without("outcome"), sections), []string{"docs/cap.md:1: capability page has no outcome"}},
 		{"no planned", page(without("planned"), sections), []string{"docs/cap.md:1: capability page has no planned"}},
 		{"planned not bool", page(with("planned", "maybe"), sections), []string{"docs/cap.md:5: capability planned must be true or false"}},
@@ -528,6 +530,9 @@ func TestCapability(t *testing.T) {
 				f := file(t, res, "docs/cap.md")
 				if !f.Capability || f.URL != "/capabilities/cap/" {
 					t.Errorf("capability %v at %s, want true at /capabilities/cap/", f.Capability, f.URL)
+				}
+				if f.FrontMatter["summary"] != f.FrontMatter["outcome"] {
+					t.Errorf("summary %q, want the outcome %q", f.FrontMatter["summary"], f.FrontMatter["outcome"])
 				}
 			}
 		})
@@ -588,5 +593,33 @@ func TestGoodFixture(t *testing.T) {
 	}
 	if got := sources(res); !slices.Equal(got, want) {
 		t.Errorf("published %v, want %v", got, want)
+	}
+}
+
+func TestURLKeys(t *testing.T) {
+	tests := []struct {
+		name string
+		fm   string
+		want []string
+	}{
+		{"none", "title: A", nil},
+		{"url", "title: A\nurl: /elsewhere/", []string{"docs/a.md:3: url is not allowed: the site decides where a page publishes"}},
+		{"slug", "title: A\nslug: b", []string{"docs/a.md:3: slug is not allowed: the site decides where a page publishes"}},
+		{"aliases", "title: A\naliases: [/old/]", []string{"docs/a.md:3: aliases is not allowed: the site decides where a page publishes"}},
+		{"permalink", "title: A\npermalink: /x/", []string{"docs/a.md:3: permalink is not allowed: the site decides where a page publishes"}},
+		{"cascade map", "title: A\ncascade:\n  url: /x/", []string{"docs/a.md:3: cascade sets url, which is not allowed: the site decides where a page publishes"}},
+		{"cascade list", "title: A\ncascade:\n  - slug: x\n  - weight: 1", []string{"docs/a.md:3: cascade sets slug, which is not allowed: the site decides where a page publishes"}},
+		{"cascade weight", "title: A\ncascade:\n  weight: 1", nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			res := build(t, map[string]string{
+				"docs/_index.md": "---\ndocsite: true\ntitle: Docs\n---\n",
+				"docs/a.md":      "---\n" + tt.fm + "\n---\n\nText.\n",
+			})
+			if got := problems(res); !slices.Equal(got, tt.want) {
+				t.Errorf("problems:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(tt.want, "\n"))
+			}
+		})
 	}
 }

@@ -28,6 +28,14 @@ a source and the site. The `docsite` tool checks a source against it.
 - Symlinks never publish. Files and directories whose names start with a dot
   never publish.
 
+## Where a page publishes
+
+The site decides where each page publishes: a docs page under
+`/docs/<source>/`, by its path in the docs directory, and a capability page
+at `/capabilities/<name>/`. A page's front matter must not set `url`,
+`slug`, `permalink` or `aliases`, and a `cascade` must not set them for the
+pages below it.
+
 ## Page bundles
 
 A marked directory publishes its whole page bundle:
@@ -50,6 +58,8 @@ error. Use `_index.md` for a directory that holds more pages.
   The site removes the heading, since the theme prints the title.
 - A page without a `description` or a `summary` takes a summary from its
   first paragraph.
+- A capability page without a `description` or a `summary` takes its
+  `outcome` as its summary.
 - A page with no title and no leading heading is an error.
 
 ## Links
@@ -100,6 +110,9 @@ first:
 ## Evidence
 ```
 
+The site splits the body on each line that starts with `## `, so a line in a
+code fence must not start that way. Indent it.
+
 ## Reference pages
 
 A reference page made from code, such as a CRD reference, is made by the
@@ -117,8 +130,12 @@ day, after a maintainer merges the pull request that bumps the source.
 Add the tool to the `go.mod` of the source:
 
 ```sh
-go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@tools/v0.1.0
+go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@v0.2.0
 ```
+
+The tool is in the module `github.com/holos-run/holos.run/tools`, in the
+`tools/` directory of holos.run. Its git tags are `tools/vX.Y.Z`, and its
+version, as `go get` and `go.mod` name it, is `vX.Y.Z`.
 
 This adds a line to `go.mod`:
 

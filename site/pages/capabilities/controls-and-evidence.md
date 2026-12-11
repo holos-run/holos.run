@@ -1,5 +1,16 @@
 ---
-docsite: false
+title: Controls contract and evidence
+summary: 'Planned: a contract stating each control the platform claims, and
+  one schema for the evidence that it holds.'
+type: capabilities
+group: evaluate
+weight: 10
+outcome: 'Planned: a contract stating each control the platform claims, and one
+  schema for the evidence that it holds.'
+planned: true
+components: []
+projects: []
+vendors: []
 ---
 
 ## What it does

@@ -40,7 +40,8 @@ one-page briefing, Post-quantum, Security, License, Privacy, the blog and
 
 The docs of each source repository, holos, distro, controller,
 authenticator and secrets-manager, are published from the source's latest
-release at `/docs/<source>/`. Until a source publishes, its pages are not on
+release at `/docs/<source>/`, written to `content/` by `go generate` (Docs
+from the sources, below). Until a source publishes, its pages are not on
 the site, and `testdata/pending-urls.txt` lists the known URLs that wait for
 them (URL check, below).
 
@@ -80,21 +81,69 @@ tag page, for a feed reader given one of those. `testdata/urls-blog.txt`
 lists the old blog URLs, which the URL check proves served or redirected. `llms.txt` lists the
 posts under the blog, and `llms-full.txt` leaves them out.
 
+## Docs from the sources
+
+`sources.cue` at the repository root pins the release each source publishes:
+its name, which is its URL segment, its GitHub repository, its tag, the
+commit the tag names, and its docs directories. `sources_schema.cue` is the
+schema. A source lands at `/docs/<name>/`; a docs directory with a `sub`
+lands below that, at `/docs/<name>/<sub>/`.
+
+`go generate ./...` at the repository root runs `cmd/generate`, which, for
+each source:
+
+1. clones the repository at the tag, and fails unless the tag names the
+   pinned commit, in the clone and on GitHub;
+2. applies the docsite contract with package `docsite` from `tools/` in this
+   tree, and fails on any problem, listing them all;
+3. removes what the source wrote before, `content/docs/<name>/` and the
+   capability pages whose `source_repo` names it, and writes what the
+   release publishes: its pages under `content/docs/<name>/`, its capability
+   pages in `content/capabilities/`.
+
+It checks everything before it removes or writes a file, so a failed run
+changes nothing. A capability page that has the name of a page in
+`pages/capabilities/`, or of one another source wrote, fails the run, since
+Hugo would serve the first mount's page without a word.
+
+Each page it writes names its source in its front matter: `source_repo`,
+`source_ref` (the tag) and `source_path`.
+`layouts/_partials/page-meta-links.html` links them: View source to the file
+at the tag, Edit this page to the file on `main`, Open an issue to the
+source's issues. A page of the company names no source and shows no links.
+`hugo.yaml` mounts `content/` beside `pages/`.
+
+To bump a source, change its tag and commit in `sources.cue`, run
+`go generate ./...`, and commit `sources.cue` and `site/content/` together.
+`-source <name>` generates one source; `-pins` reads another pins file,
+`-out` writes to another directory and `-pages` names the company pages. CI runs `go generate ./...` and fails
+when `site/content/` differs from what is committed, so the committed pages
+always match the pins. Hugo builds from the committed pages, with no clone.
+`.gitattributes` marks them generated, so a diff on GitHub folds them.
+
 ## Capabilities
 
-The capabilities are CUE in holos-run/distro, `holos/capabilities/`. Until
-distro publishes them, the site reads a snapshot taken at the import commit:
+A capability is a page of type `capabilities` at `/capabilities/<slug>/`,
+in the form of the contract's capability pages: `title`, `group`,
+`outcome`, `planned`, `components`, `projects` and `vendors` in its front
+matter, and a body of three sections, What it does, How Holos delivers it and
+Evidence. Its `weight` orders it within its group. holos-run/distro will
+publish them into `content/capabilities/`. Until it does,
+`pages/capabilities/<slug>.md` holds a snapshot taken from distro at the
+import commit of this repository.
 
-- `data/capabilities.json`, the output of
-  `cue export ./capabilities -e site --out json` in distro's `holos/`;
-- `assets/capabilities/<slug>.md`, the prose of each capability, from
-  distro's `docs/capabilities/<slug>.md`.
-
-- `pages/capabilities/_content.gotmpl` makes a page per capability at
-  `/capabilities/<slug>/`, which `layouts/capabilities/page.html` renders.
-  Its prose has three sections, What it does, How Holos delivers it and
-  Evidence, which the layout places between the parts it renders from the
-  data. A missing file or section fails the build.
+- `params.capability_groups` in `hugo.yaml` lists the groups, Secure,
+  Contain, Control, Monitor, Evaluate and Platform, in the order the lists
+  show them. A capability whose group is not there fails the build.
+- `layouts/_partials/capabilities/data.html` reads the capability pages
+  into the groups, each by weight, then title. A build with no capability
+  page fails.
+- `layouts/capabilities/page.html` renders a capability page. It places the
+  three sections, which `layouts/_partials/capabilities/prose.html` splits,
+  between the parts it renders from the front matter. A missing or unknown
+  section, or text before the first, fails the build.
+  `layouts/_partials/capabilities/markdown.html` makes the same page as
+  Markdown, for its Markdown form and `llms-full.txt`.
 - `layouts/_partials/capabilities/list.html` groups them by verb, then the
   platform group; the `capabilities` shortcode puts it on the landing page and
   `/capabilities/`.

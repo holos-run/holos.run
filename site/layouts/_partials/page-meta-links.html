@@ -1,12 +1,16 @@
-{{/* Links to the page's source on GitHub. A generated page names its
-     source in repo_source; Docsy's own links would point at the generated
-     file under site/content/. */ -}}
-{{ $repo := site.Params.github_repo -}}
-{{ $branch := site.Params.github_branch | default "main" -}}
-{{ with .Params.repo_source -}}
+{{/* Links to the page's source on GitHub. go generate names the source of
+     each page it writes in source_repo (owner/name), source_ref (the
+     release tag) and source_path (the file in the repository); Docsy's own
+     links would point at the generated file under site/content/. "View
+     source" opens the file at the release, "Edit this page" opens it on
+     main, where a change goes. A page of the company, which names no
+     source, shows no links. */ -}}
+{{ with .Params.source_repo -}}
+{{ $repo := printf "https://github.com/%s" . -}}
+{{ $path := $.Params.source_path -}}
 <div class="td-page-meta ms-2 pb-1 pt-2 mb-0">
-  <a href="{{ printf "%s/blob/%s/%s" $repo $branch . }}" class="td-page-meta__view" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines fa-fw"></i> View source</a>
-  <a href="{{ printf "%s/edit/%s/%s" $repo $branch . }}" class="td-page-meta__edit" target="_blank" rel="noopener"><i class="fa-solid fa-pen-to-square fa-fw"></i> Edit this page</a>
+  <a href="{{ printf "%s/blob/%s/%s" $repo $.Params.source_ref $path }}" class="td-page-meta__view" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines fa-fw"></i> View source</a>
+  <a href="{{ printf "%s/edit/main/%s" $repo $path }}" class="td-page-meta__edit" target="_blank" rel="noopener"><i class="fa-solid fa-pen-to-square fa-fw"></i> Edit this page</a>
   <a href="{{ printf "%s/issues/new?title=%s" $repo (urlquery $.Title) }}" class="td-page-meta__issue" target="_blank" rel="noopener"><i class="fa-solid fa-list-check fa-fw"></i> Open an issue</a>
   {{ with $.OutputFormats.Get "markdown" -}}
   <a href="{{ .RelPermalink }}" class="td-page-meta__markdown"><i class="fa-brands fa-markdown fa-fw"></i> View as Markdown</a>

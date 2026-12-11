@@ -1,8 +1,39 @@
-{{/* The capability data, site/data/capabilities.json, a snapshot exported
-     from holos-run/distro holos/capabilities (site/README.md, Capabilities).
-     A build without it fails, rather than showing an empty list. */ -}}
-{{ $data := hugo.Data.capabilities -}}
-{{ if not $data -}}
-  {{ errorf "site/data/capabilities.json is missing: it is the snapshot exported from holos-run/distro (site/README.md, Capabilities)" -}}
+{{/* The capabilities, from the capability pages: the pages of type
+     capabilities, each at /capabilities/<slug>/ (site/README.md,
+     Capabilities). Returns the groups of params.capability_groups in their
+     order, each with the slugs of its capabilities by weight, then title
+     (Hugo's ByWeight),
+     and the capabilities by slug. A build with no capability page, or with
+     one whose group is not in params.capability_groups, fails. */ -}}
+{{ $pages := where site.RegularPages "Type" "capabilities" -}}
+{{ if not $pages -}}
+  {{ errorf "no capability page: they are the pages of type capabilities under /capabilities/ (site/README.md, Capabilities)" -}}
 {{ end -}}
-{{ return $data -}}
+{{ $known := slice -}}
+{{ range site.Params.capability_groups }}{{ $known = $known | append .slug }}{{ end -}}
+{{ $capabilities := dict -}}
+{{ range $pages -}}
+  {{ $slug := path.Base .Path -}}
+  {{ if not (in $known .Params.group) -}}
+    {{ errorf "%s: group %q is not in params.capability_groups of hugo.yaml" .Path .Params.group -}}
+  {{ end -}}
+  {{ $capabilities = merge $capabilities (dict $slug (dict
+    "slug" $slug
+    "name" .Title
+    "group" .Params.group
+    "outcome" .Params.outcome
+    "planned" .Params.planned
+    "components" .Params.components
+    "projects" .Params.projects
+    "vendors" .Params.vendors
+  )) -}}
+{{ end -}}
+{{ $groups := slice -}}
+{{ range site.Params.capability_groups -}}
+  {{ $slugs := slice -}}
+  {{ range (where $pages "Params.group" .slug).ByWeight -}}
+    {{ $slugs = $slugs | append (path.Base .Path) -}}
+  {{ end -}}
+  {{ $groups = $groups | append (dict "slug" .slug "title" .title "capabilities" $slugs) -}}
+{{ end -}}
+{{ return dict "groups" $groups "capabilities" $capabilities -}}

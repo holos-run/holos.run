@@ -1,5 +1,38 @@
 ---
-docsite: false
+title: Zero-trust network
+summary: Workloads enrolled in the ambient mesh get a mesh identity and mutual
+  TLS between them, with policy enforced at waypoints and gateways, for a defense
+  in depth security posture that can evolve rapidly to keep pace with the innovation
+  across the industry today and in the coming years.
+type: capabilities
+group: contain
+weight: 10
+outcome: Workloads enrolled in the ambient mesh get a mesh identity and mutual
+  TLS between them, with policy enforced at waypoints and gateways, for a defense
+  in depth security posture that can evolve rapidly to keep pace with the innovation
+  across the industry today and in the coming years.
+planned: false
+components:
+- cilium
+- cilium-resources
+- gateway-api
+- istio-base
+- istiod
+- istio-cni
+- ztunnel
+- ingress-gateway
+projects:
+- name: Istio
+  url: https://istio.io/
+- name: Cilium
+  url: https://cilium.io/
+- name: Gateway API
+  url: https://gateway-api.sigs.k8s.io/
+vendors:
+- name: Solo.io
+  offer: Solo Enterprise for Istio
+  project: Istio
+  url: https://www.solo.io/products/istio-enterprise
 ---
 
 ## What it does

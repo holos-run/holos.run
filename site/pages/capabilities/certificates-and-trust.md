@@ -1,5 +1,31 @@
 ---
-docsite: false
+title: Certificates and trust
+summary: Every workload gets certificates from a private authority, issued
+  under policy, with the trust bundle in every namespace. Holos builds on industry
+  standards, such as X.509, TLS 1.3, SPIFFE, OIDC and JWT, and invents no encryption
+  or signature algorithm of its own.
+type: capabilities
+group: secure
+weight: 20
+outcome: Every workload gets certificates from a private authority, issued under
+  policy, with the trust bundle in every namespace. Holos builds on industry standards,
+  such as X.509, TLS 1.3, SPIFFE, OIDC and JWT, and invents no encryption or signature
+  algorithm of its own.
+planned: false
+components:
+- cert-manager
+- approver-policy
+- private-ca
+- trust-manager
+- private-ca-bundle
+projects:
+- name: cert-manager
+  url: https://cert-manager.io/
+- name: approver-policy
+  url: https://cert-manager.io/docs/policy/approval/approver-policy/
+- name: trust-manager
+  url: https://cert-manager.io/docs/trust/trust-manager/
+vendors: []
 ---
 
 ## What it does

@@ -6,7 +6,8 @@ import (
 )
 
 // capabilitySections are the sections of a capability page, which
-// site/pages/capabilities/_content.gotmpl places on the page.
+// site/layouts/_partials/capabilities/prose.html splits and the capability
+// layout places on the page.
 var capabilitySections = []string{"What it does", "How Holos delivers it", "Evidence"}
 
 // capabilityItems names the keys of each item of a list of maps in the
@@ -17,7 +18,7 @@ var capabilityItems = map[string]map[string]bool{
 }
 
 // checkCapability checks the front matter and the sections of a capability
-// page, which mirror site/data/capabilities.json.
+// page, which site/layouts/capabilities/page.html renders.
 func (b *builder) checkCapability(file string, pg *page) {
 	fm := pg.fm
 	for _, key := range []string{"title", "group", "outcome"} {
@@ -82,7 +83,9 @@ func (b *builder) checkCapability(file string, pg *page) {
 }
 
 // checkSections checks that the body has exactly the three sections of a
-// capability page, with no text before the first.
+// capability page, with no text before the first. The site splits the body
+// on every line that starts with "## ", so such a line in a code fence is a
+// problem too.
 func (b *builder) checkSections(file string, pg *page) {
 	seen := map[string]bool{}
 	inSection := false
@@ -94,6 +97,9 @@ func (b *builder) checkSections(file string, pg *page) {
 		switch {
 		case indentWidth(line) >= 4:
 		case fenceChar != 0:
+			if strings.HasPrefix(line, "## ") {
+				b.problem(file, pg.bodyLine+i, "capability page has a line that starts with \"## \" in a code fence, which the site would read as a section; indent it")
+			}
 			if n := runOf(lead, fenceChar); n >= fenceLen && strings.TrimSpace(lead[n:]) == "" {
 				fenceChar = 0
 			}

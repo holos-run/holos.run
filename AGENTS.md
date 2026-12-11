@@ -11,13 +11,16 @@ latest release.
 | Path | What |
 | --- | --- |
 | `site/` | The Hugo site, a Go module of its own for Docsy. `site/README.md` says how to build it and how each part works. |
-| `site/pages/` | The pages of the company, written here. |
+| `site/pages/` | The pages of the company, written here, and the capability snapshot, `site/pages/capabilities/<slug>.md`, until distro publishes its own. |
+| `site/content/` | Generated: the pages of each source, written by `go generate ./...` from the release `sources.cue` pins. Never edit them by hand. |
+| `sources.cue`, `sources_schema.cue` | The pins file: the release, commit and docs directories of each source, and its schema. |
+| `generate.go` | The `go generate` line that runs `cmd/generate`. |
 | `site/static/_redirects` | The redirects Cloudflare Pages serves, for every URL holos.run has served. |
 | `site/testdata/` | The URLs the URL check proves, and the lists of URLs it skips. |
 | `hack/site.sh` | Serves or builds the site. |
-| `cmd/` | The programs of the root Go module: `logo` draws the logo, `url-list` lists the known URLs. |
+| `cmd/` | The programs of the root Go module: `generate` writes the pages of each source into `site/content/`, `logo` draws the logo, `url-list` lists the known URLs. |
 | `docs/contract.md` | The docsite contract every source follows, published at `/docs/contract/`. |
-| `tools/` | A Go module of its own, `github.com/holos-run/holos.run/tools`, tagged `tools/vX.Y.Z`. `tools/docsite` finds and transforms the pages of a source; `tools/cmd/docsite` is the `check` and `crd` command a source runs. Keep it at `go 1.25.0`, with no Hugo or Kubernetes dependencies. |
+| `tools/` | A Go module of its own, `github.com/holos-run/holos.run/tools`, tagged `tools/vX.Y.Z` for version `vX.Y.Z`. The root module uses it from this tree, by a `replace` in `go.mod`. `tools/docsite` finds and transforms the pages of a source; `tools/cmd/docsite` is the `check` and `crd` command a source runs. Keep it at `go 1.25.0`, with no Hugo or Kubernetes dependencies. |
 | `internal/urlcheck/` | The URL check, a Go test over the built site. |
 | `.github/workflows/site.yaml` | Builds and checks the site; its deploy jobs are off until turned on (`site/README.md`, CI and deploys). |
 
@@ -26,6 +29,7 @@ latest release.
 Before a pull request, from the repository root:
 
 ```sh
+go generate ./... && git status --porcelain site/content   # prints nothing
 go vet ./... && go test ./...
 (cd tools && go vet ./... && go test ./...)
 gofmt -l .
