@@ -19,7 +19,7 @@ latest release.
 | `site/testdata/` | The URLs the URL check proves, and the list of dead URLs it skips. |
 | `hack/site.sh` | Serves or builds the site. |
 | `cmd/` | The programs of the root Go module: `generate` writes the pages of each source into `site/content/`, `bump` proposes a newer release of each source, `logo` draws the logo, `url-list` lists the known URLs. |
-| `docs/contract.md` | The docsite contract every source follows, published at `/docs/contract/`. |
+| `docs/contract.md` | The docsite contract every source follows. It is for maintainers and is not on the site; `/docs/contract/` redirects to it on GitHub. |
 | `tools/` | A Go module of its own, `github.com/holos-run/holos.run/tools`, tagged `tools/vX.Y.Z` for version `vX.Y.Z`. The root module uses it from this tree, by a `replace` in `go.mod`. `tools/docsite` finds and transforms the pages of a source; `tools/cmd/docsite` is the `check` and `crd` command a source runs. Keep it at `go 1.25.0`, with no Hugo or Kubernetes dependencies. |
 | `internal/pins/` | Reads and checks `sources.cue`, for `cmd/generate` and `cmd/bump`. |
 | `internal/urlcheck/` | The URL check, a Go test over the built site. |
