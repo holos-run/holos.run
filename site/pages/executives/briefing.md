@@ -2,42 +2,40 @@
 title: "Holos: a one-page briefing"
 linkTitle: "One-page briefing"
 description: >
-  For executives at banks and other regulated companies. It prints on one
-  page, to read in two minutes and pass on.
+  For executives and investors. It prints on one page, to read in two
+  minutes and pass on.
 weight: 10
 page_class: hr-briefing
 ---
 
 ## The problem
 
-Post-quantum cryptography and agentic AI reach a regulated company through its
+Post-quantum cryptography and agentic AI reach every enterprise through its
 vendors, and the vendors ship faster than most platforms can take a change.
-Post-quantum changes how a platform encrypts: the key exchange, the cipher
-suites, the certificates and the versions of the components that carry them.
-A package cannot configure itself. Each project ships its own settings, but
-only the platform knows how the projects must fit together.
+No single vendor can integrate the whole platform: each ships one piece, and
+none can manage every platform its customers run. Today every customer does
+that integration for itself, on every upgrade.
 
 ## What Holos is
 
-Holos integrates CNCF projects and the work of their enterprise vendors into
-one governed distribution. You run it on your own infrastructure. Holos is to
-Kubernetes and the CNCF what Debian is to Linux: it distributes the
-integration layer, how the projects are configured to work together. A change
-to the whole platform is one reviewed change, committed to git, signed, and
-deployed only after Argo CD verifies the signature.
+Holos is the integration layer between software vendors and the platforms
+their customers run. Vendors target Holos once. Their customers receive each
+vendor's updates already integrated with the others. Holos is to Kubernetes
+and the CNCF what Debian is to Linux. It runs wherever the customer runs: in
+its own data centers, on its own hardware, and in every major public cloud.
+
+**Trust the distributor, not every vendor.** Today a buyer establishes trust
+with every vendor, one at a time, and the cost grows with each vendor. With
+Holos, a buyer establishes trust with one distributor, and every vendor Holos
+distributes is trusted as a result.
 
 ## Capabilities
 
-What Holos integrates, by what it lets you do. Each name links to its page.
+The capabilities are integrated, so they change together. When a need
+arrives, such as post-quantum encryption, Holos distributes the change once,
+integrated with every vendor's work.
 
 {{< capabilities compact="true" >}}
-
-## Post-quantum
-
-Holos sets no post-quantum option today: the only post-quantum key exchange
-on is Go's default in the Holos services, which Holos leaves as it is. Your
-vendors build the post-quantum cryptography, and when one ships a feature,
-adopting it is the same reviewed, signed change as any other.
 
 ## Who is behind it
 
@@ -50,12 +48,22 @@ enterprise has deployed Holos to integrate vendor software and acquired
 businesses into its platform." That use is of the `holos` tool and its approach
 and the reference platform the Holos Distribution is based on.
 
-**Today and next.** Holos and the Bank of Holos reference platform, which the distribution is built from, have run in production platforms since late 2024 and early 2025. The plan
-is to solidify the distribution into a set of interface contracts vendors and
-adopters can trust and rely on.
+## Next: the cloud marketplaces
 
-## Next steps
+Holos is building its distribution path through the Amazon Web Services,
+Google Cloud and Microsoft Azure marketplaces. Buyers commit large spends to
+their cloud, and Holos gives them an efficient way to spend against that
+commitment on vendors that deliver new capabilities. A vendor targets Holos
+once, and delivers its control plane in any cloud with a committed spend
+program.
 
-1. Read this briefing.
-2. The executive deck: [holos.run/briefing](/briefing/)
-3. Book a briefing with Jeff McCune: [{{< param booking_url >}}]({{< param booking_url >}})
+**For infrastructure investors.** The same platform runs on the buyer's own
+hardware, in a private cloud or at the edge, and every platform Holos ships
+puts the infrastructure under it to work.
+
+## Next step: a discussion
+
+Holos Distributes, Inc. is seeking investment, to bolster the security of the
+distribution and to secure the company's future. See the
+[executive deck](/briefing/), and start the discussion with Jeff McCune at
+[{{< param booking_url >}}]({{< param booking_url >}}).
