@@ -145,8 +145,8 @@ func TestCRD(t *testing.T) {
 	if code := run(args, &stdout, &stderr); code != 0 {
 		t.Fatalf("exit %d; stderr:\n%s", code, stderr.String())
 	}
-	for _, name := range []string{"_index.md", "groupgrants.md", "referencegrants.md"} {
-		if _, err := os.Stat(filepath.Join(out, "docs", name)); err != nil {
+	for _, name := range []string{"_index.md", "v1alpha1/_index.md", "v1alpha1/groupgrants.md", "v1alpha1/referencegrants.md"} {
+		if _, err := os.Stat(filepath.Join(out, "docs", filepath.FromSlash(name))); err != nil {
 			t.Error(err)
 		}
 	}
@@ -156,15 +156,19 @@ func TestCRD(t *testing.T) {
 	if code := run([]string{"check", "-repo", out, "-github", "example/crds", "docs"}, &stdout, &stderr); code != 0 {
 		t.Fatalf("check of the CRD pages: exit %d; stderr:\n%s", code, stderr.String())
 	}
-	if want := "docsite check: 3 pages and 0 other files publish from docs\n"; stdout.String() != want {
+	if want := "docsite check: 4 pages and 0 other files publish from docs\n"; stdout.String() != want {
 		t.Errorf("stdout %q, want %q", stdout.String(), want)
 	}
 }
 
 func TestCRDRemovesStalePages(t *testing.T) {
 	out := t.TempDir()
-	for _, name := range []string{"stale.md", "_index.md", "keep.txt"} {
-		if err := os.WriteFile(filepath.Join(out, name), []byte("old"), 0o644); err != nil {
+	for _, name := range []string{"stale.md", "_index.md", "keep.txt", "v0/stale.md", "v1alpha1/stale.md"} {
+		f := filepath.Join(out, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(f), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(f, []byte("old"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -173,15 +177,25 @@ func TestCRDRemovesStalePages(t *testing.T) {
 	if code := run([]string{"crd", "-out", out, manifest}, &stdout, &stderr); code != 0 {
 		t.Fatalf("exit %d; stderr:\n%s", code, stderr.String())
 	}
-	ents, err := os.ReadDir(out)
+	var got []string
+	err := filepath.WalkDir(out, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, err := filepath.Rel(out, p)
+		if err != nil {
+			return err
+		}
+		if p != out {
+			got = append(got, filepath.ToSlash(rel))
+		}
+		return nil
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	var got []string
-	for _, e := range ents {
-		got = append(got, e.Name())
-	}
-	if want := []string{"keep.txt", "referencegrants.md"}; strings.Join(got, " ") != strings.Join(want, " ") {
+	// The empty v0 directory is gone too.
+	if want := []string{"keep.txt", "v1alpha1", "v1alpha1/referencegrants.md"}; strings.Join(got, " ") != strings.Join(want, " ") {
 		t.Errorf("out has %v, want %v", got, want)
 	}
 }

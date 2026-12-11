@@ -10,11 +10,14 @@
 // and prints each problem as path:line: message. It writes nothing and
 // needs no network. It exits 1 when it finds a problem.
 //
-// crd writes a reference page for each CustomResourceDefinition in the
-// manifests, for a source to run in its go generate. A directory stands for
+// crd writes a reference page for each served version of each
+// CustomResourceDefinition in the manifests, at <version>/<plural>.md, for a
+// source to run in its go generate. -index also writes _index.md, which
+// lists the versions, and <version>/_index.md, which lists the kinds of one
+// version. A directory stands for
 // the .yaml and .yml files in it. The out directory belongs to the tool: crd
-// removes each .md file in it that it did not write in this run, so a
-// deleted CRD loses its page.
+// removes each .md file below it that it did not write in this run, so a
+// deleted CRD or version loses its page.
 //
 // A source adds the command to its go.mod with:
 //
@@ -26,10 +29,13 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/holos-run/holos.run/tools/docsite"
@@ -39,8 +45,9 @@ const usage = `usage:
   docsite check [-repo dir] [-github owner/name] [-ref ref] <docs dir>...
   docsite crd -out dir [-index] <manifest or directory>...
 
-The crd out directory belongs to the tool: crd removes each .md file in it
-that it did not write in this run.
+crd writes a page for each served version of each CRD at
+<version>/<plural>.md. The crd out directory belongs to the tool: crd removes
+each .md file below it that it did not write in this run.
 `
 
 func main() {
@@ -138,7 +145,7 @@ func crd(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("docsite crd", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	out := fs.String("out", "", "directory to write the pages to; crd removes the other .md files in it (required)")
-	index := fs.Bool("index", false, "also write an _index.md that lists the pages")
+	index := fs.Bool("index", false, "also write an _index.md that lists the versions, and a <version>/_index.md that lists its kinds")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -211,31 +218,56 @@ func writeCRDs(out string, index bool, args []string) error {
 	if len(all) == 0 {
 		return errors.New("no CustomResourceDefinition in the manifests")
 	}
-	if err := os.MkdirAll(out, 0o755); err != nil {
-		return err
-	}
-	written := map[string]bool{}
+	files := map[string][]byte{}
 	for _, p := range all {
-		if err := os.WriteFile(filepath.Join(out, p.Name), p.Content, 0o644); err != nil {
-			return err
-		}
-		written[p.Name] = true
+		files[p.Name] = p.Content
 	}
 	if index {
-		if err := os.WriteFile(filepath.Join(out, "_index.md"), docsite.CRDIndex(all), 0o644); err != nil {
+		maps.Copy(files, docsite.CRDIndexes(all))
+	}
+	for name, content := range files {
+		f := filepath.Join(out, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(f), 0o755); err != nil {
 			return err
 		}
-		written["_index.md"] = true
+		if err := os.WriteFile(f, content, 0o644); err != nil {
+			return err
+		}
 	}
-	// The out directory belongs to the tool: remove the pages of CRDs that
-	// are gone.
-	ents, err := os.ReadDir(out)
+	return prune(out, files)
+}
+
+// prune removes each .md file below out that is not in keep, such as the
+// page of a CRD or a version that is gone, and then each directory it
+// leaves empty. The out directory belongs to the tool.
+func prune(out string, keep map[string][]byte) error {
+	var dirs []string
+	err := filepath.WalkDir(out, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, err := filepath.Rel(out, p)
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			if p != out {
+				dirs = append(dirs, p)
+			}
+			return nil
+		}
+		if d.Type().IsRegular() && filepath.Ext(p) == ".md" && keep[filepath.ToSlash(rel)] == nil {
+			return os.Remove(p)
+		}
+		return nil
+	})
 	if err != nil {
 		return err
 	}
-	for _, e := range ents {
-		if e.Type().IsRegular() && filepath.Ext(e.Name()) == ".md" && !written[e.Name()] {
-			if err := os.Remove(filepath.Join(out, e.Name())); err != nil {
+	// The deepest directories come last in walk order.
+	for _, d := range slices.Backward(dirs) {
+		if ents, err := os.ReadDir(d); err == nil && len(ents) == 0 {
+			if err := os.Remove(d); err != nil {
 				return err
 			}
 		}

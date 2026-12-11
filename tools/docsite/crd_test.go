@@ -3,6 +3,7 @@ package docsite
 import (
 	"flag"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -15,8 +16,8 @@ func TestCRDPages(t *testing.T) {
 		manifest string
 		golden   []string
 	}{
-		{"authenticator.holos.run_groupgrants.yaml", []string{"groupgrants.md"}},
-		{"security.holos.run_referencegrants.yaml", []string{"referencegrants.md"}},
+		{"authenticator.holos.run_groupgrants.yaml", []string{"v1alpha1/groupgrants.md"}},
+		{"security.holos.run_referencegrants.yaml", []string{"v1alpha1/referencegrants.md"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.manifest, func(t *testing.T) {
@@ -36,7 +37,7 @@ func TestCRDPages(t *testing.T) {
 				if p.Name != tt.golden[i] {
 					t.Errorf("page %d is %s, want %s", i, p.Name, tt.golden[i])
 				}
-				golden := filepath.Join("testdata", "crd", tt.golden[i]+".golden")
+				golden := filepath.Join("testdata", "crd", path.Base(tt.golden[i])+".golden")
 				if *update {
 					if err := os.WriteFile(golden, p.Content, 0o644); err != nil {
 						t.Fatal(err)
@@ -108,40 +109,56 @@ spec:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(pages) != 1 || pages[0].Name != "widget.md" {
-		t.Fatalf("got %+v, want one page, widget.md", pages)
+	if len(pages) != 1 || pages[0].Name != "v1/widget.md" {
+		t.Fatalf("got %+v, want one page, v1/widget.md", pages)
 	}
 	body := string(pages[0].Content)
 	for _, want := range []string{
 		"description: Reference of the Widget custom resource.\n",
 		"docsite: true\n",
 		"title: Widget\n",
+		"| API version | `example.com/v1` |",
 		"| Scope | Cluster |",
 		"| Versions | `v1` (served, storage), `v0` |",
-		"#### `spec.size`\n\n**Type:** `integer`\\\n**Required:** yes\\\n**Description:** Default: `3`.\n",
-		"#### `spec.mode`\n\n**Type:** `string`\\\n**Required:** no\\\n**Description:** One of: `fast`, `slow`.\n",
-		"#### `spec.labels`\n\n**Type:** `map[string]string`\\\n**Required:** no\n",
-		"#### `spec.port`\n\n**Type:** `int or string`\\\n**Required:** no\n",
-		"#### `spec.parts`\n\n**Type:** `[]object`\\\n**Required:** no\n",
-		"#### `spec.parts[].name`\n\n**Type:** `string`\\\n**Required:** no\\\n**Description:** The &lt;name&gt; of a | part.\n",
+		"## `spec.size`\n\n**Type:** `integer`\\\n**Required:** yes\\\n**Description:** Default: `3`.\n",
+		"## `spec.mode`\n\n**Type:** `string`\\\n**Required:** no\\\n**Description:** One of: `fast`, `slow`.\n",
+		"## `spec.labels`\n\n**Type:** `map[string]string`\\\n**Required:** no\n",
+		"## `spec.port`\n\n**Type:** `int or string`\\\n**Required:** no\n",
+		"## `spec.parts`\n\n**Type:** `[]object`\\\n**Required:** no\n",
+		"## `spec.parts[].name`\n\n**Type:** `string`\\\n**Required:** no\\\n**Description:** The &lt;name&gt; of a | part.\n",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("want %q in:\n%s", want, body)
 		}
 	}
-	if strings.Contains(body, "## v0") {
-		t.Errorf("a version that is not served has a section:\n%s", body)
-	}
 }
 
-func TestCRDIndex(t *testing.T) {
-	got := string(CRDIndex([]CRDPage{
-		{Name: "b.md", Kind: "B", Group: "z.example.com"},
-		{Name: "a.md", Kind: "A", Group: "a.example.com"},
-	}))
-	want := "| [A](a.md) | `a.example.com` |\n| [B](b.md) | `z.example.com` |\n"
-	if !strings.Contains(got, want) || !strings.Contains(got, "title: Custom resources") {
-		t.Errorf("index:\n%s\nwant rows:\n%s", got, want)
+func TestCRDIndexes(t *testing.T) {
+	got := CRDIndexes([]CRDPage{
+		{Name: "v1/b.md", Kind: "B", Group: "z.example.com", Version: "v1"},
+		{Name: "v1/a.md", Kind: "A", Group: "a.example.com", Version: "v1"},
+		{Name: "v1alpha1/a.md", Kind: "A", Group: "a.example.com", Version: "v1alpha1"},
+	})
+	if len(got) != 3 {
+		t.Fatalf("got %d indexes, want 3: _index.md, v1/_index.md, v1alpha1/_index.md", len(got))
+	}
+	top := string(got["_index.md"])
+	for _, want := range []string{
+		"title: Custom resources\n",
+		"| [v1](v1/_index.md) | [A](v1/a.md), [B](v1/b.md) |\n| [v1alpha1](v1alpha1/_index.md) | [A](v1alpha1/a.md) |\n",
+	} {
+		if !strings.Contains(top, want) {
+			t.Errorf("_index.md:\n%s\nwant:\n%s", top, want)
+		}
+	}
+	v1 := string(got["v1/_index.md"])
+	for _, want := range []string{
+		"title: v1\n",
+		"| [A](a.md) | `a.example.com` |\n| [B](b.md) | `z.example.com` |\n",
+	} {
+		if !strings.Contains(v1, want) {
+			t.Errorf("v1/_index.md:\n%s\nwant:\n%s", v1, want)
+		}
 	}
 }
 
