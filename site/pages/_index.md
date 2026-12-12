@@ -43,20 +43,19 @@ Holos comes from Jeff McCune, co-author of *Pro Puppet* (2011), who has worked
 on configuration management since Puppet's early days.
 {{% /blocks/section %}}
 
-{{% blocks/section color="dark" %}}
-## Capabilities
-
-What Holos integrates, grouped by what it lets you do. Each capability's page says what it does, who builds it and how Holos delivers it.
-
-{{< capabilities level="3" >}}
-{{% /blocks/section %}}
-
 {{% blocks/section color="secondary" type="row" %}}
-{{% blocks/feature icon="fa-solid fa-briefcase" title="For executives" url="/executives/" %}}
-Placeholder: the one-page briefing, the deck and a briefing.
+{{% blocks/feature icon="fa-solid fa-briefcase" title="For Executives" url="/executives/" %}}
+A one-page briefing to read in two minutes, a deck for a meeting, and a
+conversation with the maintainer about your platform.
 {{% /blocks/feature %}}
-{{% blocks/feature icon="fa-solid fa-code" title="Developers" url="/developers/" %}}
-Placeholder: llms.txt, AGENTS.md and the CLI quick start.
+{{% blocks/feature icon="fa-solid fa-code" title="For Product Teams" url="/developers/" %}}
+Start with your coding agent, llms.txt and AGENTS.md, or try the CLI on
+your own machine with no account.
 [Learn Holos by hand](/developers/#learn-holos-by-hand).
+{{% /blocks/feature %}}
+{{% blocks/feature icon="fa-solid fa-shield-halved" title="For Security Teams" url="/security/" %}}
+How to report a vulnerability, how commits and releases are signed, and why
+the clusters deploy only signed commits.
+[Signed and governed delivery](/capabilities/signed-and-governed-delivery/).
 {{% /blocks/feature %}}
 {{% /blocks/section %}}
