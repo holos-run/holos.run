@@ -130,8 +130,23 @@
 /docs/go-module/               /docs/distro/go-module/ 301
 /docs/sites                    /docs/distro/sites/ 301
 /docs/sites/                   /docs/distro/sites/ 301
-/docs/adr                      /docs/distro/adr/ 301
-/docs/adr/                     /docs/distro/adr/ 301
+# distro's ADRs stay in the repository, off the site (distro v0.3.1).
+/docs/adr                      https://github.com/holos-run/distro/tree/main/docs/adr 301
+/docs/adr/                     https://github.com/holos-run/distro/tree/main/docs/adr 301
+/docs/distro/adr               https://github.com/holos-run/distro/tree/main/docs/adr 301
+/docs/distro/adr/              https://github.com/holos-run/distro/tree/main/docs/adr 301
+/docs/adr/0001-talos-cluster-profile https://github.com/holos-run/distro/blob/main/docs/adr/0001-talos-cluster-profile.md 301
+/docs/adr/0001-talos-cluster-profile/ https://github.com/holos-run/distro/blob/main/docs/adr/0001-talos-cluster-profile.md 301
+/docs/distro/adr/0001-talos-cluster-profile https://github.com/holos-run/distro/blob/main/docs/adr/0001-talos-cluster-profile.md 301
+/docs/distro/adr/0001-talos-cluster-profile/ https://github.com/holos-run/distro/blob/main/docs/adr/0001-talos-cluster-profile.md 301
+/docs/adr/0002-oidc-id-tokens  https://github.com/holos-run/distro/blob/main/docs/adr/0002-oidc-id-tokens.md 301
+/docs/adr/0002-oidc-id-tokens/ https://github.com/holos-run/distro/blob/main/docs/adr/0002-oidc-id-tokens.md 301
+/docs/distro/adr/0002-oidc-id-tokens https://github.com/holos-run/distro/blob/main/docs/adr/0002-oidc-id-tokens.md 301
+/docs/distro/adr/0002-oidc-id-tokens/ https://github.com/holos-run/distro/blob/main/docs/adr/0002-oidc-id-tokens.md 301
+/docs/adr/0003-control-plane-service-contract https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
+/docs/adr/0003-control-plane-service-contract/ https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
+/docs/distro/adr/0003-control-plane-service-contract https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
+/docs/distro/adr/0003-control-plane-service-contract/ https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
 /docs/capabilities             /docs/distro/capabilities/ 301
 /docs/capabilities/            /docs/distro/capabilities/ 301
 /docs/releases                 /docs/distro/releases/ 301
@@ -186,5 +201,6 @@
 /docs/tutorial/*               /docs/holos/v1beta1/tutorial/:splat 301
 /docs/topics/*                 /docs/holos/v1beta1/topics/:splat 301
 /docs/codemap/holos-v1beta1/*  /docs/holos/v1beta1/codemap/:splat 301
-/docs/adr/*                    /docs/distro/adr/:splat 301
+/docs/adr/*                    https://github.com/holos-run/distro/tree/main/docs/adr 301
+/docs/distro/adr/*             https://github.com/holos-run/distro/tree/main/docs/adr 301
 /docs/releases/*               /docs/distro/releases/:splat 301
