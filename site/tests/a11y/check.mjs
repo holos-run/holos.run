@@ -33,7 +33,6 @@ const PAGES = [
   "/docs/controller/api/v1alpha1/clients/",
   "/docs/authenticator/",
   "/docs/secrets-manager/",
-  "/post-quantum/",
   "/capabilities/",
   "/capabilities/signed-and-governed-delivery/",
   "/clusters/",

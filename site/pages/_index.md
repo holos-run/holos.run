@@ -17,7 +17,6 @@ infrastructure of a vendor.
 Vendors build and deliver new capabilities, such as post-quantum security and
 agentic AI, and they reach you through the distribution. Holos builds no
 cryptography of its own.
-<a href="/post-quantum/">Read how post-quantum support reaches you</a>.
 </p>
 <p>
 Holos is non-commercial and open source. As Debian and Ubuntu are for Linux,
