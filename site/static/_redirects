@@ -115,6 +115,11 @@
 # link /docs/contract/, so it goes to the file on GitHub.
 /docs/contract                 https://github.com/holos-run/holos.run/blob/main/docs/contract.md 301
 /docs/contract/                https://github.com/holos-run/holos.run/blob/main/docs/contract.md 301
+# The site had a Post-quantum page, which it took off. The capability
+# pages say what each capability sets for post-quantum today, and distro's
+# capability pages up to v0.3.1 link /post-quantum/.
+/post-quantum                  /capabilities/ 301
+/post-quantum/                 /capabilities/ 301
 # It served distro's README.md at /docs/, its AGENTS.md at /docs/agents/,
 # and each page of distro's docs/ at /docs/<page>/. distro publishes them at
 # /docs/distro/ now. /docs/ stays the docs home. AGENTS.md no longer

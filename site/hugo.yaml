@@ -37,9 +37,6 @@ menu:
     - name: "Capabilities"
       weight: 10
       pageRef: "/capabilities"
-    - name: "Post-quantum"
-      weight: 20
-      pageRef: "/post-quantum"
     - name: "For executives"
       weight: 30
       pageRef: "/executives"

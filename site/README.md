@@ -34,7 +34,7 @@ are passed on, such as `hack/site.sh build --baseURL https://example.pages.dev/`
 
 `pages/` holds the pages of the company, which are written here: the landing
 page, About, Capabilities, Clusters, Developers, For executives with the
-one-page briefing, Post-quantum, Security, License, Privacy, the blog and
+one-page briefing, Security, License, Privacy, the blog and
 `pages/docs/_index.md`, the `/docs/` page that lists the sources.
 `hugo.yaml` mounts `pages/` as Hugo's content.
 
@@ -368,7 +368,7 @@ resolve fails the check until it is taken off, so the list only shrinks.
 
 `tests/a11y/check.mjs` serves `public/` on a localhost port and runs
 [axe](https://github.com/dequelabs/axe-core) in Chromium against the home
-page, `/docs/`, `/post-quantum/`, `/capabilities/`, `/capabilities/signed-and-governed-delivery/`,
+page, `/docs/`, `/capabilities/`, `/capabilities/signed-and-governed-delivery/`,
 `/clusters/`, `/developers/`, `/executives/`, `/executives/briefing/`,
 `/privacy/`, `/404.html`, the blog, About, Security and License, and one or
 more pages of each source: the holos docs' landing page, a tutorial with
