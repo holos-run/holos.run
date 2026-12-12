@@ -130,7 +130,7 @@ day, after a maintainer merges the pull request that bumps the source.
 Add the tool to the `go.mod` of the source:
 
 ```sh
-go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@v0.4.0
+go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@v0.5.0
 ```
 
 The tool is in the module `github.com/holos-run/holos.run/tools`, in the
@@ -151,11 +151,14 @@ nothing and needs no network. It prints each problem as
 go tool docsite check docs
 ```
 
-Make one reference page for each CustomResourceDefinition in the
-`go generate` of the source, such as in a `generate.go` at its root. A
-directory stands for the `.yaml` files in it. `-index` also writes an
-`_index.md` that lists the pages. The `-out` directory belongs to the tool:
-each run removes the `.md` files in it that the run did not write.
+Make the reference pages of the CustomResourceDefinitions in the
+`go generate` of the source, such as in a `generate.go` at its root. The
+tool writes one page for each served version of each kind, at
+`<version>/<plural>.md`, with a heading for each field. A directory stands
+for the `.yaml` files in it. `-index` also writes an `_index.md` that lists
+the versions, and a `<version>/_index.md` that lists the kinds of one
+version. The `-out` directory belongs to the tool: each run removes the
+`.md` files below it that the run did not write.
 
 ```go
 //go:generate go tool docsite crd -index -out docs/reference config/crd/bases

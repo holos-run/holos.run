@@ -29,8 +29,8 @@ const PAGES = [
   "/docs/distro/",
   "/docs/distro/getting-started/",
   "/docs/controller/",
-  // A CRD reference, whose wide tables wrap their field paths.
-  "/docs/controller/api/clients/",
+  // A CRD reference, with a heading for each field.
+  "/docs/controller/api/v1alpha1/clients/",
   "/docs/authenticator/",
   "/docs/secrets-manager/",
   "/post-quantum/",

@@ -1,21 +1,12 @@
 ---
-description: The reference of each custom resource, made from its CustomResourceDefinition.
+description: The reference of each custom resource, by API version, made from its CustomResourceDefinition.
 source_path: docs/api/_index.md
-source_ref: v0.33.2
+source_ref: v0.33.3
 source_repo: holos-run/controller
 title: Custom resources
 ---
 
 
-| Kind | Group |
+| Version | Kinds |
 | --- | --- |
-| [Client](/docs/controller/api/clients/) | `keycloak.holos.run` |
-| [Group](/docs/controller/api/groups/) | `keycloak.holos.run` |
-| [GroupAttribute](/docs/controller/api/groupattributes/) | `keycloak.holos.run` |
-| [GroupMembership](/docs/controller/api/groupmemberships/) | `keycloak.holos.run` |
-| [Instance](/docs/controller/api/instances/) | `keycloak.holos.run` |
-| [User](/docs/controller/api/users/) | `keycloak.holos.run` |
-| [Organization](/docs/controller/api/organizations/) | `quay.holos.run` |
-| [Repository](/docs/controller/api/repositories/) | `quay.holos.run` |
-| [ReferenceGrant](/docs/controller/api/referencegrants/) | `security.holos.run` |
-| [Atespace](/docs/controller/api/atespaces/) | `substrate.holos.run` |
+| [v1alpha1](/docs/controller/api/v1alpha1/) | [Client](/docs/controller/api/v1alpha1/clients/), [Group](/docs/controller/api/v1alpha1/groups/), [GroupAttribute](/docs/controller/api/v1alpha1/groupattributes/), [GroupMembership](/docs/controller/api/v1alpha1/groupmemberships/), [Instance](/docs/controller/api/v1alpha1/instances/), [User](/docs/controller/api/v1alpha1/users/), [Organization](/docs/controller/api/v1alpha1/organizations/), [Repository](/docs/controller/api/v1alpha1/repositories/), [ReferenceGrant](/docs/controller/api/v1alpha1/referencegrants/), [Atespace](/docs/controller/api/v1alpha1/atespaces/) |

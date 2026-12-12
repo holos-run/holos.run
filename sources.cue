@@ -31,14 +31,14 @@ sources: {
 	}
 	controller: {
 		repo:   "holos-run/controller"
-		tag:    "v0.33.2"
-		commit: "74677cc88fa2072bab3ed432a723328cf30d0d62"
+		tag:    "v0.33.3"
+		commit: "9dc20fbdc299cadcc6bfeb1c0eed3c19bb019b3d"
 		docs: [{path: "docs"}]
 	}
 	authenticator: {
 		repo:   "holos-run/authenticator"
-		tag:    "v0.24.2"
-		commit: "b304b547e9b3dfb72f58d4823dab7be89bae9cf5"
+		tag:    "v0.24.3"
+		commit: "fc1b79c0ec761e3d60546d8f47cb4ea6cdf558c7"
 		docs: [{path: "docs"}]
 	}
 	"secrets-manager": {
