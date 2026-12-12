@@ -57,7 +57,7 @@ A one-page briefing to read in two minutes, a deck for a meeting, and a
 conversation with the maintainer about your platform.
 {{% /blocks/feature %}}
 {{% blocks/feature icon="fa-solid fa-code" title="For Product Teams" url="/developers/" %}}
-Start with your coding agent, `llms.txt` and `AGENTS.md`, or try the CLI on
+Start with your coding agent, llms.txt and AGENTS.md, or try the CLI on
 your own machine with no account.
 [Learn Holos by hand](/developers/#learn-holos-by-hand).
 {{% /blocks/feature %}}
