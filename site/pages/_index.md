@@ -43,14 +43,6 @@ Holos comes from Jeff McCune, co-author of *Pro Puppet* (2011), who has worked
 on configuration management since Puppet's early days.
 {{% /blocks/section %}}
 
-{{% blocks/section color="dark" %}}
-## Capabilities
-
-What Holos integrates, grouped by what it lets you do. Each capability's page says what it does, who builds it and how Holos delivers it.
-
-{{< capabilities level="3" >}}
-{{% /blocks/section %}}
-
 {{% blocks/section color="secondary" type="row" %}}
 {{% blocks/feature icon="fa-solid fa-briefcase" title="For Executives" url="/executives/" %}}
 A one-page briefing to read in two minutes, a deck for a meeting, and a
