@@ -1,6 +1,6 @@
 ---
 source_path: docs/go-module.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: 'The distro is the Go module go.holos.run/distro. Its programs run from a checkout of the repository root with go run, for example:'
 title: The Go module

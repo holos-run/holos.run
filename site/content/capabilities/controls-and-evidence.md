@@ -5,7 +5,7 @@ outcome: 'Planned: a contract stating each control the platform claims, and one 
 planned: true
 projects: []
 source_path: docs/capabilities/controls-and-evidence.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: 'Planned: a contract stating each control the platform claims, and one schema for the evidence that it holds.'
 title: Controls contract and evidence

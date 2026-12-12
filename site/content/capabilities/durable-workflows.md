@@ -12,7 +12,7 @@ projects:
   - name: Temporal Worker Controller
     url: https://github.com/temporalio/temporal-worker-controller
 source_path: docs/capabilities/durable-workflows.md
-source_ref: v0.3.0
+source_ref: v0.3.1
 source_repo: holos-run/distro
 summary: Teams run long-lived workflows that survive restarts, with each team's namespace and workers kept apart.
 title: Durable workflows
