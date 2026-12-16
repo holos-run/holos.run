@@ -1,7 +1,7 @@
 ---
 description: The reference of each custom resource, by API version, made from its CustomResourceDefinition.
 source_path: docs/api/_index.md
-source_ref: v0.24.3
+source_ref: v0.25.1
 source_repo: holos-run/authenticator
 title: Custom resources
 ---

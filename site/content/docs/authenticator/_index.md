@@ -2,7 +2,7 @@
 description: An Istio and Envoy external authorizer that puts an OIDC login in front of Kubernetes API servers with impersonation.
 linkTitle: Authenticator
 source_path: docs/_index.md
-source_ref: v0.24.3
+source_ref: v0.25.1
 source_repo: holos-run/authenticator
 title: holos-authenticator
 ---
@@ -25,7 +25,7 @@ These pages are the docs of its latest release. The source is
 | --- | --- |
 | Image | `ghcr.io/holos-run/holos-authenticator` |
 | Releases | tags `vX.Y.Z`, images `ghcr.io/holos-run/holos-authenticator:vX.Y.Z` |
-| Manifests | [`config/crd`](https://github.com/holos-run/authenticator/tree/v0.24.3/config/crd) and [`config/deploy`](https://github.com/holos-run/authenticator/tree/v0.24.3/config/deploy), kustomize bases |
+| Manifests | [`config/crd`](https://github.com/holos-run/authenticator/tree/v0.25.1/config/crd) and [`config/deploy`](https://github.com/holos-run/authenticator/tree/v0.25.1/config/deploy), kustomize bases |
 
 Every release image is multi-arch, for linux/amd64 and linux/arm64, and
 carries a build provenance attestation. Check it with:
@@ -41,12 +41,17 @@ gh attestation verify oci://ghcr.io/holos-run/holos-authenticator:vX.Y.Z --repo 
 2. Envoy calls the authorizer. The authorizer finds the Backend whose
    `spec.host` equals the request's Host. An unknown Host is denied.
 3. The authorizer validates the token as an OIDC ID token against the
-   Backend's issuer and client ID.
-4. It maps the token's claims to groups. By default it takes the claim that
+   Backend's issuer and client ID. With `spec.oidc.requireEmailVerified` it
+   also denies a token whose `email_verified` claim is not `true`.
+4. It reads the user name from the claim `spec.oidc.usernameClaim` names and
+   maps the token's claims to groups. By default it takes the claim that
    `spec.oidc.groupsClaim` names. A CEL expression in
    `spec.groupMapping.celExpression` can transform the groups instead. The
-   `anyOf` and `noneOf` filters then drop the groups the Backend must not
-   forward.
+   names are lowercased when `spec.oidc.lowercaseUsername` or
+   `lowercaseGroups` is set, then prefixed. The `anyOf` and `noneOf` filters
+   then drop the groups the Backend must not forward. With
+   `spec.requirePrefix`, a user name or forwarded group without its prefix
+   denies the request.
 5. It answers OK with headers to set: `Impersonate-User`, the groups joined
    into one header, `x-impersonate-groups` by default, and an `Authorization`
    header with the Backend's privileged credential. It also sets
@@ -79,6 +84,20 @@ issuer URL and the client ID the token's audience must match.
 `spec.oidc.usernameClaim` and `spec.oidc.usernamePrefix` shape the
 impersonated user name. A prefix keeps a token's user from matching a
 built-in name, such as one that starts with `system:`.
+
+When the user name is the `email` claim, set `spec.oidc.requireEmailVerified`,
+so an address the identity provider has not verified cannot claim another
+person's RBAC subject. RBAC subjects match exactly, so set
+`spec.oidc.lowercaseUsername` and `lowercaseGroups` when the identity provider
+does not return names in one case.
+
+RBAC cannot limit `impersonate` to names with a prefix. When the
+impersonator credential may impersonate any user or group, set
+`spec.requirePrefix` with both `spec.oidc.usernamePrefix` and
+`spec.oidc.groupsPrefix`, each ending in `:` and not starting with
+`system:`: the authorizer then denies any request whose names lack them, so
+nothing it forwards reaches a `system:` name. Such a Backend
+uses the default group mapping and cannot turn on `spec.impersonation`.
 
 Set `spec.groupMapping.anyOf` to the same groups the impersonator
 credential's RBAC may impersonate. The API server refuses a whole request
