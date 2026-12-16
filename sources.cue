@@ -37,8 +37,8 @@ sources: {
 	}
 	authenticator: {
 		repo:   "holos-run/authenticator"
-		tag:    "v0.24.3"
-		commit: "fc1b79c0ec761e3d60546d8f47cb4ea6cdf558c7"
+		tag:    "v0.25.1"
+		commit: "395f91d255b3965924aefd884e5133176ede882f"
 		docs: [{path: "docs"}]
 	}
 	"secrets-manager": {
