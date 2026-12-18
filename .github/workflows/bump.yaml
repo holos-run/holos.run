@@ -103,7 +103,7 @@ jobs:
       # A token of the App for holos.run alone, with the App's permissions:
       # contents and pull requests, read and write. It expires within the
       # hour, and the action revokes it when the job ends.
-      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: token
         with:
           app-id: ${{ vars.BUMP_APP_ID }}
