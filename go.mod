@@ -6,7 +6,6 @@ require (
 	cuelang.org/go v0.17.1
 	github.com/holos-run/holos.run/tools v0.1.0
 	go.yaml.in/yaml/v3 v3.0.6
-	golang.org/x/image v0.42.0
 )
 
 require (

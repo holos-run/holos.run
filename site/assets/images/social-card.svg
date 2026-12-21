@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <!-- The site-wide social card, the og:image and twitter:image of every
        page without one of its own. Rendered to static/images/social-card.png
-       by the command in site/README.md, Social cards. Solarized Dark, with
-       Source Code Pro from static/fonts, as the site uses; the tagline is
-       params.description in hugo.yaml. The mark on the right is
-       static/images/logo.svg, which cmd/logo writes, inlined so the card
-       stays one file; copy it again if the logo changes. -->
+       by tests/a11y/logo.mjs (site/README.md, Social cards). Solarized Dark,
+       with Source Code Pro from static/fonts, as the site uses; the tagline
+       is params.description in hugo.yaml. The logo on the right is
+       static/images/logo.svg. -->
   <style>
     @font-face {
       font-family: "Source Code Pro";
@@ -24,11 +23,10 @@
   <text class="tagline" x="84" y="362">A distribution of the</text>
   <text class="tagline" x="84" y="420">CNCF ecosystem for</text>
   <text class="tagline" x="84" y="478">regulated companies.</text>
-  <!-- The mark, 512 units scaled to 400 px. A base02 ring sets its dark
-       disc off the background, which is almost the same colour. -->
+  <!-- The logo at 400 px. A base02 ring sets its dark disc off the
+       background, which is almost the same colour. -->
   <circle cx="920" cy="290" r="206" fill="#073642"/>
-  <g transform="translate(720 90) scale(0.78125)"><path d="M16 256A240 240 0 1 1 496 256A240 240 0 1 1 16 256Z" fill="#022b3a"/><g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M256 60L313.77 68.71L366.41 94.06L409.24 133.8" stroke="#e8352d"/><path d="M409.24 133.8L438.45 184.39L451.45 241.35L447.09 299.61" stroke="#f58a1f"/><path d="M447.09 299.61L425.74 354L389.31 399.68L341.04 432.59" stroke="#fbd225"/><path d="M341.04 432.59L285.21 449.81L226.79 449.81L170.96 432.59" stroke="#3fae49"/><path d="M170.96 432.59L122.69 399.68L86.26 354L64.91 299.61" stroke="#2b7fc3"/><path d="M64.91 299.61L60.55 241.35L73.55 184.39L102.76 133.8" stroke="#3f48a8"/><path d="M102.76 133.8L145.59 94.06L198.23 68.71L256 60" stroke="#8a3ea6"/></g><g fill="#ffffff"><circle cx="256" cy="60" r="9"/><circle cx="313.77" cy="68.71" r="9"/><circle cx="366.41" cy="94.06" r="9"/><circle cx="409.24" cy="133.8" r="9"/><circle cx="438.45" cy="184.39" r="9"/><circle cx="451.45" cy="241.35" r="9"/><circle cx="447.09" cy="299.61" r="9"/><circle cx="425.74" cy="354" r="9"/><circle cx="389.31" cy="399.68" r="9"/><circle cx="341.04" cy="432.59" r="9"/><circle cx="285.21" cy="449.81" r="9"/><circle cx="226.79" cy="449.81" r="9"/><circle cx="170.96" cy="432.59" r="9"/><circle cx="122.69" cy="399.68" r="9"/><circle cx="86.26" cy="354" r="9"/><circle cx="64.91" cy="299.61" r="9"/><circle cx="60.55" cy="241.35" r="9"/><circle cx="73.55" cy="184.39" r="9"/><circle cx="102.76" cy="133.8" r="9"/><circle cx="145.59" cy="94.06" r="9"/><circle cx="198.23" cy="68.71" r="9"/></g><path d="M189.07 159.13L222.55 159.13L222.55 192.61L189.07 192.61Z" fill="#2b7fc3"/><path d="M192.59 153.03L200.14 144L231.8 144L224.25 153.03Z" fill="#6aa5d5"/><path d="M235.2 179.37L228.78 187.05L228.78 157.17L235.2 149.49Z" fill="#1b527e"/><path d="M276.75 159.13L310.23 159.13L310.23 192.61L276.75 192.61Z" fill="#2b7fc3"/><path d="M280.27 153.03L287.82 144L319.48 144L311.93 153.03Z" fill="#6aa5d5"/><path d="M322.88 179.37L316.46 187.05L316.46 157.17L322.88 149.49Z" fill="#1b527e"/><path d="M189.07 202.97L222.55 202.97L222.55 236.45L189.07 236.45Z" fill="#3fae49"/><path d="M235.2 223.21L228.78 230.89L228.78 201.01L235.2 193.33Z" fill="#28712f"/><path d="M276.75 202.97L310.23 202.97L310.23 236.45L276.75 236.45Z" fill="#3fae49"/><path d="M322.88 223.21L316.46 230.89L316.46 201.01L322.88 193.33Z" fill="#28712f"/><path d="M189.07 246.81L222.55 246.81L222.55 280.29L189.07 280.29Z" fill="#fbd225"/><path d="M232.91 246.81L266.39 246.81L266.39 280.29L232.91 280.29Z" fill="#fbd225"/><path d="M236.43 240.71L243.98 231.68L270.75 231.68L270.75 237.53L268.09 240.71Z" fill="#fcdf66"/><path d="M276.75 246.81L310.23 246.81L310.23 280.29L276.75 280.29Z" fill="#fbd225"/><path d="M322.88 267.05L316.46 274.73L316.46 244.85L322.88 237.17Z" fill="#a38818"/><path d="M189.07 290.65L222.55 290.65L222.55 324.13L189.07 324.13Z" fill="#f58a1f"/><path d="M235.2 310.89L228.78 318.57L228.78 288.69L230.79 286.29L235.2 286.29Z" fill="#9f5914"/><path d="M276.75 290.65L310.23 290.65L310.23 324.13L276.75 324.13Z" fill="#f58a1f"/><path d="M322.88 310.89L316.46 318.57L316.46 288.69L322.88 281.01Z" fill="#9f5914"/><path d="M189.07 334.49L222.55 334.49L222.55 367.97L189.07 367.97Z" fill="#e8352d"/><path d="M235.2 354.73L228.78 362.41L228.78 332.53L235.2 324.85Z" fill="#96221d"/><path d="M276.75 334.49L310.23 334.49L310.23 367.97L276.75 367.97Z" fill="#e8352d"/><path d="M322.88 354.73L316.46 362.41L316.46 332.53L322.88 324.85Z" fill="#96221d"/>
-</g>
+  <image x="720" y="90" width="400" height="400" href="../../static/images/logo.svg"/>
   <rect x="84" y="508" width="1032" height="2" fill="#073642"/>
   <text class="url" x="84" y="566">holos.run</text>
 </svg>
