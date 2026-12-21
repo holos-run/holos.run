@@ -11,7 +11,8 @@ description: >
 <p class="lead mt-4">
 Your platform teams offer advanced Kubernetes capabilities. Your product teams
 use them by prompting their coding agents, connected through MCP. Anything you
-can deploy to Kubernetes works well with Holos.
+can deploy to Kubernetes works well with Holos. You can build and deploy
+anything to Kubernetes.
 </p>
 <p>
 <strong>Holos</strong>, from Ancient Greek <span lang="grc">ὅλος</span>: “whole,
