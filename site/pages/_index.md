@@ -40,9 +40,9 @@ Holos integrates the projects of the CNCF landscape into one holistic, governed
 distribution. It runs in your company's own cloud landing zone accounts, not on
 infrastructure of a vendor.
 
-Vendors build and deliver new capabilities, such as post-quantum security and
-agentic AI, and they reach you through the distribution. Holos builds no
-cryptography of its own.
+Platform engineers, product engineers, vendors, you and your staff build and
+deliver new capabilities, such as post-quantum security and agentic AI, and they
+reach you through the distribution. Holos builds no cryptography of its own.
 
 Holos is non-commercial and open source. As Debian and Ubuntu are for Linux,
 Holos is for the CNCF and the commercial distributions derived from it.
