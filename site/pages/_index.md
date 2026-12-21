@@ -51,7 +51,7 @@ operate in the context of the whole platform. Holos distributes the integration
 layer: how the projects are configured to work together. It uses each
 project's own published releases wherever it can, pinned to exact versions. A
 change to the whole platform is one reviewed change, committed to git, signed,
-and deployed only after Argo CD verifies the signature.
+and deployed.
 
 Holos comes from Jeff McCune, co-author of *Pro Puppet* (2011), who has worked
 on configuration management since Puppet's early days.
