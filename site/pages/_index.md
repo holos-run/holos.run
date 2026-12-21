@@ -7,7 +7,7 @@ description: >
   projects and vendors build, integrated into one governed platform.
 ---
 
-{{< blocks/cover title="How your platform teams deliver capabilities to your product teams." height="auto" color="dark" >}}
+{{< blocks/cover title="Holos is how your platform teams deliver advanced capabilities to your product teams easily, quickly, and securely." height="auto" color="dark" >}}
 <p class="lead mt-4">
 Your platform teams offer advanced Kubernetes capabilities. Your product teams
 use them by prompting their coding agents, connected through MCP. Anything you
