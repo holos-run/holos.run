@@ -44,12 +44,11 @@ Platform engineers, product engineers, vendors, you and your staff build and
 deliver new capabilities, such as post-quantum security and agentic AI, and they
 reach you through the distribution. Holos builds no cryptography of its own.
 
-Holos is non-commercial and open source. As Debian and Ubuntu are for Linux,
-Holos is for the CNCF and the commercial distributions derived from it.
+The base distribution is non-commercial and open source, as Debian is for Linux.
 
-A package cannot configure itself. Each project ships its own settings, but
-only the platform knows how the projects must fit together. Holos distributes
-the integration layer: how the projects are configured to work together. It uses each
+A single vendor's software package cannot configure itself because it must
+operate in the context of the whole platform. Holos distributes the integration
+layer: how the projects are configured to work together. It uses each
 project's own published releases wherever it can, pinned to exact versions. A
 change to the whole platform is one reviewed change, committed to git, signed,
 and deployed only after Argo CD verifies the signature.
