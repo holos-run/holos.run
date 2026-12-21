@@ -9,8 +9,9 @@ description: >
 
 {{< blocks/cover title="How your platform teams deliver capabilities to your product teams." height="auto" color="dark" >}}
 <p class="lead mt-4">
-Holos enables platform teams to deliver advanced Kubernetes capabilities through
-GitOps that product teams leverage by prompting their coding agents.
+Your platform teams offer advanced Kubernetes capabilities. Your product teams
+use them by prompting their coding agents, connected through MCP. Anything you
+can deploy to Kubernetes works well with Holos.
 </p>
 <p>
 <strong>Holos</strong>, from Ancient Greek <span lang="grc">ὅλος</span>: “whole,
