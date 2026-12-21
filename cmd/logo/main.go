@@ -1,6 +1,6 @@
-// Command logo writes the Holos mark, a round badge with a canopy of dots
-// across its top and a square H in its center, as SVG files, and as PNG
-// files for favicons and for places that cannot show SVG. The numbers in
+// Command logo writes the Holos mark, a round badge with a halo of seven
+// colors around its edge and an H of cubes in its center, as SVG files, and as
+// PNG files for favicons and for places that cannot show SVG. The numbers in
 // Default are the source of the design; the files are build output.
 //
 //	go run ./cmd/logo -out site/static
@@ -29,13 +29,8 @@ func Files(p Params) map[string][]byte {
 
 func main() {
 	out := flag.String("out", "site/static", "directory to write the files under")
-	sketch := flag.Bool("sketch", false, "also write images/logo-sketch.svg, the geometry drawn for review")
 	flag.Parse()
-	files := Files(Default)
-	if *sketch {
-		files["images/logo-sketch.svg"] = []byte(Sketch(Default))
-	}
-	for name, body := range files {
+	for name, body := range Files(Default) {
 		path := filepath.Join(*out, name)
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 			fmt.Fprintln(os.Stderr, err)

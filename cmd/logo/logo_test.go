@@ -70,8 +70,8 @@ func TestPNG(t *testing.T) {
 		if n != 512 {
 			continue
 		}
-		// Below the foot of the H, inside the badge, is plain blue.
-		got := color.NRGBAModel.Convert(img.At(n/2, n*88/100)).(color.NRGBA)
+		// Between the foot of the H and the halo is the plain badge.
+		got := color.NRGBAModel.Convert(img.At(n/2, n*80/100)).(color.NRGBA)
 		if want := hex(Spectrum.Badge); got != want {
 			t.Errorf("%s: badge pixel %v, want %v", name, got, want)
 		}
@@ -133,18 +133,6 @@ func pngClose(a, b []byte) bool {
 	return true
 }
 
-// The sketch is for review alone and is never published.
-func TestNoSketch(t *testing.T) {
-	for name := range Files(Default) {
-		if strings.Contains(name, "sketch") {
-			t.Errorf("%s: the sketch is not a published file", name)
-		}
-	}
-	if _, err := os.Stat(filepath.Join("..", "..", "site", "static", "images", "logo-sketch.svg")); err == nil {
-		t.Error("site/static/images/logo-sketch.svg is checked in; remove it")
-	}
-}
-
 // The favicon.ico at the site root holds the 32 px PNG, for a browser that
 // asks for /favicon.ico without reading a page's links.
 func TestICO(t *testing.T) {
@@ -173,7 +161,7 @@ func TestSocialCard(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(card), "scale(1.5625)\">"+inner) {
+	if !strings.Contains(string(card), "scale(0.78125)\">"+inner) {
 		t.Error("site/assets/images/social-card.svg does not hold the mark that logo.svg draws; copy the markup of logo.svg after </title> into the card's <g transform>, then render social-card.png again (site/README.md)")
 	}
 }

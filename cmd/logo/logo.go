@@ -6,184 +6,182 @@ import (
 	"strings"
 )
 
-// Params are the numbers the mark is drawn from: a round badge, a canopy of
-// dots joined by lines across its top, and a square H in its center. Every
-// coordinate is in a square view box of Size units with the badge at its
-// center.
+// Params are the numbers the mark is drawn from: a round badge, a halo of
+// dots joined by a band of seven colors around its edge, and an H of cubes
+// in its center. Every coordinate is in a square view box of Size units with
+// the badge at its center.
 type Params struct {
 	Size   float64 // side of the view box
 	Radius float64 // radius of the badge
 
-	// The canopy is a dome seen from the side: the hub at its top, the rim
-	// a straight line below it, Panels panels between Panels+1 ribs. It
-	// has no shaft.
-	HubY     float64   // y of the hub
-	RimY     float64   // y of the rim, where the rib tips are
-	CanopyRX float64   // half the width of the canopy at the rim
-	Panels   int       // panels between the ribs; odd, so no rib is vertical
-	Scallop  float64   // how far each scallop rises above the rim
-	Elbows   []float64 // height of each elbow on a rib, as a fraction of the canopy's height from the hub
+	// The halo is a regular polygon with a dot at each corner, the first
+	// at the top. Each color takes Sides sides, clockwise from the top.
+	HaloR float64 // radius of the circle the corners are on
+	Sides int     // sides of the polygon for each color
+	Band  float64 // width of the band
+	Dot   float64 // radius of a dot
 
-	HTop float64 // y of the top of the H
-	HBot float64 // y of the foot of the H
-	H    HStyle  // how the H is drawn
-
-	HubDot  float64 // radius of the dot at the hub
-	TipDot  float64 // radius of the dot at a rib tip
-	RibDot  float64 // radius of the dot at the elbow of a rib
-	EdgeDot float64 // radius of the dot at the peak of a scallop
-	Line    float64 // width of the lines that join the dots
+	H Cubes // the H
 }
+
+// Cubes is how the H is drawn: cubes on a grid of three columns and
+// CubeRows rows, seen from the front, the right and a little above. The
+// faces of a cube do not touch: a gap of the badge shows between them.
+type Cubes struct {
+	X, Y  float64 // left and top of the front face of the first cube
+	Pitch float64 // from one cube to the next, across and down
+	Face  float64 // side of a front face
+
+	// A top face is a parallelogram: its near edge is TopW wide and starts
+	// TopX, TopY from the corner of the front face, and its far edge is
+	// TopH above, moved right by Skew for each unit of height.
+	TopX, TopY, TopW, TopH float64
+
+	// A side face is a parallelogram: its near edge is SideH high and
+	// starts SideX, SideY from the corner of the front face, and its far
+	// edge is SideW to the right, moved up by 1/Skew for each unit.
+	SideX, SideY, SideW, SideH float64
+
+	Skew float64
+	Gap  float64 // from the crossbar to a face that it or the next cube cuts off
+}
+
+// CubeRows is the height of the H in cubes, and crossbar the row of its bar.
+const (
+	CubeRows = 5
+	crossbar = 2
+)
 
 // Default is the mark as published.
 var Default = Params{
-	Size:     256,
-	Radius:   120,
-	HubY:     41,
-	RimY:     109,
-	CanopyRX: 98,
-	Panels:   7,
-	Scallop:  9,
-	// Two layers of elbows at the golden sections of the height: the
-	// first at 1/Phi^2 from the hub, the second at 1/Phi.
-	Elbows: []float64{1 / (Phi * Phi), 1 / Phi},
-	HTop:   126,
-	HBot:   216,
-	// A square sans H, taller than it is wide, its crossbar thinner than
-	// its stems and a little above the middle.
-	H:       HStyle{Width: 62, Stem: 14, Bar: 11, BarY: 0.46},
-	HubDot:  7,
-	TipDot:  6,
-	RibDot:  4.5,
-	EdgeDot: 3.5,
-	Line:    3,
+	Size:   512,
+	Radius: 240,
+	HaloR:  196,
+	Sides:  3,
+	Band:   22,
+	Dot:    9,
+	H: Cubes{
+		X: 189.07, Y: 159.13, Pitch: 43.84, Face: 33.48,
+		TopX: 3.52, TopY: -6.1, TopW: 31.66, TopH: 9.03,
+		SideX: 39.71, SideY: -1.96, SideW: 6.42, SideH: 29.88,
+		Skew: 0.836, Gap: 6,
+	},
 }
-
-// Phi is the golden ratio.
-var Phi = (1 + math.Sqrt(5)) / 2
 
 // Colors of the mark.
 type Colors struct {
-	Badge  string   // the disc
-	Ink    string   // the H, every dot and every line
-	Panels []string // the panels of the canopy, from left to right
+	Badge string           // the disc
+	Dot   string           // the dots of the halo
+	Halo  []string         // the band, clockwise from the top
+	Front [CubeRows]string // the front faces, a color a row, from the top
+	Side  [CubeRows]string // the side faces, in shade
+	Top   [CubeRows]string // the top faces, in light; only two rows show one
 }
 
-// Spectrum is the full-color mark: a badge in Solarized base03, the
-// background of the site, white ink, and the five panels in the bands of a
-// spectrum split by a prism, after the cover of The Dark Side of the Moon,
-// one panel for each of the seven colors of the rainbow.
+// Spectrum is the full-color mark: a dark badge, the seven colors of the
+// rainbow around it, and the H in five of them.
 var Spectrum = Colors{
-	Badge: "#002b36",
-	Ink:   "#ffffff",
-	Panels: []string{
-		"#e8352b", // red
-		"#f4891f", // orange
-		"#f9d423", // yellow
+	Badge: "#022b3a",
+	Dot:   "#ffffff",
+	Halo: []string{
+		"#e8352d", // red
+		"#f58a1f", // orange
+		"#fbd225", // yellow
 		"#3fae49", // green
-		"#2a7fc1", // blue
-		"#3f4aa8", // indigo
-		"#8b3fa6", // violet
+		"#2b7fc3", // blue
+		"#3f48a8", // indigo
+		"#8a3ea6", // violet
 	},
+	Front: [CubeRows]string{"#2b7fc3", "#3fae49", "#fbd225", "#f58a1f", "#e8352d"},
+	Side:  [CubeRows]string{"#1b527e", "#28712f", "#a38818", "#9f5914", "#96221d"},
+	Top:   [CubeRows]string{0: "#6aa5d5", crossbar: "#fcdf66"},
 }
 
 type point struct{ X, Y float64 }
 
-type dot struct {
-	P point
-	R float64
+// face is one face of a cube and its color.
+type face struct {
+	Points []point
+	Color  string
 }
 
-type line struct{ A, B point }
+// band is the part of the halo in one color, a line through its corners.
+type band struct {
+	Points []point
+	Color  string
+}
 
-// geometry is the mark worked out from Params.
+// geometry is the mark worked out from Params and Colors.
 type geometry struct {
-	Dots   []dot
-	Lines  []line
-	Panels [][]point    // each panel of the canopy as a polygon, from left to right
-	Rects  [][4]float64 // the H as rectangles: x, y, width, height
-	Letter string       // path data of the H, built from Rects
+	Bands []band  // in drawing order: each one's round end covers the last
+	Dots  []point // the corners of the halo
+	Faces []face
 }
 
 func (p Params) center() float64 { return p.Size / 2 }
 
-func (p Params) geometry() geometry {
+func (p Params) geometry(c Colors) geometry {
 	var g geometry
-	cx := p.center()
-	hub := point{cx, p.HubY}
-	ry := p.RimY - p.HubY
-	g.Dots = append(g.Dots, dot{hub, p.HubDot})
-	ribs := make([][]point, p.Panels+1) // each rib from the hub to its tip
-	for i := 0; i <= p.Panels; i++ {
-		// The tips are spaced evenly along the rim. Rib i bows out from
-		// the hub to its tip as a quarter ellipse: phi runs from 0 at the
-		// hub to pi/2 at the tip.
-		reach := p.CanopyRX * (2*float64(i)/float64(p.Panels) - 1)
-		at := func(phi float64) point {
-			return point{cx + reach*math.Sin(phi), p.RimY - ry*math.Cos(phi)}
-		}
-		// The elbows sit on the rib at the heights Elbows names, as
-		// fractions of the canopy's height from the hub.
-		rib := []point{hub}
-		for _, t := range p.Elbows {
-			elbow := at(math.Acos(1 - t))
-			g.Dots = append(g.Dots, dot{elbow, p.RibDot})
-			g.Lines = append(g.Lines, line{rib[len(rib)-1], elbow})
-			rib = append(rib, elbow)
-		}
-		tip := at(math.Pi / 2)
-		g.Dots = append(g.Dots, dot{tip, p.TipDot})
-		g.Lines = append(g.Lines, line{rib[len(rib)-1], tip})
-		ribs[i] = append(rib, tip)
+	n := p.Sides * len(c.Halo)
+	corner := func(i int) point {
+		sin, cos := math.Sincos(2 * math.Pi * float64(i) / float64(n))
+		return point{p.center() + p.HaloR*sin, p.center() - p.HaloR*cos}
 	}
-	for i := 0; i < p.Panels; i++ {
-		a, b := ribs[i][len(ribs[i])-1], ribs[i+1][len(ribs[i+1])-1]
-		peak := point{(a.X + b.X) / 2, p.RimY - p.Scallop}
-		g.Dots = append(g.Dots, dot{peak, p.EdgeDot})
-		g.Lines = append(g.Lines, line{a, peak}, line{peak, b})
-		// The panel runs down rib i from the hub, along the scallop, and
-		// back up rib i+1 to the hub.
-		panel := append([]point{}, ribs[i]...)
-		panel = append(panel, peak)
-		for k := len(ribs[i+1]) - 1; k > 0; k-- {
-			panel = append(panel, ribs[i+1][k])
-		}
-		g.Panels = append(g.Panels, panel)
+	for i := 0; i < n; i++ {
+		g.Dots = append(g.Dots, corner(i))
 	}
-	g.Rects = p.letter()
-	for _, r := range g.Rects {
-		g.Letter += rect(r[0], r[1], r[2], r[3])
+	for k, color := range c.Halo {
+		b := band{Color: color}
+		for i := 0; i <= p.Sides; i++ {
+			b.Points = append(b.Points, corner(k*p.Sides+i))
+		}
+		g.Bands = append(g.Bands, b)
+	}
+
+	h := p.H
+	for row := 0; row < CubeRows; row++ {
+		y := h.Y + float64(row)*h.Pitch
+		for col := 0; col < 3; col++ {
+			if col == 1 && row != crossbar {
+				continue
+			}
+			x := h.X + float64(col)*h.Pitch
+			g.Faces = append(g.Faces, face{[]point{{x, y}, {x + h.Face, y}, {x + h.Face, y + h.Face}, {x, y + h.Face}}, c.Front[row]})
+			// The cube above hides a top face, and the cube to the right
+			// hides a side face.
+			if row == 0 || col == 1 {
+				g.Faces = append(g.Faces, face{h.top(x, y, col == 1), c.Top[row]})
+			}
+			if col == 2 || col == 0 && row != crossbar {
+				g.Faces = append(g.Faces, face{h.side(x, y, col == 0 && row == crossbar+1), c.Side[row]})
+			}
+		}
 	}
 	return g
 }
 
-// HStyle is how the H is drawn: two square stems and a crossbar. Each part
-// is a rectangle; they overlap and are filled as one shape.
-type HStyle struct {
-	Width float64 // outer edge to outer edge of the stems
-	Stem  float64 // thickness of a stem
-	Bar   float64 // thickness of the crossbar
-	BarY  float64 // center of the crossbar, as a fraction of the height from the top
-}
-
-// letter is the H as the rectangles that together make it, each as x, y,
-// width and height, so the SVG and the PNG draw the same numbers.
-func (p Params) letter() [][4]float64 {
-	h := p.H
-	cx := p.center()
-	l, r := cx-h.Width/2, cx+h.Width/2
-	top, bot := p.HTop, p.HBot
-	by := top + (bot-top)*h.BarY
-	return [][4]float64{
-		{l, top, h.Stem, bot - top},
-		{r - h.Stem, top, h.Stem, bot - top},
-		{l + h.Stem/2, by - h.Bar/2, h.Width - h.Stem, h.Bar},
+// top is the top face of the cube whose front face starts at x, y. The next
+// cube hides the right end of the crossbar's, which is cut off Gap before it.
+func (h Cubes) top(x, y float64, cut bool) []point {
+	l, near := x+h.TopX, y+h.TopY
+	r, far := l+h.TopW, near-h.TopH
+	shift := h.TopH * h.Skew
+	if edge := x + h.Pitch - h.Gap; cut && edge < r+shift {
+		return []point{{l, near}, {l + shift, far}, {edge, far}, {edge, near - (edge-r)/h.Skew}, {r, near}}
 	}
+	return []point{{l, near}, {l + shift, far}, {r + shift, far}, {r, near}}
 }
 
-// rect is path data of a rectangle, traced clockwise.
-func rect(x, y, w, h float64) string {
-	return fmt.Sprintf("M%s %sH%sV%sH%sZ", f(x), f(y), f(x+w), f(y+h), f(x))
+// side is the side face of the cube whose front face starts at x, y. Under the
+// crossbar, its upper corner is cut off Gap below the bar.
+func (h Cubes) side(x, y float64, cut bool) []point {
+	l, t := x+h.SideX, y+h.SideY
+	r, up := l+h.SideW, h.SideW/h.Skew
+	low := []point{{r, t - up + h.SideH}, {l, t + h.SideH}, {l, t}}
+	if edge := y - h.Pitch + h.Face + h.Gap; cut && edge > t-up {
+		return append(low, point{l + (t-edge)*h.Skew, edge}, point{r, edge})
+	}
+	return append(low, point{r, t - up})
 }
 
 // disc is path data of the badge as two half circles.
@@ -205,22 +203,8 @@ func f(v float64) string {
 	return s
 }
 
-// ink writes the lines, the dots and the H, in whatever fill and stroke
-// the enclosing group sets.
-func (g geometry) ink(b *strings.Builder, p Params) {
-	fmt.Fprintf(b, `<g stroke-linecap="round" stroke-width="%s">`, f(p.Line))
-	for _, l := range g.Lines {
-		fmt.Fprintf(b, `<line x1="%s" y1="%s" x2="%s" y2="%s"/>`, f(l.A.X), f(l.A.Y), f(l.B.X), f(l.B.Y))
-	}
-	b.WriteString(`</g><g stroke="none">`)
-	for _, d := range g.Dots {
-		fmt.Fprintf(b, `<circle cx="%s" cy="%s" r="%s"/>`, f(d.P.X), f(d.P.Y), f(d.R))
-	}
-	fmt.Fprintf(b, `<path d="%s"/></g>`, g.Letter)
-}
-
-// polygon is path data of a closed polygon.
-func polygon(pts []point) string {
+// path is path data of a line through the points.
+func path(pts []point) string {
 	var b strings.Builder
 	for i, q := range pts {
 		if i == 0 {
@@ -230,7 +214,6 @@ func polygon(pts []point) string {
 		}
 		fmt.Fprintf(&b, "%s %s", f(q.X), f(q.Y))
 	}
-	b.WriteString("Z")
 	return b.String()
 }
 
@@ -240,55 +223,42 @@ func open(b *strings.Builder, p Params, title string) {
 	fmt.Fprintf(b, `<title>%s</title>`, title)
 }
 
-// Full renders the mark in color: the badge, the panels of the canopy in
-// their colors, and the lines, dots and H in ink over them.
+// draw writes the halo and the H, each shape in the color that paint gives.
+func (g geometry) draw(b *strings.Builder, p Params, dot string, paint func(string) string) {
+	fmt.Fprintf(b, `<g fill="none" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round">`, f(p.Band))
+	for _, s := range g.Bands {
+		fmt.Fprintf(b, `<path d="%s" stroke="%s"/>`, path(s.Points), paint(s.Color))
+	}
+	fmt.Fprintf(b, `</g><g fill="%s">`, dot)
+	for _, d := range g.Dots {
+		fmt.Fprintf(b, `<circle cx="%s" cy="%s" r="%s"/>`, f(d.X), f(d.Y), f(p.Dot))
+	}
+	b.WriteString(`</g>`)
+	for _, s := range g.Faces {
+		fmt.Fprintf(b, `<path d="%sZ" fill="%s"/>`, path(s.Points), paint(s.Color))
+	}
+}
+
+// Full renders the mark in color.
 func Full(p Params, c Colors) string {
-	g := p.geometry()
 	var b strings.Builder
 	open(&b, p, "Holos")
 	fmt.Fprintf(&b, `<path d="%s" fill="%s"/>`, p.disc(), c.Badge)
-	for k, panel := range g.Panels {
-		fmt.Fprintf(&b, `<path d="%s" fill="%s"/>`, polygon(panel), c.Panels[k%len(c.Panels)])
-	}
-	fmt.Fprintf(&b, `<g fill="%s" stroke="%s">`, c.Ink, c.Ink)
-	g.ink(&b, p)
-	b.WriteString("</g></svg>\n")
-	return b.String()
-}
-
-// Mono renders the mark in currentColor alone: the badge, with the canopy
-// and the H cut out of it by a mask, so the page shows through them.
-func Mono(p Params) string {
-	g := p.geometry()
-	var b strings.Builder
-	open(&b, p, "Holos")
-	fmt.Fprintf(&b, `<mask id="holos-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="%s" height="%s">`, f(p.Size), f(p.Size))
-	fmt.Fprintf(&b, `<path d="%s" fill="#fff"/><g fill="#000" stroke="#000">`, p.disc())
-	g.ink(&b, p)
-	b.WriteString(`</g></mask>`)
-	fmt.Fprintf(&b, `<path d="%s" fill="currentColor" mask="url(#holos-cut)"/>`, p.disc())
+	p.geometry(c).draw(&b, p, c.Dot, func(color string) string { return color })
 	b.WriteString("</svg>\n")
 	return b.String()
 }
 
-// Sketch renders the geometry for review: the badge outline on light paper,
-// the hub, the elbows, the rim and the top and foot of the H dashed, and
-// the canopy and the H in ink.
-func Sketch(p Params) string {
-	g := p.geometry()
+// Mono renders the mark in currentColor alone: the badge, with the halo and
+// the H cut out of it by a mask, so the page shows through them, and the
+// dots left in the halo.
+func Mono(p Params) string {
 	var b strings.Builder
-	open(&b, p, "Holos mark, geometry sketch")
-	fmt.Fprintf(&b, `<rect width="%s" height="%s" fill="#fdf6e3"/>`, f(p.Size), f(p.Size))
-	fmt.Fprintf(&b, `<path d="%s" fill="none" stroke="#93a1a1" stroke-width="1"/>`, p.disc())
-	ys := []float64{p.HubY, p.RimY, p.HTop, p.HBot}
-	for _, t := range p.Elbows {
-		ys = append(ys, p.HubY+(p.RimY-p.HubY)*t)
-	}
-	for _, y := range ys {
-		fmt.Fprintf(&b, `<line x1="0" y1="%s" x2="%s" y2="%s" stroke="#dc322f" stroke-width="0.75" stroke-dasharray="4 3"/>`, f(y), f(p.Size), f(y))
-	}
-	b.WriteString(`<g fill="#073642" stroke="#073642">`)
-	g.ink(&b, p)
-	b.WriteString("</g></svg>\n")
+	open(&b, p, "Holos")
+	fmt.Fprintf(&b, `<mask id="holos-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="%s" height="%s">`, f(p.Size), f(p.Size))
+	fmt.Fprintf(&b, `<path d="%s" fill="#fff"/>`, p.disc())
+	p.geometry(Spectrum).draw(&b, p, "#fff", func(string) string { return "#000" })
+	fmt.Fprintf(&b, `</mask><path d="%s" fill="currentColor" mask="url(#holos-cut)"/>`, p.disc())
+	b.WriteString("</svg>\n")
 	return b.String()
 }
