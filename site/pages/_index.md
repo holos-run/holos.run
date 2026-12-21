@@ -30,6 +30,11 @@ Source: <a href="https://www.etymonline.com/word/holo-">Online Etymology Diction
 {{% blocks/section color="secondary" %}}
 ## Why a distribution
 
+The distribution is the foundation you build capabilities on. It starts from a
+solid, proven and secure assembly of mature CNCF projects, so your teams build
+and deliver each capability on solid, secure ground. The foundation and the
+capabilities on top of it make the whole solution.
+
 Holos integrates the projects of the CNCF landscape into one holistic, governed
 distribution. It runs in your company's own cloud landing zone accounts, not on
 infrastructure of a vendor.
