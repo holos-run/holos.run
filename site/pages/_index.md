@@ -13,9 +13,11 @@ Holos enables platform teams to deliver advanced Kubernetes capabilities through
 GitOps that product teams leverage by prompting their coding agents.
 </p>
 <p>
-Holos (from Ancient Greek <span lang="grc">ὅλος</span>) means “whole,” “entire,”
-or “complete.” As a noun, it can also refer to “the universe”
-(<a href="https://www.etymonline.com/word/holo-">Online Etymology Dictionary</a>).
+<strong>Holos</strong>, from Ancient Greek <span lang="grc">ὅλος</span>: “whole,
+entire, complete,” also “safe and sound;” as a noun, “the universe,” as an
+adverb, “on the whole.”
+<br>
+Source: <a href="https://www.etymonline.com/word/holo-">Online Etymology Dictionary, <em>holo-</em></a>
 </p>
 <div class="mt-4">
   <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="/executives/">For executives</a>
