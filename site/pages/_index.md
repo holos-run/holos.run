@@ -7,20 +7,15 @@ description: >
   projects and vendors build, integrated into one governed platform.
 ---
 
-{{< blocks/cover title="One governed distribution of the CNCF landscape, in your own cloud accounts" height="auto" color="dark" >}}
+{{< blocks/cover title="How your platform teams deliver capabilities to your product teams." height="auto" color="dark" >}}
 <p class="lead mt-4">
-Holos integrates the projects of the CNCF landscape into one holistic, governed
-distribution. It runs in your company's own cloud landing zone accounts, not on
-infrastructure of a vendor.
+Holos enables platform teams to deliver advanced Kubernetes capabilities through
+GitOps that product teams leverage by prompting their coding agents.
 </p>
 <p>
-Vendors build and deliver new capabilities, such as post-quantum security and
-agentic AI, and they reach you through the distribution. Holos builds no
-cryptography of its own.
-</p>
-<p>
-Holos is non-commercial and open source. As Debian and Ubuntu are for Linux,
-Holos is for the CNCF and the commercial distributions derived from it.
+Holos (from Ancient Greek <span lang="grc">ὅλος</span>) means “whole,” “entire,”
+or “complete.” As a noun, it can also refer to “the universe”
+(<a href="https://www.etymonline.com/word/holo-">Online Etymology Dictionary</a>).
 </p>
 <div class="mt-4">
   <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="/executives/">For executives</a>
@@ -31,6 +26,17 @@ Holos is for the CNCF and the commercial distributions derived from it.
 
 {{% blocks/section color="secondary" %}}
 ## Why a distribution
+
+Holos integrates the projects of the CNCF landscape into one holistic, governed
+distribution. It runs in your company's own cloud landing zone accounts, not on
+infrastructure of a vendor.
+
+Vendors build and deliver new capabilities, such as post-quantum security and
+agentic AI, and they reach you through the distribution. Holos builds no
+cryptography of its own.
+
+Holos is non-commercial and open source. As Debian and Ubuntu are for Linux,
+Holos is for the CNCF and the commercial distributions derived from it.
 
 A package cannot configure itself. Each project ships its own settings, but
 only the platform knows how the projects must fit together. Holos distributes
