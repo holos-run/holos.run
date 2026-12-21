@@ -110,6 +110,8 @@ h3, .h3 { font-size: $h3-font-size; }
   font-weight: $headings-font-weight;
   line-height: $headings-line-height;
   max-width: 22em;
+  // Even lines, so the last word does not stand alone.
+  text-wrap: balance;
   margin-left: auto;
   margin-right: auto;
 
@@ -634,13 +636,6 @@ h3, .h3 { font-size: $h3-font-size; }
       width: 40pt;
       height: 40pt;
       margin: 0 0 2pt 12pt;
-      color: $hr-print-heading;
-
-      svg {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
     }
 
     max-width: none;

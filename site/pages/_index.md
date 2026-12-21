@@ -7,20 +7,19 @@ description: >
   projects and vendors build, integrated into one governed platform.
 ---
 
-{{< blocks/cover title="One governed distribution of the CNCF landscape, in your own cloud accounts" height="auto" color="dark" >}}
+{{< blocks/cover title="Holos is how your platform teams deliver new capabilities to your product teams quickly, easily, and securely." height="auto" color="dark" >}}
 <p class="lead mt-4">
-Holos integrates the projects of the CNCF landscape into one holistic, governed
-distribution. It runs in your company's own cloud landing zone accounts, not on
-infrastructure of a vendor.
+Your platform teams offer advanced Kubernetes capabilities. Your product teams
+use them by prompting their coding agents, connected through MCP. Anything you
+can deploy to Kubernetes works well with Holos. You can build and deploy
+anything to Kubernetes.
 </p>
 <p>
-Vendors build and deliver new capabilities, such as post-quantum security and
-agentic AI, and they reach you through the distribution. Holos builds no
-cryptography of its own.
-</p>
-<p>
-Holos is non-commercial and open source. As Debian and Ubuntu are for Linux,
-Holos is for the CNCF and the commercial distributions derived from it.
+<strong>Holos</strong>, from Ancient Greek <span lang="grc">ὅλος</span>: “whole,
+entire, complete,” also “safe and sound;” as a noun, “the universe,” as an
+adverb, “on the whole.”
+<br>
+Source: <a href="https://www.etymonline.com/word/holo-">Online Etymology Dictionary, <em>holo-</em></a>
 </p>
 <div class="mt-4">
   <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="/executives/">For executives</a>
@@ -32,12 +31,27 @@ Holos is for the CNCF and the commercial distributions derived from it.
 {{% blocks/section color="secondary" %}}
 ## Why a distribution
 
-A package cannot configure itself. Each project ships its own settings, but
-only the platform knows how the projects must fit together. Holos distributes
-the integration layer: how the projects are configured to work together. It uses each
+A capability is only as sound as the ground it stands on. The distribution is
+that ground: a proven, secure assembly of mature CNCF projects that already
+work together. Your platform teams build on the foundation instead of
+assembling it, and your product teams get the whole solution.
+
+Holos integrates the projects of the CNCF landscape into one holistic, governed
+distribution. It runs in your company's own cloud landing zone accounts, not on
+infrastructure of a vendor.
+
+Platform engineers, product engineers, vendors, you and your staff build and
+deliver new capabilities, such as post-quantum security and agentic AI, and they
+reach you through the distribution. Holos builds no cryptography of its own.
+
+The base distribution is non-commercial and open source, as Debian is for Linux.
+
+A single vendor's software package cannot configure itself because it must
+operate in the context of the whole platform. Holos distributes the integration
+layer: how the projects are configured to work together. It uses each
 project's own published releases wherever it can, pinned to exact versions. A
 change to the whole platform is one reviewed change, committed to git, signed,
-and deployed only after Argo CD verifies the signature.
+and deployed.
 
 Holos comes from Jeff McCune, co-author of *Pro Puppet* (2011), who has worked
 on configuration management since Puppet's early days.

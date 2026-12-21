@@ -265,23 +265,24 @@ blog post's `featured-card.png`, and otherwise `params.images` in `hugo.yaml`,
 `static/images/social-card.png`: 1200 by 630, Solarized Dark, "Holos" in
 Source Code Pro and `params.description` on the left, and the Holos mark on
 the right. Its source is `assets/images/social-card.svg`, which loads the font
-from `static/fonts/` and inlines the mark from `static/images/logo.svg`;
-copy the mark in again if `cmd/logo` changes it.
-After editing the SVG, render the PNG again from `tests/a11y`, once `npm ci`
-has run there:
+from `static/fonts/` and the logo from `static/images/logo.svg`.
+
+`static/images/logo.svg` is the logo, the original drawing. After a change to
+it or to the card, write the files made from them again, from `tests/a11y`
+once `npm ci` has run there (Accessibility check, below, says how to give it a
+Chromium):
 
 ```sh
-npx playwright screenshot --viewport-size=1200,630 \
-  "file://$PWD/../../assets/images/social-card.svg" ../../static/images/social-card.png
+node logo.mjs
 ```
 
 `layouts/_partials/head.html` is Docsy's with a title on each RSS link, so a
 tag page's own feed and the blog's, which `hooks/head-end.html` adds, read
 apart in a feed reader.
 `layouts/_partials/favicons.html` replaces Docsy's, which links the icon
-files Docsy ships with its own logo, with the three `cmd/logo` writes to
+files Docsy ships with its own logo, with the three `logo.mjs` writes to
 `static/favicons/`: the SVG, a 32 px PNG and the 180 px apple-touch-icon.
-Docsy's files are still served, but no page links them. `cmd/logo` also
+Docsy's files are still served, but no page links them. `logo.mjs` also
 writes `static/favicon.ico`, the 32 px PNG in an ICO, for a browser that asks
 for `/favicon.ico` without reading the page, such as for a feed.
 
