@@ -16,7 +16,7 @@ projects:
   - name: trust-manager
     url: https://cert-manager.io/docs/trust/trust-manager/
 source_path: docs/capabilities/certificates-and-trust.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Every workload gets certificates from a private authority, issued under policy, with the trust bundle in every namespace. Holos builds on industry standards, such as X.509, TLS 1.3, SPIFFE, OIDC and JWT, and invents no encryption or signature algorithm of its own.
 title: Certificates and trust
@@ -60,8 +60,7 @@ Argo CD syncs to each cluster only when a trusted key signed it.
 Post-quantum: the private root is an ECDSA P-256 key today, and Holos sets
 no post-quantum option. When a cert-manager release brings support for
 post-quantum keys, it reaches a cluster as a version change in that
-cluster's pins, rendered and synced as one signed commit. See
-[Post-quantum](/post-quantum/).
+cluster's pins, rendered and synced as one signed commit.
 
 ## Evidence
 
@@ -75,4 +74,4 @@ What an auditor can read today:
 - Argo CD's sync status for each Application, and the commit it synced.
 
 A contract that states each control and a schema for its evidence is planned:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).

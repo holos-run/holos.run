@@ -12,7 +12,7 @@ projects:
   - name: Temporal Worker Controller
     url: https://github.com/temporalio/temporal-worker-controller
 source_path: docs/capabilities/durable-workflows.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Teams run long-lived workflows that survive restarts, with each team's namespace and workers kept apart.
 title: Durable workflows
@@ -59,4 +59,4 @@ What an auditor can read today:
 - Argo CD's sync status for each Application, and the commit it synced.
 
 A contract that states each control and a schema for its evidence is planned:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).

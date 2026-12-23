@@ -21,7 +21,7 @@ projects:
     note: 'Bundled with istiod, not deployed: istiod ships its templates, and no Gateway uses them yet.'
     url: https://agentgateway.dev/
 source_path: docs/capabilities/agent-and-mcp-control.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Agents run in sandboxes, and the MCP tools they call sit behind a proxy that checks who is calling and what they may do. Holos incorporates the cross vendor Agent Substrate project for robust sandboxing.
 title: Agent and MCP control
@@ -81,4 +81,4 @@ What an auditor can read today:
 - Argo CD's sync status for each Application, and the commit it synced.
 
 A contract that states each control and a schema for its evidence is planned:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).

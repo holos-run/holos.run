@@ -19,7 +19,7 @@ projects:
   - name: Gateway API
     url: https://gateway-api.sigs.k8s.io/
 source_path: docs/capabilities/zero-trust-network.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at waypoints and gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
 title: Zero-trust network
@@ -69,8 +69,7 @@ Post-quantum: Holos sets no post-quantum option for the mesh today. The
 Istio version the distribution pins already offers a post-quantum key
 exchange as a setting you opt in to. Turning it on is one reviewed change,
 rendered and synced as one signed commit, and a later release of Istio, or
-of Solo.io's enterprise build of it, arrives the same way. See
-[Post-quantum](/post-quantum/).
+of Solo.io's enterprise build of it, arrives the same way.
 
 ## Evidence
 
@@ -82,4 +81,4 @@ What an auditor can read today:
 - Argo CD's sync status for each Application, and the commit it synced.
 
 A contract that states each control and a schema for its evidence is planned:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).
