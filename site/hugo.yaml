@@ -40,10 +40,10 @@ menu:
     - name: "Foundation"
       weight: 20
       pageRef: "/foundation"
-    - name: "For executives"
+    - name: "For Executives"
       weight: 30
       pageRef: "/executives"
-    - name: "Developers"
+    - name: "For Engineers"
       weight: 40
       pageRef: "/developers"
     - name: "Docs"

@@ -22,9 +22,9 @@ adverb, “on the whole.”
 Source: <a href="https://www.etymonline.com/word/holo-">Online Etymology Dictionary, <em>holo-</em></a>
 </p>
 <div class="mt-4">
-  <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="/executives/">For executives</a>
+  <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="/executives/">For Executives</a>
   <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="{{< param booking_url >}}">Book a briefing</a>
-  <a class="btn btn-lg btn-outline-light mb-3" href="/developers/">Developers</a>
+  <a class="btn btn-lg hr-btn-briefing mb-3" href="/developers/">For Engineers</a>
 </div>
 {{< /blocks/cover >}}
 
