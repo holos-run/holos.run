@@ -57,7 +57,7 @@ on top over time.
 | Set it up | The platform engineer sets the values of the cluster in CUE, in git, and `cue vet` checks them before a merge | Packages of capabilities and controls to import |
 | Turn it on | Argo CD applies it, and only from a signed commit | |
 | Limit a capability | The platform team offers it to every project or only to those it names | A project's owner enables it in the console |
-| Use a capability | Static sites, through a coding agent or a program | Forms in the Holos Console, and more capabilities, such as databases and previews of pull requests |
+| Use a capability | Static sites, through a coding agent or a program | Forms in the Holos Console, and more capabilities over time |
 | Show that it works | A project's members see the sites it made, and git holds the history of every setting | Daily counts of use, and evidence from the live cluster that a control holds |
 
 A contract that states each control, and a schema for its evidence, are
