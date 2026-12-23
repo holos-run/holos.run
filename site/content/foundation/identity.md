@@ -19,7 +19,7 @@ projects:
     note: A helper the components that need a login in front of them render, not a component of its own.
     url: https://oauth2-proxy.github.io/oauth2-proxy/
 source_path: docs/capabilities/identity.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: People sign in through one identity provider that federates to your existing enterprise SSO provider, so no users are migrated. Product engineering and platform teams keep authorization and RBAC, with their groups in git and enforced at the Kubernetes API; security teams keep authentication and can revoke credentials quickly. Agents and workloads carry identities of their own.
 title: Identity for people and agents
@@ -69,7 +69,7 @@ that commit to each cluster only when a trusted key signed it.
 Post-quantum: Holos sets no post-quantum option today. When a Keycloak
 release brings post-quantum support for its tokens, it reaches a cluster as
 a version change in that cluster's pins, rendered and synced as one signed
-commit. See [Post-quantum](/post-quantum/).
+commit.
 
 ## Evidence
 
@@ -82,4 +82,4 @@ What an auditor can read today:
 - Argo CD's sync status for each Application, and the commit it synced.
 
 A contract that states each control and a schema for its evidence is planned:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).

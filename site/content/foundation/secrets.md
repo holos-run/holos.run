@@ -12,7 +12,7 @@ projects:
   - name: Holos Secrets Manager
     url: https://github.com/holos-run/secrets-manager
 source_path: docs/capabilities/secrets.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Platform secrets are made in one place and copied to the workloads that need them, never written to git.
 title: Secrets
@@ -56,4 +56,4 @@ What an auditor can read today:
 - Argo CD's sync status for each Application, and the commit it synced.
 
 A contract that states each control and a schema for its evidence is planned:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).

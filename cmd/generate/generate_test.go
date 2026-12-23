@@ -187,9 +187,9 @@ var v1 = map[string]string{
 // others are the files another source wrote, which a run for widgets must
 // leave alone.
 var others = map[string]string{
-	"docs/other/_index.md":    "---\ntitle: Other\nsource_repo: acme/other\n---\n",
-	"capabilities/secrets.md": "---\ntitle: Secrets\nsource_repo: acme/other\n---\n",
-	"capabilities/local.md":   "---\ntitle: Local\n---\n",
+	"docs/other/_index.md":  "---\ntitle: Other\nsource_repo: acme/other\n---\n",
+	"foundation/secrets.md": "---\ntitle: Secrets\nsource_repo: acme/other\n---\n",
+	"foundation/local.md":   "---\ntitle: Local\n---\n",
 }
 
 func widgets(commit, tag string) pins.Source {
@@ -225,13 +225,13 @@ func TestGenerate(t *testing.T) {
 			t.Errorf("%s =\n%s\nwant\n%s", name, got[name], content)
 		}
 	}
-	capability := got["capabilities/identity.md"]
+	capability := got["foundation/identity.md"]
 	for _, s := range []string{"source_repo: acme/widgets\n", "source_ref: v1.0.0\n", "source_path: docs/capabilities/identity.md\n", "type: capabilities\n", "\n## Evidence\n\nThe audit log.\n"} {
 		if !strings.Contains(capability, s) {
-			t.Errorf("capabilities/identity.md has no %q:\n%s", s, capability)
+			t.Errorf("foundation/identity.md has no %q:\n%s", s, capability)
 		}
 	}
-	wantNames := append(slices.Collect(maps.Keys(want)), "capabilities/identity.md")
+	wantNames := append(slices.Collect(maps.Keys(want)), "foundation/identity.md")
 	if names := slices.Sorted(maps.Keys(got)); !slices.Equal(names, slices.Sorted(slices.Values(wantNames))) {
 		t.Errorf("files = %v, want %v", names, slices.Sorted(slices.Values(wantNames)))
 	}
@@ -266,7 +266,7 @@ func TestGenerateNewRelease(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := tree(t, out)
-	for _, gone := range []string{"docs/widgets/setup.md", "capabilities/identity.md"} {
+	for _, gone := range []string{"docs/widgets/setup.md", "foundation/identity.md"} {
 		if _, ok := got[gone]; ok {
 			t.Errorf("%s is still there after the release dropped it", gone)
 		}
@@ -294,12 +294,12 @@ func TestGeneratePrune(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := tree(t, out)
-	for _, gone := range []string{"docs/other/_index.md", "capabilities/secrets.md"} {
+	for _, gone := range []string{"docs/other/_index.md", "foundation/secrets.md"} {
 		if _, ok := got[gone]; ok {
 			t.Errorf("%s of a source no longer pinned is still there", gone)
 		}
 	}
-	for _, kept := range []string{"capabilities/local.md", "capabilities/identity.md", "docs/widgets/_index.md"} {
+	for _, kept := range []string{"foundation/local.md", "foundation/identity.md", "docs/widgets/_index.md"} {
 		if _, ok := got[kept]; !ok {
 			t.Errorf("%s is missing", kept)
 		}
@@ -330,22 +330,22 @@ func TestGenerateFails(t *testing.T) {
 		want  []string
 	}{
 		{
-			name:  "capability is a company page",
+			name:  "foundation page is a company page",
 			src:   widgets(goodCommit, "v1.0.0"),
-			pages: map[string]string{"capabilities/identity.md": "---\ntitle: Identity\n---\n"},
-			want:  []string{"capability identity is also", "a page of the site"},
+			pages: map[string]string{"foundation/identity.md": "---\ntitle: Identity\n---\n"},
+			want:  []string{"foundation page identity is also", "a page of the site"},
 		},
 		{
-			name: "capability of another source",
+			name: "foundation page of another source",
 			src:  widgets(goodCommit, "v1.0.0"),
-			out:  map[string]string{"capabilities/identity.md": "---\ntitle: Identity\nsource_repo: acme/other\n---\n"},
-			want: []string{"capability identity is also", "acme/other publishes"},
+			out:  map[string]string{"foundation/identity.md": "---\ntitle: Identity\nsource_repo: acme/other\n---\n"},
+			want: []string{"foundation page identity is also", "acme/other publishes"},
 		},
 		{
-			name: "capability no source wrote",
+			name: "foundation page no source wrote",
 			src:  widgets(goodCommit, "v1.0.0"),
-			out:  map[string]string{"capabilities/identity.md": "---\ntitle: Identity\n---\n"},
-			want: []string{"capability identity is also", "no source wrote"},
+			out:  map[string]string{"foundation/identity.md": "---\ntitle: Identity\n---\n"},
+			want: []string{"foundation page identity is also", "no source wrote"},
 		},
 		{
 			name: "page sets its URL",

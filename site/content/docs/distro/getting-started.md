@@ -1,6 +1,6 @@
 ---
 source_path: docs/getting-started.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: 'The distro is climbed in three rungs, each a choice to go further: look at a render, build a cluster on your own machine with a workload of yours on it, then run it for real. This guide is where the commands for the first two are written, from a clone to your own workload behind sign-in; follow it alone, top to bottom. AGENTS.md says what each rung takes and what tidepool does to your machine, and terms with a meaning of their own here are in the glossary.'
 title: Getting started
@@ -11,7 +11,7 @@ The distro is climbed in three rungs, each a choice to go further: look at a
 render, build a cluster on your own machine with a workload of yours on it,
 then run it for real. This guide is where the commands for the first two are
 written, from a clone to your own workload behind sign-in; follow it alone,
-top to bottom. [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.3.1/AGENTS.md) says what each rung takes and what
+top to bottom. [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.4.0/AGENTS.md) says what each rung takes and what
 tidepool does to your machine, and terms with a meaning of their own here are
 in the [glossary](/docs/distro/glossary/).
 
@@ -43,7 +43,7 @@ git status
 kubectl, at the versions the committed manifests were rendered with, checks
 each against its SHA-256, and puts them in `.tools/bin` at the top of the
 clone. The Substrate files one component renders from are committed in
-`holos/vendor/substrate/`, so there is nothing else to fetch. It takes under a minute
+`holos/vendor/substrate/<commit>/`, so there is nothing else to fetch. It takes under a minute
 and can be run again at any time; it downloads only what is missing.
 
 `render.sh` checks those tools first, and stops there,
@@ -61,8 +61,8 @@ manifests in git are exactly what the CUE renders, and CI holds every pull
 request to it.
 
 What was rendered is in `deploy/clusters/<cluster>/components/<component>/`.
-Five clusters, `treasury`, `cartography`, `marina`, `shipyard` and `ate1`,
-are the ones the project runs in its own garage, and the sixth, `tidepool`, is
+Four clusters, `treasury`, `marina`, `shipyard` and `ate1`,
+are the ones the project runs in its own garage, and the fifth, `tidepool`, is
 a newcomer's laptop cluster, Talos in Docker; `clusters.cue` describes them. A good first
 read is one small component and the CUE it came from:
 
@@ -145,8 +145,8 @@ The claim selects `treasury`, and only `treasury` changes. New there:
   project's own Application syncs.
 
 Changed there: the authenticator's allowlist gains the project's owner
-group, in two files, and the Applications that sync after the new one each
-move one sync wave later.
+group, in two files. Every claim's Application shares a sync wave, so no
+other Application moves.
 
 ```sh
 ls deploy/clusters/treasury/components/project-my-project/
@@ -194,7 +194,7 @@ This guide forks, because its goal is your own workload.
   does), and `certutil` for the browser's trust.
 - Ports 443, 80 and 5001 free on the loopback, and tidepool's subnet free:
   `subnet` in
-  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.3.1/providers/talos/clusters/tidepool/talosvm.json)
+  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.4.0/providers/talos/clusters/tidepool/talosvm.json)
   names it.
 - A GitHub account, and a way to push to your fork from this machine: an SSH
   key or a token.
@@ -489,8 +489,9 @@ diff shows those, the image and the port. The `Service` keeps port 80, which
 reaches the container's port by its name, `http`, so the route's `port: 80`
 holds. A claim's manifests may be `Deployment`, `StatefulSet`, `Job`,
 `CronJob`, `Service`, `ConfigMap`, `ServiceAccount`, `PersistentVolumeClaim`,
-`HorizontalPodAutoscaler` and `NetworkPolicy`, in the claim's namespace; the
-render refuses anything else with the file in the message.
+`HorizontalPodAutoscaler`, `NetworkPolicy` and, where the cluster runs KRO,
+`HolosAgent`, in the claim's namespace; the render refuses anything else
+with the file in the message.
 
 **5. Render, commit and push.**
 
@@ -507,7 +508,7 @@ git push
 groups, client and sign-in proxy among them; `projects/rosa-app/`, your
 manifests; its Application in `components/argocd-apps/`; your password's
 generator in `components/keycloak-realm/`; and changes to the authenticator's
-allowlist and a few Applications' sync waves. No other cluster changes.
+allowlist. No other cluster changes.
 
 **6. Watch it sync.** Argo CD sees the push and syncs the claim in two to
 three minutes, into two Applications: `project-rosa-app`, the platform's
@@ -559,9 +560,9 @@ field of a claim and what its render holds, A claim's own manifests for what a
 claim may sync, A claim's route for how sign-in works, Adding a person, and
 Logging in with kubectl for `kubectl` as yourself through Keycloak.
 
-**Temporal.** On shipyard, the one cluster that runs Temporal, a claim opts
-in with `temporal: true`, and its owners and editors run workers for its
-workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.3.1/docs/temporal.md) is
+**Temporal.** On shipyard, the one cluster that runs Temporal for claims, a
+claim opts in with `temporal: true`, and its owners and editors run workers for its
+workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.4.0/docs/temporal.md) is
 the guide, from opting in to a worker and what to check when a call is
 refused.
 
@@ -652,8 +653,7 @@ cluster up, and its ending prints the trust step.
 - **The plain registry.** `localhost:5001` is plain HTTP with no
   authentication, on this machine's loopback. Anything that reaches it can
   push a new image under a tag the cluster runs, which is why a claim deploys
-  by digest, and why no shared cluster takes it. Products whose images are in
-  Quay, such as Planboard, cannot be bound on tidepool.
+  by digest, and why no shared cluster takes it.
 - **Your claim's quota.** On tidepool a claim's namespace may request 1 CPU
   and 256 MiB of memory in all, limit its pods to 1 GiB, and run 10 pods,
   and a container that states no resources gets 10m, 32 MiB and a 256 MiB

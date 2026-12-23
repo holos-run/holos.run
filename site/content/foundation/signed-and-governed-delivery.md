@@ -4,7 +4,6 @@ components:
   - argocd-apps
   - kro
   - quay
-  - product-buildkit
 group: control
 outcome: Argo CD syncs a cluster only from commits signed by a trusted key, and images are stored in a registry inside the platform.
 planned: false
@@ -15,10 +14,8 @@ projects:
     url: https://kro.run/
   - name: Quay
     url: https://www.projectquay.io/
-  - name: BuildKit
-    url: https://github.com/moby/buildkit
 source_path: docs/capabilities/signed-and-governed-delivery.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Argo CD syncs a cluster only from commits signed by a trusted key, and images are stored in a registry inside the platform.
 title: Signed and governed delivery
@@ -41,13 +38,12 @@ weight: 20
 Every change to a cluster is a commit in git, and each cluster takes it
 only when a trusted key signed it. A stolen password or a commit pushed by mistake
 does not reach the cluster on its own. Images are stored in the platform's
-own registry, and an image builder runs inside the platform.
+own registry.
 
 ## How Holos delivers it
 
-Holos renders Argo CD and its Applications, KRO, Quay and the BuildKit
-builder. The platform is written in CUE, and the `holos` tool renders it into
-plain Kubernetes manifests, which are committed beside the CUE. So a pull
+Holos renders Argo CD and its Applications, KRO and Quay. The platform is
+written in CUE, and the `holos` tool renders it into plain Kubernetes manifests, which are committed beside the CUE. So a pull
 request shows a reviewer both the change and the exact manifests it makes.
 CI renders every pull request again and fails if the committed manifests
 differ.
@@ -59,10 +55,8 @@ lists none, and checks no signature. If no trusted key signed it,
 every Application stops with an error, and nothing syncs until a commit
 signed by a trusted key is on top. The trusted public keys are in git.
 
-KRO turns an app's one record into the objects it stands for, under admission
-policies that limit what it may write. Quay is the registry. BuildKit
-runs in a sandbox, a small virtual machine, rather than as a privileged pod; it
-is meant to be driven by Temporal, and nothing calls it yet.
+KRO turns a project's one record into the objects it stands for, under admission
+policies that limit what it may write. Quay is the registry.
 
 ## Evidence
 
@@ -78,4 +72,4 @@ What an auditor can read today:
   the render of the CUE beside them.
 
 A contract that states each control and a schema for its evidence is planned:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).

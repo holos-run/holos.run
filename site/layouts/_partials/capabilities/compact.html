@@ -1,10 +1,9 @@
-{{/* The capabilities in a table of one row a group, verb first, each
-     capability by name, for a page that
-     must fit on one printed sheet. The outcomes and clusters are on the
-     capability pages. */ -}}
+{{/* The foundation in a table of one row a group, verb first, each part by
+     name, for a page that must fit on one printed sheet. The outcomes are on
+     the foundation pages. */ -}}
 {{ $data := partial "capabilities/data.html" . -}}
 <table class="hr-capabilities-compact">
-  <caption class="visually-hidden">Capabilities by verb</caption>
+  <caption class="visually-hidden">The foundation by verb</caption>
   <tbody>
   {{ range $data.groups -}}
     <tr>
@@ -13,7 +12,7 @@
         <ul>
         {{ range .capabilities -}}
           {{ $c := index $data.capabilities . -}}
-          <li><a href="{{ printf "/capabilities/%s/" $c.slug | relURL }}">{{ $c.name }}</a></li>
+          <li><a href="{{ printf "/foundation/%s/" $c.slug | relURL }}">{{ $c.name }}</a></li>
         {{ end -}}
         </ul>
       </td>

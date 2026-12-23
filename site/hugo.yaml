@@ -37,10 +37,13 @@ menu:
     - name: "Capabilities"
       weight: 10
       pageRef: "/capabilities"
-    - name: "For executives"
+    - name: "Foundation"
+      weight: 20
+      pageRef: "/foundation"
+    - name: "For Executives"
       weight: 30
       pageRef: "/executives"
-    - name: "Developers"
+    - name: "For Engineers"
       weight: 40
       pageRef: "/developers"
     - name: "Docs"
@@ -131,16 +134,17 @@ cascade:
     weight: 30
 
 params:
-  # The groups of the capability pages, in the order the lists show them
-  # (layouts/_partials/capabilities/data.html). A capability page names
-  # its group by slug.
+  # The groups of the foundation pages, in the order the lists show them
+  # (layouts/_partials/capabilities/data.html). A foundation page names
+  # its group by slug. The control group reads Govern, so that nobody takes it
+  # for the controls, which are true of the whole platform (/capabilities/).
   capability_groups:
     - slug: secure
       title: Secure
     - slug: contain
       title: Contain
     - slug: control
-      title: Control
+      title: Govern
     - slug: monitor
       title: Monitor
     - slug: evaluate
@@ -158,7 +162,7 @@ params:
     - version: v1alpha5
       label: "v1alpha5"
 
-  description: "Holos is a distribution of the CNCF ecosystem for regulated companies: the capabilities projects and vendors build, integrated into one governed platform."
+  description: "Holos is a distribution of the CNCF ecosystem for regulated companies: the software projects and vendors build, integrated into one governed platform."
   # The social card of every page without an image of its own, in Hugo's
   # Open Graph and Twitter card tags, which Docsy's head includes. A blog
   # post's featured-card.png comes first. Made from
@@ -217,7 +221,7 @@ module:
       target: content
       files: ["! **/examples/**"]
     # The pages go generate writes from the release each source pins in
-    # ../sources.cue: /docs/<source>/ and the capability pages
+    # ../sources.cue: /docs/<source>/ and the foundation pages
     # (README.md, Docs from the sources).
     - source: content
       target: content

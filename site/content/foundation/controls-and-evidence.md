@@ -5,7 +5,7 @@ outcome: 'Planned: a contract stating each control the platform claims, and one 
 planned: true
 projects: []
 source_path: docs/capabilities/controls-and-evidence.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: 'Planned: a contract stating each control the platform claims, and one schema for the evidence that it holds.'
 title: Controls contract and evidence
@@ -31,6 +31,6 @@ governance, risk and compliance, with OSCAL as an export, or OSCAL alone.
 
 ## Evidence
 
-None yet. Until the contract exists, each capability page lists the evidence
-the platform leaves today, such as the git history of signed changes and
-Argo CD's sync status.
+None yet. Until the contract exists, the page of each part of the foundation
+lists the evidence the platform leaves today, such as the git history of
+signed changes and Argo CD's sync status.

@@ -217,6 +217,19 @@ h3, .h3 { font-size: $h3-font-size; }
       text-underline-offset: 0.35em;
     }
   }
+
+  // Just above the breakpoint the menu, the search and the briefing button
+  // share one row: tighten the menu so that the button is not cut off.
+  @include media-breakpoint-only(lg) {
+    .navbar-nav .nav-item {
+      padding-inline-end: 0;
+    }
+
+    .navbar-nav .nav-link {
+      padding-inline: 0.4rem;
+      font-size: 0.9375rem;
+    }
+  }
 }
 
 .hr-navbar__top {

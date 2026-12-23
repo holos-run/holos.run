@@ -74,9 +74,9 @@ func generate(s pins.Source, base, out, pages string) (int, error) {
 }
 
 // plan places each file of s in the content directory out, and adds the
-// source front matter to each page. It fails when a capability page of s
+// source front matter to each page. It fails when a foundation page of s
 // would take the place of a page in pages, the company pages, or of a
-// capability page in out that s did not write.
+// foundation page in out that s did not write.
 func plan(s pins.Source, files []docsite.File, out, pages string) ([]output, error) {
 	subs := map[string]string{}
 	for _, d := range s.Docs {
@@ -94,12 +94,12 @@ func plan(s pins.Source, files []docsite.File, out, pages string) ([]output, err
 		}
 		var rel string
 		if f.Capability {
-			name := strings.TrimSuffix(strings.TrimPrefix(f.URL, "/capabilities/"), "/")
+			name := strings.TrimSuffix(strings.TrimPrefix(f.URL, "/foundation/"), "/")
 			if !safePath(name) || strings.Contains(name, "/") {
-				return nil, fmt.Errorf("%s: capability URL %s is not /capabilities/<name>/", f.Source, f.URL)
+				return nil, fmt.Errorf("%s: foundation page URL %s is not /foundation/<name>/", f.Source, f.URL)
 			}
-			rel = "capabilities/" + name + path.Ext(f.Path)
-			if err := capabilityFree(name, s.Repo, out, pages); err != nil {
+			rel = "foundation/" + name + path.Ext(f.Path)
+			if err := foundationFree(name, s.Repo, out, pages); err != nil {
 				return nil, fmt.Errorf("%s: %w", f.Source, err)
 			}
 		} else {
@@ -126,29 +126,29 @@ func plan(s pins.Source, files []docsite.File, out, pages string) ([]output, err
 	return outs, nil
 }
 
-// capabilityFree reports an error when the capability page name of repo
+// foundationFree reports an error when the foundation page name of repo
 // would collide with a company page in pages, which Hugo's mounts would
 // silently prefer, or with a page in out that another source, or no
 // source, wrote.
-func capabilityFree(name, repo, out, pages string) error {
+func foundationFree(name, repo, out, pages string) error {
 	for _, ext := range []string{".md", ".html", ""} {
-		p := filepath.Join(pages, "capabilities", name+ext)
+		p := filepath.Join(pages, "foundation", name+ext)
 		if _, err := os.Stat(p); err == nil {
-			return fmt.Errorf("capability %s is also %s, a page of the site", name, p)
+			return fmt.Errorf("foundation page %s is also %s, a page of the site", name, p)
 		}
 		if ext == "" {
 			continue
 		}
-		p = filepath.Join(out, "capabilities", name+ext)
+		p = filepath.Join(out, "foundation", name+ext)
 		if _, err := os.Stat(p); err != nil {
 			continue
 		}
 		owner, err := sourceRepo(p)
 		if err != nil {
-			return fmt.Errorf("capability %s is also %s, which no source wrote", name, p)
+			return fmt.Errorf("foundation page %s is also %s, which no source wrote", name, p)
 		}
 		if owner != repo {
-			return fmt.Errorf("capability %s is also %s, which %s publishes", name, p, owner)
+			return fmt.Errorf("foundation page %s is also %s, which %s publishes", name, p, owner)
 		}
 	}
 	return nil
@@ -258,13 +258,13 @@ func sourceRepo(p string) (string, error) {
 }
 
 // removeSource removes what the source name, of repository repo, wrote to
-// out: its docs directory, and the capability pages whose source_repo is
+// out: its docs directory, and the foundation pages whose source_repo is
 // repo.
 func removeSource(out, name, repo string) error {
 	if err := os.RemoveAll(filepath.Join(out, "docs", name)); err != nil {
 		return err
 	}
-	return removeCapabilities(out, func(owner string) bool { return owner == repo })
+	return removeFoundation(out, func(owner string) bool { return owner == repo })
 }
 
 // prune removes what a source no longer pinned wrote to out.
@@ -286,13 +286,13 @@ func prune(out string, srcs []pins.Source) error {
 			}
 		}
 	}
-	return removeCapabilities(out, func(owner string) bool { return !repos[owner] })
+	return removeFoundation(out, func(owner string) bool { return !repos[owner] })
 }
 
-// removeCapabilities removes each capability page in out whose
+// removeFoundation removes each foundation page in out whose
 // source_repo matches. A page without one is not generated, and stays.
-func removeCapabilities(out string, match func(owner string) bool) error {
-	dir := filepath.Join(out, "capabilities")
+func removeFoundation(out string, match func(owner string) bool) error {
+	dir := filepath.Join(out, "foundation")
 	ents, err := os.ReadDir(dir)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil

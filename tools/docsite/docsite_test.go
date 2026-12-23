@@ -427,7 +427,7 @@ func TestLinks(t *testing.T) {
 		"[sub](/docs/source/sub/)",
 		"[sub readme](/docs/source/sub/)",
 		"[self](/docs/source/links/)",
-		"[cap](/capabilities/cap/)",
+		"[cap](/foundation/cap/)",
 		"[other](/docs/other/page/)",
 		"[other section](/docs/other/)",
 		"![pic](/docs/source/pic.png)",
@@ -528,8 +528,8 @@ func TestCapability(t *testing.T) {
 			}
 			if tt.want == nil {
 				f := file(t, res, "docs/cap.md")
-				if !f.Capability || f.URL != "/capabilities/cap/" {
-					t.Errorf("capability %v at %s, want true at /capabilities/cap/", f.Capability, f.URL)
+				if !f.Capability || f.URL != "/foundation/cap/" {
+					t.Errorf("capability %v at %s, want true at /foundation/cap/", f.Capability, f.URL)
 				}
 				if f.FrontMatter["summary"] != f.FrontMatter["outcome"] {
 					t.Errorf("summary %q, want the outcome %q", f.FrontMatter["summary"], f.FrontMatter["outcome"])

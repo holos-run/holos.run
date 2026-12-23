@@ -3,7 +3,7 @@ title: "Holos"
 linkTitle: "Home"
 description: >
   A non-commercial, open source distribution of the CNCF landscape for
-  regulated companies, run in your own cloud accounts: the capabilities
+  regulated companies, run in your own cloud accounts: the software
   projects and vendors build, integrated into one governed platform.
 ---
 
@@ -22,9 +22,9 @@ adverb, “on the whole.”
 Source: <a href="https://www.etymonline.com/word/holo-">Online Etymology Dictionary, <em>holo-</em></a>
 </p>
 <div class="mt-4">
-  <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="/executives/">For executives</a>
+  <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="/executives/">For Executives</a>
   <a class="btn btn-lg hr-btn-briefing me-3 mb-3" href="{{< param booking_url >}}">Book a briefing</a>
-  <a class="btn btn-lg btn-outline-light mb-3" href="/developers/">Developers</a>
+  <a class="btn btn-lg hr-btn-briefing mb-3" href="/developers/">For Engineers</a>
 </div>
 {{< /blocks/cover >}}
 
@@ -41,8 +41,10 @@ distribution. It runs in your company's own cloud landing zone accounts, not on
 infrastructure of a vendor.
 
 Platform engineers, product engineers, vendors, you and your staff build and
-deliver new capabilities, such as post-quantum security and agentic AI, and they
-reach you through the distribution. Holos builds no cryptography of its own.
+deliver new [capabilities](/capabilities/), such as agentic AI, and new
+[controls](/capabilities/#a-capability-and-a-control), such as post-quantum
+encryption. Both reach you through the distribution. Holos builds no
+cryptography of its own.
 
 The base distribution is non-commercial and open source, as Debian is for Linux.
 
@@ -70,6 +72,6 @@ your own machine with no account.
 {{% blocks/feature icon="fa-solid fa-shield-halved" title="For Security Teams" url="/security/" %}}
 How to report a vulnerability, how commits and releases are signed, and why
 the clusters deploy only signed commits.
-[Signed and governed delivery](/capabilities/signed-and-governed-delivery/).
+[Signed and governed delivery](/foundation/signed-and-governed-delivery/).
 {{% /blocks/feature %}}
 {{% /blocks/section %}}

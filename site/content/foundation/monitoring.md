@@ -5,7 +5,7 @@ outcome: Holos offers a robust configuration layer that lets your existing SRE, 
 planned: true
 projects: []
 source_path: docs/capabilities/monitoring.md
-source_ref: v0.3.1
+source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Holos offers a robust configuration layer that lets your existing SRE, platform and product teams add the dashboards and alerts they need most.
 title: Monitoring
@@ -31,8 +31,8 @@ components, rendered and synced like every other change.
 
 ## Evidence
 
-None yet from this capability. The other capabilities leave the evidence
+None yet from this part. The other parts of the foundation leave the evidence
 their pages list, such as the git history of signed changes and Argo CD's
 sync status. A contract that states each control and a schema for its
 evidence is planned too:
-[Controls contract and evidence](/capabilities/controls-and-evidence/).
+[Controls contract and evidence](/foundation/controls-and-evidence/).
