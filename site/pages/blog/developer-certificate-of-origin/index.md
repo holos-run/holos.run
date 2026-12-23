@@ -100,7 +100,7 @@ repositories:
 - [controller](https://github.com/holos-run/controller)
 - [authenticator](https://github.com/holos-run/authenticator)
 - [secrets-manager](https://github.com/holos-run/secrets-manager)
-- [machines-api](https://github.com/holos-run/machines-api)
+- machines-api, which was archived on December 23, 2026
 
 In holos, the workflows on a pull request from an outside contributor wait for a
 maintainer to approve them, every time. Until then, `dco / dco` shows as
