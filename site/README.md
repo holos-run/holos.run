@@ -33,7 +33,7 @@ are passed on, such as `hack/site.sh build --baseURL https://example.pages.dev/`
 ## The pages
 
 `pages/` holds the pages of the company, which are written here: the landing
-page, About, Capabilities, Clusters, Developers, For executives with the
+page, About, Capabilities, Foundation, Clusters, Developers, For executives with the
 one-page briefing, Security, License, Privacy, the blog and
 `pages/docs/_index.md`, the `/docs/` page that lists the sources.
 `hugo.yaml` mounts `pages/` as Hugo's content.
@@ -96,13 +96,13 @@ each source:
 2. applies the docsite contract with package `docsite` from `tools/` in this
    tree, and fails on any problem, listing them all;
 3. removes what the source wrote before, `content/docs/<name>/` and the
-   capability pages whose `source_repo` names it, and writes what the
-   release publishes: its pages under `content/docs/<name>/`, its capability
-   pages in `content/capabilities/`.
+   foundation pages whose `source_repo` names it, and writes what the
+   release publishes: its pages under `content/docs/<name>/`, its foundation
+   pages in `content/foundation/`.
 
 It checks everything before it removes or writes a file, so a failed run
-changes nothing. A capability page that has the name of a page in
-`pages/capabilities/`, or of one another source wrote, fails the run, since
+changes nothing. A foundation page that has the name of a page in
+`pages/foundation/`, or of one another source wrote, fails the run, since
 Hugo would serve the first mount's page without a word.
 
 Each page it writes names its source in its front matter: `source_repo`,
@@ -170,35 +170,43 @@ uncommitted changes, and puts both back as `HEAD` has them after each
 source. `-list` prints the names of the sources as JSON, which the workflow
 uses for its jobs.
 
-## Capabilities
+## Foundation
 
-A capability is a page of type `capabilities` at `/capabilities/<slug>/`,
-in the form of the contract's capability pages: `title`, `group`,
+On the site, a capability is something a platform team offers and a project
+uses, and a control is something that is true of the whole platform.
+`pages/capabilities/_index.md`, at `/capabilities/`, says so. What both stand
+on, such as identity or the network, is the foundation. Do not call a part of
+it a capability on a page. The page type, the layouts, the shortcode and the
+CSS classes below keep the older name, `capabilities`, which no reader sees.
+
+A part of the foundation is a page of type `capabilities` at
+`/foundation/<slug>/`, in the form of the contract's foundation pages: `title`, `group`,
 `outcome`, `planned`, `components`, `projects` and `vendors` in its front
 matter, and a body of three sections, What it does, How Holos delivers it and
 Evidence. Its `weight` orders it within its group. holos-run/distro
 publishes them from its `docs/capabilities/`, and `go generate` writes them
-to `content/capabilities/`. `pages/capabilities/_index.md` is the list page
-at `/capabilities/`.
+to `content/foundation/`. `pages/foundation/_index.md` is the list page
+at `/foundation/`.
 
 - `params.capability_groups` in `hugo.yaml` lists the groups, Secure,
-  Contain, Control, Monitor, Evaluate and Platform, in the order the lists
-  show them. A capability whose group is not there fails the build.
-- `layouts/_partials/capabilities/data.html` reads the capability pages
-  into the groups, each by weight, then title. A build with no capability
+  Contain, Govern, Monitor, Evaluate and Platform, in the order the lists
+  show them. Govern is the group `control`, renamed on the site so that nobody
+  takes it for the controls. A page whose group is not there fails the build.
+- `layouts/_partials/capabilities/data.html` reads the foundation pages
+  into the groups, each by weight, then title. A build with no foundation
   page fails.
-- `layouts/capabilities/page.html` renders a capability page. It places the
+- `layouts/capabilities/page.html` renders a foundation page. It places the
   three sections, which `layouts/_partials/capabilities/prose.html` splits,
   between the parts it renders from the front matter. A missing or unknown
   section, or text before the first, fails the build.
   `layouts/_partials/capabilities/markdown.html` makes the same page as
   Markdown, for its Markdown form and `llms-full.txt`.
 - `layouts/_partials/capabilities/list.html` groups them by verb, then the
-  platform group; the `capabilities` shortcode puts it on the landing page and
-  `/capabilities/`.
+  platform group; the `capabilities` shortcode puts it on
+  `/foundation/`.
 - `{{< capabilities compact="true" >}}` is the short form,
   `layouts/_partials/capabilities/compact.html`: a row a verb, each
-  capability by name, for the one-page briefing.
+  part by name, for the one-page briefing.
 
 ## Machine-readable docs
 
@@ -239,7 +247,7 @@ that fall below AA, gives it print colours, and wraps its code blocks.
 The one-page briefing, `pages/executives/briefing.md`, sets
 `page_class: hr-briefing`, which `layouts/page.html` adds to the page, and
 the print rules for `.hr-briefing` shrink its type so it prints on one US
-Letter or A4 page. Check that after changing its words or the capability
+Letter or A4 page. Check that after changing its words or the foundation
 data: print it to PDF from Chromium in both sizes and count the pages.
 
 The type follows the Docusaurus site that holos.run replaces: body text and
@@ -287,8 +295,8 @@ writes `static/favicon.ico`, the 32 px PNG in an ICO, for a browser that asks
 for `/favicon.ico` without reading the page, such as for a feed.
 
 `layouts/404.html` is the page Cloudflare Pages serves, with status 404, for a
-path the site does not have: the search box and links to Capabilities, Docs,
-the Blog and the home page.
+path the site does not have: the search box and links to Capabilities, Foundation,
+Docs, the Blog and the home page.
 
 ## Search and analytics
 
@@ -369,7 +377,7 @@ resolve fails the check until it is taken off, so the list only shrinks.
 
 `tests/a11y/check.mjs` serves `public/` on a localhost port and runs
 [axe](https://github.com/dequelabs/axe-core) in Chromium against the home
-page, `/docs/`, `/capabilities/`, `/capabilities/signed-and-governed-delivery/`,
+page, `/docs/`, `/capabilities/`, `/foundation/`, `/foundation/signed-and-governed-delivery/`,
 `/clusters/`, `/developers/`, `/executives/`, `/executives/briefing/`,
 `/privacy/`, `/404.html`, the blog, About, Security and License, and one or
 more pages of each source: the holos docs' landing page, a tutorial with

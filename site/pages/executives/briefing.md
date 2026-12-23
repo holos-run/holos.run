@@ -29,9 +29,9 @@ with every vendor, one at a time, and the cost grows with each vendor. With
 Holos, a buyer establishes trust with one distributor, and every vendor Holos
 distributes is trusted as a result.
 
-## Capabilities
+## Foundation
 
-The capabilities are integrated, so they change together. When a need
+The parts of the foundation are integrated, so they change together. When a need
 arrives, such as post-quantum encryption, Holos distributes the change once,
 integrated with every vendor's work.
 

@@ -34,7 +34,8 @@ const PAGES = [
   "/docs/authenticator/",
   "/docs/secrets-manager/",
   "/capabilities/",
-  "/capabilities/signed-and-governed-delivery/",
+  "/foundation/",
+  "/foundation/signed-and-governed-delivery/",
   "/clusters/",
   "/privacy/",
   // The page Pages serves, with status 404, for a missing path.

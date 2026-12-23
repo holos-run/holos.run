@@ -17,7 +17,7 @@ description: "Three steps, for executives at banks and other regulated companies
 - **In production.** Holos and the Bank of Holos reference platform, which the distribution is built from, have run in production platforms since late 2024 and early 2025. The users
   are not named ([About](/about/)).
 - **Controls and evidence are planned.** A
-  [controls contract and evidence schema](/capabilities/controls-and-evidence/)
+  [controls contract and evidence schema](/foundation/controls-and-evidence/)
   would map what the platform does to the controls banks report against. It
   is not built yet.
 - **What a briefing is.** A 30-minute call with Jeff McCune, the

@@ -115,11 +115,44 @@
 # link /docs/contract/, so it goes to the file on GitHub.
 /docs/contract                 https://github.com/holos-run/holos.run/blob/main/docs/contract.md 301
 /docs/contract/                https://github.com/holos-run/holos.run/blob/main/docs/contract.md 301
-# The site had a Post-quantum page, which it took off. The capability
-# pages say what each capability sets for post-quantum today, and distro's
-# capability pages up to v0.3.1 link /post-quantum/.
-/post-quantum                  /capabilities/ 301
-/post-quantum/                 /capabilities/ 301
+# The foundation's pages were at /capabilities/<name>/ until the site kept the
+# word capability for what a platform team offers its projects. /capabilities/
+# itself is a page, so these rules name each page and use no wildcard.
+/capabilities/agent-and-mcp-control /foundation/agent-and-mcp-control/ 301
+/capabilities/agent-and-mcp-control/ /foundation/agent-and-mcp-control/ 301
+/capabilities/agent-and-mcp-control/index.md /foundation/agent-and-mcp-control/index.md 301
+/capabilities/certificates-and-trust /foundation/certificates-and-trust/ 301
+/capabilities/certificates-and-trust/ /foundation/certificates-and-trust/ 301
+/capabilities/certificates-and-trust/index.md /foundation/certificates-and-trust/index.md 301
+/capabilities/controls-and-evidence /foundation/controls-and-evidence/ 301
+/capabilities/controls-and-evidence/ /foundation/controls-and-evidence/ 301
+/capabilities/controls-and-evidence/index.md /foundation/controls-and-evidence/index.md 301
+/capabilities/developer-delivery /foundation/developer-delivery/ 301
+/capabilities/developer-delivery/ /foundation/developer-delivery/ 301
+/capabilities/developer-delivery/index.md /foundation/developer-delivery/index.md 301
+/capabilities/durable-workflows /foundation/durable-workflows/ 301
+/capabilities/durable-workflows/ /foundation/durable-workflows/ 301
+/capabilities/durable-workflows/index.md /foundation/durable-workflows/index.md 301
+/capabilities/identity /foundation/identity/ 301
+/capabilities/identity/ /foundation/identity/ 301
+/capabilities/identity/index.md /foundation/identity/index.md 301
+/capabilities/monitoring /foundation/monitoring/ 301
+/capabilities/monitoring/ /foundation/monitoring/ 301
+/capabilities/monitoring/index.md /foundation/monitoring/index.md 301
+/capabilities/secrets /foundation/secrets/ 301
+/capabilities/secrets/ /foundation/secrets/ 301
+/capabilities/secrets/index.md /foundation/secrets/index.md 301
+/capabilities/signed-and-governed-delivery /foundation/signed-and-governed-delivery/ 301
+/capabilities/signed-and-governed-delivery/ /foundation/signed-and-governed-delivery/ 301
+/capabilities/signed-and-governed-delivery/index.md /foundation/signed-and-governed-delivery/index.md 301
+/capabilities/zero-trust-network /foundation/zero-trust-network/ 301
+/capabilities/zero-trust-network/ /foundation/zero-trust-network/ 301
+/capabilities/zero-trust-network/index.md /foundation/zero-trust-network/index.md 301
+# The site had a Post-quantum page, which it took off. The foundation
+# pages say what each part sets for post-quantum today, and distro's
+# pages up to v0.3.1 link /post-quantum/.
+/post-quantum                  /foundation/ 301
+/post-quantum/                 /foundation/ 301
 # It served distro's README.md at /docs/, its AGENTS.md at /docs/agents/,
 # and each page of distro's docs/ at /docs/<page>/. distro publishes them at
 # /docs/distro/ now. /docs/ stays the docs home. AGENTS.md no longer

@@ -31,8 +31,8 @@ a source and the site. The `docsite` tool checks a source against it.
 ## Where a page publishes
 
 The site decides where each page publishes: a docs page under
-`/docs/<source>/`, by its path in the docs directory, and a capability page
-at `/capabilities/<name>/`. A page's front matter must not set `url`,
+`/docs/<source>/`, by its path in the docs directory, and a foundation page
+at `/foundation/<name>/`. A page's front matter must not set `url`,
 `slug`, `permalink` or `aliases`, and a `cascade` must not set them for the
 pages below it.
 
@@ -58,7 +58,7 @@ error. Use `_index.md` for a directory that holds more pages.
   The site removes the heading, since the theme prints the title.
 - A page without a `description` or a `summary` takes a summary from its
   first paragraph.
-- A capability page without a `description` or a `summary` takes its
+- A foundation page without a `description` or a `summary` takes its
   `outcome` as its summary.
 - A page with no title and no leading heading is an error.
 
@@ -80,20 +80,23 @@ error. Use `_index.md` for a directory that holds more pages.
   `href` and `src` there as a full URL or a site path. A relative one is an
   error.
 
-## Capability pages
+## Foundation pages
 
-A page with `type: capabilities` in its front matter is a capability page.
-The site publishes it at `/capabilities/<name>/`, where `<name>` is the file
-name without `.md`.
+A page with `type: capabilities` in its front matter is a foundation page: it
+describes one part of the foundation that capabilities and controls stand on.
+The site publishes it at `/foundation/<name>/`, where `<name>` is the file
+name without `.md`. The type, and the messages of `docsite check`, keep the
+name these pages had before. On the site a capability is something a platform
+team offers its projects, and nothing else.
 
 Its front matter must have each of these keys. A list may be empty, but the
 key must be there.
 
 | Key | Value |
 | --- | --- |
-| `title` | The name of the capability. |
+| `title` | The name of the part. |
 | `group` | The group, such as `secure` or `platform`. |
-| `outcome` | One paragraph on what the capability gives the customer. |
+| `outcome` | One paragraph on what the part gives the customer. |
 | `planned` | `true` when Holos does not deliver it yet, else `false`. |
 | `components` | A list of the distro components that deliver it. |
 | `projects` | A list of `{name, url}`, with an optional `note`. |

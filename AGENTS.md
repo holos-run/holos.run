@@ -12,7 +12,7 @@ latest release.
 | --- | --- |
 | `site/` | The Hugo site, a Go module of its own for Docsy. `site/README.md` says how to build it and how each part works. |
 | `site/pages/` | The pages of the company, written here. |
-| `site/content/` | Generated: the pages of each source, and distro's capability pages, written by `go generate ./...` from the release `sources.cue` pins. Never edit them by hand. |
+| `site/content/` | Generated: the pages of each source, and distro's foundation pages, written by `go generate ./...` from the release `sources.cue` pins. Never edit them by hand. |
 | `sources.cue`, `sources_schema.cue` | The pins file: the release, commit and docs directories of each source, and its schema. |
 | `generate.go` | The `go generate` line that runs `cmd/generate`. |
 | `site/static/_redirects` | The redirects Cloudflare Pages serves, for every URL holos.run has served. |

@@ -4,7 +4,8 @@
 // For each source it clones the repository at the pinned tag, checks that
 // the tag names the pinned commit, applies the docsite contract with
 // package docsite, and writes the result: the pages under
-// docs/<name>/ and the capability pages under capabilities/. It first
+// docs/<name>/ and the foundation pages, of type
+// capabilities, under foundation/. It first
 // removes what the source wrote before, so the output holds exactly what
 // the release publishes. A problem in any source fails the run before it
 // writes anything for that source.
@@ -29,7 +30,7 @@ func main() {
 	var opts options
 	flag.StringVar(&opts.pins, "pins", "sources.cue", "the pins file")
 	flag.StringVar(&opts.out, "out", "site/content", "the content directory of the site")
-	flag.StringVar(&opts.pages, "pages", "site/pages", "the pages of the company, which a capability page of a source must not collide with")
+	flag.StringVar(&opts.pages, "pages", "site/pages", "the pages of the company, which a foundation page of a source must not collide with")
 	flag.StringVar(&opts.source, "source", "", "generate this source alone, by name; all sources when empty")
 	flag.StringVar(&opts.base, "base", "https://github.com/", "the URL a repository's owner/name is appended to, to clone it")
 	flag.Parse()

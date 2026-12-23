@@ -24,7 +24,7 @@ The data carries no status. The site says what each capability does, and its
 page lists the components that deliver it.
 
 Each capability has one page in this directory, named by its slug, such as
-[`identity.md`](/capabilities/identity/). holos.run publishes it at
+[`identity.md`](/foundation/identity/). holos.run publishes it at
 `/capabilities/<slug>/` under the
 [docsite contract](https://github.com/holos-run/holos.run/blob/main/docs/contract.md). The front matter of the
 page is made from the CUE by `go generate ./...`

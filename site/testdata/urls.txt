@@ -18,7 +18,7 @@
 #   list site/testdata/urls.txt: 328
 #   list site/testdata/urls-blog.txt: 20
 #   list site/static/_redirects: 110
-# Total: 384
+# Total: 416
 /
 /about/
 /blog/
@@ -41,16 +41,36 @@
 /blog/validators-feature/
 /blog/why-cue-for-configuration/
 /capabilities/
+/capabilities/agent-and-mcp-control
 /capabilities/agent-and-mcp-control/
+/capabilities/agent-and-mcp-control/index.md
+/capabilities/certificates-and-trust
 /capabilities/certificates-and-trust/
+/capabilities/certificates-and-trust/index.md
+/capabilities/controls-and-evidence
 /capabilities/controls-and-evidence/
+/capabilities/controls-and-evidence/index.md
+/capabilities/developer-delivery
 /capabilities/developer-delivery/
+/capabilities/developer-delivery/index.md
+/capabilities/durable-workflows
 /capabilities/durable-workflows/
+/capabilities/durable-workflows/index.md
+/capabilities/identity
 /capabilities/identity/
+/capabilities/identity/index.md
+/capabilities/monitoring
 /capabilities/monitoring/
+/capabilities/monitoring/index.md
+/capabilities/secrets
 /capabilities/secrets/
+/capabilities/secrets/index.md
+/capabilities/signed-and-governed-delivery
 /capabilities/signed-and-governed-delivery/
+/capabilities/signed-and-governed-delivery/index.md
+/capabilities/zero-trust-network
 /capabilities/zero-trust-network/
+/capabilities/zero-trust-network/index.md
 /clusters/
 /developers/
 /developers/#learn-holos-by-hand
@@ -393,6 +413,17 @@
 /docs/v1beta1/upgrade/
 /executives/
 /executives/briefing/
+/foundation/
+/foundation/agent-and-mcp-control/
+/foundation/certificates-and-trust/
+/foundation/controls-and-evidence/
+/foundation/developer-delivery/
+/foundation/durable-workflows/
+/foundation/identity/
+/foundation/monitoring/
+/foundation/secrets/
+/foundation/signed-and-governed-delivery/
+/foundation/zero-trust-network/
 /img/cards/announcing-holos.png
 /img/cards/guides-helm-2.png
 /img/cards/validators.png
@@ -400,6 +431,7 @@
 /license/
 /markdown-page
 /markdown-page/
+/post-quantum
 /post-quantum/
 /privacy/
 /security/
