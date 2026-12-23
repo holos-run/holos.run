@@ -2,7 +2,7 @@
 # each is served, or redirected by static/_redirects to a page that is,
 # and its fragment names an id on that page (internal/urlcheck). Generated;
 # do not edit. Regenerate (site/README.md, URL check) with:
-#   go run ./cmd/url-list -out site/testdata/urls.txt -sitemap site/public/sitemap.xml -list site/testdata/urls.txt -list site/testdata/urls-blog.txt -list site/static/_redirects ../holos ../distro ../controller ../authenticator ../secrets-manager ../stacks ../machines-api ../flyctl ../onyx-foss ../substrate
+#   go run ./cmd/url-list -out site/testdata/urls.txt -sitemap site/public/sitemap.xml -list site/testdata/urls.txt -list site/testdata/urls-blog.txt -list site/static/_redirects ../holos ../distro ../controller ../authenticator ../secrets-manager ../stacks ../onyx-foss ../substrate
 # Sources, with the distinct URLs found in each:
 #   ../holos: 52
 #   ../distro: 29
@@ -10,8 +10,6 @@
 #   ../authenticator: 2
 #   ../secrets-manager: 3
 #   ../stacks: 25
-#   ../machines-api: 0
-#   ../flyctl: 0
 #   ../onyx-foss: 1
 #   ../substrate: 0
 #   sitemap site/public/sitemap.xml: 161

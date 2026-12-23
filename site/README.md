@@ -364,7 +364,7 @@ go run ./cmd/url-list -out site/testdata/urls.txt \
   -list site/testdata/urls-blog.txt \
   -list site/static/_redirects \
   ../holos ../distro ../controller ../authenticator ../secrets-manager \
-  ../stacks ../machines-api ../flyctl ../onyx-foss ../substrate
+  ../stacks ../onyx-foss ../substrate
 ```
 
 `testdata/dead-urls.txt` lists URLs that stay dead, each followed by
