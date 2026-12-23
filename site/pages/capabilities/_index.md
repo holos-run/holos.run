@@ -26,7 +26,7 @@ The test is whether a project uses it.
 | The question it answers | What can my project use? | What is true of this platform? |
 | Who acts | The platform team offers it, and a project uses it | The platform team turns it on |
 | Settings | One set for the cluster, and one for each use by a project | One set for the cluster |
-| Access rules | Which projects may use it | None, since it applies to everyone |
+| Access rules | Which humans and agents may access resources provided by the capability. Managed by Google Docs style sharing rules. | None, since it applies to everyone |
 | Result | What the project made | Evidence that it holds, or where it does not |
 
 **An example of a capability: static sites.** A product engineer asks a coding
