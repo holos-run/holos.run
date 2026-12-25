@@ -18,8 +18,8 @@ projects:
     url: https://cilium.io/
   - name: Gateway API
     url: https://gateway-api.sigs.k8s.io/
-source_path: docs/capabilities/zero-trust-network.md
-source_ref: v0.4.0
+source_path: docs/foundation/zero-trust-network.md
+source_ref: v0.5.0
 source_repo: holos-run/distro
 summary: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at waypoints and gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
 title: Zero-trust network
@@ -56,6 +56,11 @@ network plugin, the per-node agent that carries the mutual TLS, and the
 ingress gateway. A namespace joins the mesh with one label, and each
 workload in it gets an identity named after its namespace and service
 account. One ingress gateway serves every platform service.
+
+A project is closed to the others. Its workloads refuse calls from every other
+namespace, a rule names each platform service that is let in, and the cluster
+refuses a pod that asks to leave the mesh. The project's owner writes nothing for
+this, and cannot turn it off.
 
 Requests to the Kubernetes API's public address go through the gateway to
 the authenticator, and the gateway does not let a request through when the

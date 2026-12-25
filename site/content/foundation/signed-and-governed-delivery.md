@@ -4,6 +4,7 @@ components:
   - argocd-apps
   - kro
   - quay
+  - clair
 group: control
 outcome: Argo CD syncs a cluster only from commits signed by a trusted key, and images are stored in a registry inside the platform.
 planned: false
@@ -14,8 +15,10 @@ projects:
     url: https://kro.run/
   - name: Quay
     url: https://www.projectquay.io/
-source_path: docs/capabilities/signed-and-governed-delivery.md
-source_ref: v0.4.0
+  - name: Clair
+    url: https://quay.github.io/clair/
+source_path: docs/foundation/signed-and-governed-delivery.md
+source_ref: v0.5.0
 source_repo: holos-run/distro
 summary: Argo CD syncs a cluster only from commits signed by a trusted key, and images are stored in a registry inside the platform.
 title: Signed and governed delivery
@@ -38,7 +41,7 @@ weight: 20
 Every change to a cluster is a commit in git, and each cluster takes it
 only when a trusted key signed it. A stolen password or a commit pushed by mistake
 does not reach the cluster on its own. Images are stored in the platform's
-own registry.
+own registry, which can scan each one for known flaws.
 
 ## How Holos delivers it
 
@@ -56,7 +59,9 @@ every Application stops with an error, and nothing syncs until a commit
 signed by a trusted key is on top. The trusted public keys are in git.
 
 KRO turns a project's one record into the objects it stands for, under admission
-policies that limit what it may write. Quay is the registry.
+policies that limit what it may write. Quay is the registry. On a cluster that
+names it, Clair scans each image pushed to Quay, and Quay shows the flaws it
+found to whoever may read the image. Nothing is refused for a flaw yet.
 
 ## Evidence
 

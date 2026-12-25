@@ -4,19 +4,19 @@
 # do not edit. Regenerate (site/README.md, URL check) with:
 #   go run ./cmd/url-list -out site/testdata/urls.txt -sitemap site/public/sitemap.xml -list site/testdata/urls.txt -list site/testdata/urls-blog.txt -list site/static/_redirects ../holos ../distro ../controller ../authenticator ../secrets-manager ../stacks ../onyx-foss ../substrate
 # Sources, with the distinct URLs found in each:
-#   ../holos: 52
-#   ../distro: 29
-#   ../controller: 2
-#   ../authenticator: 2
-#   ../secrets-manager: 3
+#   ../holos: 41
+#   ../distro: 31
+#   ../controller: 1
+#   ../authenticator: 1
+#   ../secrets-manager: 2
 #   ../stacks: 25
-#   ../onyx-foss: 1
+#   ../onyx-foss: 2
 #   ../substrate: 0
-#   sitemap site/public/sitemap.xml: 161
-#   list site/testdata/urls.txt: 328
+#   sitemap site/public/sitemap.xml: 165
+#   list site/testdata/urls.txt: 416
 #   list site/testdata/urls-blog.txt: 20
-#   list site/static/_redirects: 110
-# Total: 416
+#   list site/static/_redirects: 185
+# Total: 486
 /
 /about/
 /blog/
@@ -72,6 +72,7 @@
 /clusters/
 /developers/
 /developers/#learn-holos-by-hand
+/directory
 /distro/promote/breakglass
 /distro/promote/worker
 /distro/render/v1
@@ -79,6 +80,12 @@
 /docs/
 /docs/adr
 /docs/adr/
+/docs/adr/0001-talos-cluster-profile
+/docs/adr/0001-talos-cluster-profile/
+/docs/adr/0002-oidc-id-tokens
+/docs/adr/0002-oidc-id-tokens/
+/docs/adr/0003-control-plane-service-contract
+/docs/adr/0003-control-plane-service-contract/
 /docs/agents
 /docs/agents/
 /docs/api
@@ -125,8 +132,13 @@
 /docs/api/core/v1beta1/
 /docs/authenticator/
 /docs/authenticator/api/
+/docs/authenticator/api/backends
 /docs/authenticator/api/backends/
+/docs/authenticator/api/groupgrants
 /docs/authenticator/api/groupgrants/
+/docs/authenticator/api/v1alpha1/
+/docs/authenticator/api/v1alpha1/backends/
+/docs/authenticator/api/v1alpha1/groupgrants/
 /docs/capabilities
 /docs/capabilities/
 /docs/cli
@@ -137,33 +149,69 @@
 /docs/codemap/holos-v1beta1/
 /docs/comparison
 /docs/comparison/
+/docs/contract
 /docs/contract/
 /docs/controller/
 /docs/controller/api/
+/docs/controller/api/atespaces
 /docs/controller/api/atespaces/
+/docs/controller/api/clients
 /docs/controller/api/clients/
+/docs/controller/api/groupattributes
 /docs/controller/api/groupattributes/
+/docs/controller/api/groupmemberships
 /docs/controller/api/groupmemberships/
+/docs/controller/api/groups
 /docs/controller/api/groups/
+/docs/controller/api/instances
 /docs/controller/api/instances/
+/docs/controller/api/organizations
 /docs/controller/api/organizations/
+/docs/controller/api/referencegrants
 /docs/controller/api/referencegrants/
+/docs/controller/api/repositories
 /docs/controller/api/repositories/
+/docs/controller/api/users
 /docs/controller/api/users/
+/docs/controller/api/v1alpha1/
+/docs/controller/api/v1alpha1/atespaces/
+/docs/controller/api/v1alpha1/clients/
+/docs/controller/api/v1alpha1/groupattributes/
+/docs/controller/api/v1alpha1/groupmemberships/
+/docs/controller/api/v1alpha1/groups/
+/docs/controller/api/v1alpha1/instances/
+/docs/controller/api/v1alpha1/organizations/
+/docs/controller/api/v1alpha1/referencegrants/
+/docs/controller/api/v1alpha1/repositories/
+/docs/controller/api/v1alpha1/users/
 /docs/distro/
+/docs/distro/adr
 /docs/distro/adr/
+/docs/distro/adr/0001-talos-cluster-profile
 /docs/distro/adr/0001-talos-cluster-profile/
+/docs/distro/adr/0002-oidc-id-tokens
 /docs/distro/adr/0002-oidc-id-tokens/
+/docs/distro/adr/0003-control-plane-service-contract
 /docs/distro/adr/0003-control-plane-service-contract/
+/docs/distro/capabilities
 /docs/distro/capabilities/
+/docs/distro/capabilities/index.md
+/docs/distro/delegated-writes/
+/docs/distro/foundation/
 /docs/distro/getting-started/
 /docs/distro/glossary/
 /docs/distro/go-module/
+/docs/distro/platform-broker/
+/docs/distro/project-git/
 /docs/distro/releases/
 /docs/distro/releases/v0.1.0/
 /docs/distro/releases/v0.2.0/
 /docs/distro/releases/v0.3.0/
+/docs/distro/releases/v0.3.1/
+/docs/distro/releases/v0.4.0/
+/docs/distro/releases/v0.5.0/
 /docs/distro/sites/
+/docs/distro/your-own-capability/
 /docs/getting-started
 /docs/getting-started/
 /docs/glossary
@@ -180,7 +228,22 @@
 /docs/holos/v1alpha5/
 /docs/holos/v1alpha5/api/
 /docs/holos/v1alpha5/api/author/
+/docs/holos/v1alpha5/api/author/#type-componentconfig
+/docs/holos/v1alpha5/api/author/#type-helm
+/docs/holos/v1alpha5/api/author/#type-kubernetes
+/docs/holos/v1alpha5/api/author/#type-kustomize
+/docs/holos/v1alpha5/api/author/#type-platform
 /docs/holos/v1alpha5/api/core/
+/docs/holos/v1alpha5/api/core/#type-artifact
+/docs/holos/v1alpha5/api/core/#type-buildplan
+/docs/holos/v1alpha5/api/core/#type-chart
+/docs/holos/v1alpha5/api/core/#type-component
+/docs/holos/v1alpha5/api/core/#type-generator
+/docs/holos/v1alpha5/api/core/#type-platform
+/docs/holos/v1alpha5/api/core/#type-resources
+/docs/holos/v1alpha5/api/core/#type-transformer
+/docs/holos/v1alpha5/api/core/#type-validator
+/docs/holos/v1alpha5/api/core/#type-values
 /docs/holos/v1alpha5/glossary/
 /docs/holos/v1alpha5/support/
 /docs/holos/v1alpha5/topics/
@@ -203,10 +266,14 @@
 /docs/holos/v1alpha5/tutorial/kustomize/
 /docs/holos/v1alpha5/tutorial/overview/
 /docs/holos/v1alpha5/tutorial/setup/
+/docs/holos/v1alpha5/tutorial/setup/#dependencies
 /docs/holos/v1alpha5/tutorial/validators/
 /docs/holos/v1alpha6/
 /docs/holos/v1alpha6/api/
 /docs/holos/v1alpha6/api/author/
+/docs/holos/v1alpha6/api/author/#type-helm
+/docs/holos/v1alpha6/api/author/#type-kubernetes
+/docs/holos/v1alpha6/api/author/#type-kustomize
 /docs/holos/v1alpha6/api/core/
 /docs/holos/v1alpha6/glossary/
 /docs/holos/v1alpha6/support/
@@ -234,6 +301,9 @@
 /docs/holos/v1beta1/
 /docs/holos/v1beta1/api/
 /docs/holos/v1beta1/api/author/
+/docs/holos/v1beta1/api/author/#type-helm
+/docs/holos/v1beta1/api/author/#type-kubernetes
+/docs/holos/v1beta1/api/author/#type-kustomize
 /docs/holos/v1beta1/api/core/
 /docs/holos/v1beta1/codemap/
 /docs/holos/v1beta1/codemap/architecture/

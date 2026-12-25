@@ -185,8 +185,12 @@
 /docs/adr/0003-control-plane-service-contract/ https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
 /docs/distro/adr/0003-control-plane-service-contract https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
 /docs/distro/adr/0003-control-plane-service-contract/ https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
-/docs/capabilities             /docs/distro/capabilities/ 301
-/docs/capabilities/            /docs/distro/capabilities/ 301
+# distro's page on the foundation was at capabilities/ up to v0.4.0.
+/docs/capabilities             /docs/distro/foundation/ 301
+/docs/capabilities/            /docs/distro/foundation/ 301
+/docs/distro/capabilities      /docs/distro/foundation/ 301
+/docs/distro/capabilities/     /docs/distro/foundation/ 301
+/docs/distro/capabilities/index.md /docs/distro/foundation/index.md 301
 /docs/releases                 /docs/distro/releases/ 301
 /docs/releases/                /docs/distro/releases/ 301
 # The builder and build type URIs of the distro's promotion attestations
