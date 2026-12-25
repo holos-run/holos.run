@@ -1,7 +1,7 @@
 ---
 description: GroupMembership is the Schema for the groupmemberships API.
 source_path: docs/api/v1alpha1/groupmemberships.md
-source_ref: v0.33.3
+source_ref: v0.33.5
 source_repo: holos-run/controller
 title: GroupMembership
 ---
@@ -31,7 +31,7 @@ It manages the members this CR declares for one Group.
 
 **Type:** `string`\
 **Required:** no\
-**Description:** DeletionPolicy controls how the controller handles the group memberships this resource manages when the resource is deleted. Delete removes the managed memberships unless another membership resource still declares the same user for the same group. Orphan leaves all Keycloak memberships untouched. When omitted, the controller removes managed memberships, matching Delete. One of: `Delete`, `Orphan`.
+**Description:** DeletionPolicy controls how the controller handles the group memberships this resource manages when the resource is deleted. Delete removes the managed memberships unless another membership resource still declares the same user for the same group. Orphan leaves all Keycloak memberships untouched. When omitted, the controller removes managed memberships, matching Delete. A resource that is deleted after the ReferenceGrant for its instanceRef is gone is released without a cleanup, whatever the policy, so that it does not block the delete of its namespace. The controller names the members it left in a Warning event and in its log. Delete the resource before the grant to remove the memberships. One of: `Delete`, `Orphan`.
 
 ## `spec.groupRef`
 
