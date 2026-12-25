@@ -1,7 +1,7 @@
 ---
 description: Client is the Schema for the clients API.
 source_path: docs/api/v1alpha1/clients.md
-source_ref: v0.33.3
+source_ref: v0.33.5
 source_repo: holos-run/controller
 title: Client
 ---

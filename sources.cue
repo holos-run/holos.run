@@ -31,8 +31,8 @@ sources: {
 	}
 	controller: {
 		repo:   "holos-run/controller"
-		tag:    "v0.33.3"
-		commit: "9dc20fbdc299cadcc6bfeb1c0eed3c19bb019b3d"
+		tag:    "v0.33.5"
+		commit: "7b8633b5817d273a053dae0ba81175086bbdcef6"
 		docs: [{path: "docs"}]
 	}
 	authenticator: {
