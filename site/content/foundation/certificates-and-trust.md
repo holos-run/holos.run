@@ -15,8 +15,8 @@ projects:
     url: https://cert-manager.io/docs/policy/approval/approver-policy/
   - name: trust-manager
     url: https://cert-manager.io/docs/trust/trust-manager/
-source_path: docs/capabilities/certificates-and-trust.md
-source_ref: v0.4.0
+source_path: docs/foundation/certificates-and-trust.md
+source_ref: v0.5.0
 source_repo: holos-run/distro
 summary: Every workload gets certificates from a private authority, issued under policy, with the trust bundle in every namespace. Holos builds on industry standards, such as X.509, TLS 1.3, SPIFFE, OIDC and JWT, and invents no encryption or signature algorithm of its own.
 title: Certificates and trust

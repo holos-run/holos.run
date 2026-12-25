@@ -1,6 +1,6 @@
 ---
 source_path: docs/glossary.md
-source_ref: v0.4.0
+source_ref: v0.5.0
 source_repo: holos-run/distro
 summary: 'Terms the distro''s documents use with a meaning of their own: the garage''s names, the platform''s, and Agent Substrate''s. A term used the ordinary Kubernetes, Istio or Talos way is not listed. The details live in holos/README.md, linked from each entry.'
 title: Glossary
@@ -9,7 +9,7 @@ weight: 50
 
 Terms the distro's documents use with a meaning of their own: the garage's names, the platform's,
 and Agent Substrate's. A term used the ordinary Kubernetes, Istio or Talos way is not listed. The
-details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md), linked from each entry.
+details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md), linked from each entry.
 
 ## Sites and clusters
 
@@ -17,7 +17,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 : A place clusters run, `sites.<name>` in `holos/clusters.cue`: its private DNS zone, the domain of
   the emails the platform derives (`emailDomain`), the platform's people there (`owners`), how a
   pod resolves the zone (`dns`, forwarded to the site's resolvers or rewritten in the cluster) and
-  its Ceph cluster, if it has one ([Clusters](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#clusters)). A site of your own
+  its Ceph cluster, if it has one ([Clusters](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#clusters)). A site of your own
   keeps its real values in a private site directory ([A site of your own](/docs/distro/sites/)).
 
 **variant**, **a cluster's variants**
@@ -29,7 +29,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
   `ceph`, `quay` and `loadBalancer`; a laptop cluster, Talos in Docker, is on the other three,
   `localPath`, `plain` and `hostPort`. A cluster's variants decide which components it takes: a
   cluster on `plain` takes no Quay, and on `localPath` no Ceph CSI driver
-  ([Variants](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#variants)).
+  ([Variants](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#variants)).
 
 **laptop**
 : The site of the laptop cluster, tidepool, `sites.laptop` in `holos/clusters.cue`. Its zone is
@@ -37,12 +37,12 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
   `example.com`, both reserved names, so the committed render serves every newcomer unchanged. It
   has no resolver, so CoreDNS answers its names in the cluster (`dns: rewrite`), no Ceph, and one
   owner, the sample admin `admin@example.com`, whose password the cluster generates
-  ([tidepool](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#tidepool)).
+  ([tidepool](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#tidepool)).
 
 **garage**
 : The site the distro runs in: a few Proxmox hosts on a private network, with a router
   as its resolver. `sites.garage` in `holos/clusters.cue`
-  holds its data ([Clusters](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#clusters)).
+  holds its data ([Clusters](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#clusters)).
 
 **treasury**
 : The garage's first Talos cluster, rebuilt on 2026-12-12 for the demos: one control plane node
@@ -80,7 +80,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
   from the cluster's Docker network, plain HTTP with no authentication. It is the `plain` arm of the
   `registry` variant. A claim's images are `localhost:5001/<claim>/<image>`, and since anything on
   the machine can push a new image under a tag, a claim deploys by digest
-  ([The plain registry](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#the-plain-registry)).
+  ([The plain registry](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#the-plain-registry)).
 
 **bank.internal**
 : The garage's private DNS zone. Each cluster has a subdomain of it, so every service is
@@ -99,7 +99,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 : The cluster's own certificate authority, `Bank of the Salish Sea treasury root CA`. The
   `private-ca` ClusterIssuer issues from it, and every namespace has it as ConfigMap `private-ca`,
   key `ca.crt`. A laptop trusts it to reach `*.treasury.bank.internal`
-  ([The private CA](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#the-private-ca)).
+  ([The private CA](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#the-private-ca)).
 
 ## The platform
 
@@ -112,7 +112,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 **component**
 : A directory under `holos/components/` that renders one set of manifests, synced by Argo CD as one
   Application. `holos/registry.cue` lists them in sync order, by level: those at one level sync together
-  ([Components](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#components)).
+  ([Components](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#components)).
 
 **stack**
 : The platform's components as levels, by priority, with `required` at the bottom and `optional`
@@ -123,26 +123,26 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
   `requires` is not a level of the stack. "Above" only ever means further up the stack,
   toward `optional`, never more important. Stack order is not sync order: the registry's sync levels
   are, and `secrets-manager`, `standard`, syncs before `kro`, `optional`
-  ([The stack](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#the-stack)).
+  ([The stack](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#the-stack)).
 
 **priority**
 : A registry entry's level in the stack, `priority` in `holos/registry.cue`, in Debian's
   vocabulary: `required`, `important`, `standard` or `optional`. Every entry states it, with no
-  default ([The stack](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#the-stack)).
+  default ([The stack](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#the-stack)).
 
 **layering violation**
 : A component that depends on one above it in the stack, in the Kubernetes sense of the term.
   Nothing at the `standard` level may depend on the `optional` components above it in the stack
-  ([The stack](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#the-stack)).
+  ([The stack](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#the-stack)).
 
 **render**
 : `holos render platform`, which writes every component's manifests to `holos/deploy/`. The rendered
-  tree is committed and never edited by hand ([Render](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#render)).
+  tree is committed and never edited by hand ([Render](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#render)).
 
 **platform secret**
 : A Kubernetes Secret made through the Secrets Manager in project namespace `seabank-prj-platform`,
   such as the Ceph key. A consumer copies it into its own namespace through a `#ScopedSecretStore`
-  ([Secrets Manager](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#secrets-manager)).
+  ([Secrets Manager](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#secrets-manager)).
 
 **`#ScopedSecretStore`**
 : The CUE definition that renders a consumer's own SecretStore, allowed to read only the platform
@@ -150,7 +150,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 
 **`#GeneratedSecret`**
 : The CUE definition that renders an ExternalSecret whose generator makes a password once and keeps
-  it in an immutable Secret ([External Secrets](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#external-secrets)).
+  it in an immutable Secret ([External Secrets](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#external-secrets)).
 
 **Secrets Manager**
 : The Bank of the Salish Sea Secrets Manager, holos-run/secrets-manager, at
@@ -159,7 +159,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 **platform controller**, **holos-controller**
 : The controller that manages Keycloak and Quay for the platform, such as each service's
   confidential client, from its own custom resources. The software is holos-controller; it runs as
-  `seabank-controller` ([The realm](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#the-realm)).
+  `seabank-controller` ([The realm](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#the-realm)).
 
 **platform authenticator**, **holos-authenticator**
 : The ext_authz server in front of the Kubernetes API at `k8s.treasury.bank.internal` that turns a
@@ -167,20 +167,20 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
   identity: `oidc:<username>`, or from holos-authenticator 0.25.0 `oidc:<email>`, with groups
   named `oidc:<full path>`. From 0.25.0 it serves the Secrets Manager on a second, in-cluster host.
   The software is holos-authenticator; it runs as `seabank-authenticator`
-  ([holos-authenticator](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#holos-authenticator)).
+  ([holos-authenticator](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#holos-authenticator)).
 
 **ProjectClaim**
 : A CUE collection in which a team claims a project, and from which its namespace, RoleBinding,
   Keycloak groups, Quay organization and Argo CD project are rendered on the clusters its required
   `clusterSelector` selects, a Kubernetes LabelSelector over each cluster's `metadata.labels`, and
   its Substrate atespace on those that name `substrate` and `substrate-shim`
-  ([Projects](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#projects)).
+  ([Projects](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#projects)).
 
 **foundation**
 : What capabilities and controls stand on, such as identity or a zero-trust network, built from
-  components. Its parts are listed in `holos/capabilities/`, a directory named before the word
-  changed, and no object in a cluster holds that list ([Foundation](/docs/distro/capabilities/)). The
-  distribution is the foundation together with the capability definitions that ship in it.
+  components. Its parts are listed in `holos/foundation/`, and no object in a cluster holds that
+  list ([Foundation](/docs/distro/foundation/)). The distribution is the foundation together with the
+  capability definitions that ship in it.
 
 **control**
 : Something that is true of the whole platform, such as deploying only signed changes. The platform
@@ -191,15 +191,16 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
   as static sites. What the distribution itself does is the foundation, and never a capability. The
   platform team registers one in Git, `providers: holosAPI: capabilities` in `holos/clusters.cue`,
   or `capabilities: offered` for one that a project uses with an object of its own
-  ([Capabilities that a project uses with an object](https://github.com/holos-run/distro/blob/v0.4.0/docs/project-capabilities.md)),
+  ([Capabilities that a project uses with an object](https://github.com/holos-run/distro/blob/v0.5.0/docs/project-capabilities.md)),
   which renders a `Capability` object of `api.holos.run/v1alpha1`. The object says which projects
   it is available to and whether it is on by default, and the cluster enforces that.
+  [Offer a capability of your own](/docs/distro/your-own-capability/) says how to make one.
 
 **person**, **people collection**
 : A CUE collection in `holos/people/`, keyed by email, each person with a required `clusterSelector`.
   A person is a Keycloak user on the clusters they select and nothing more: they can log in, and
   nothing grants them anything until a claim or a group names them. Only what admits any realm user
-  lets them in ([People](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#people)).
+  lets them in ([People](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#people)).
 
 ## Identity and tokens
 
@@ -235,7 +236,7 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 
 **ID token**
 : The OIDC ID token Keycloak issues, which is the only token the platform's services check, never the access
-  token ([ADR 0002](https://github.com/holos-run/distro/blob/v0.4.0/docs/adr/0002-oidc-id-tokens.md)). For the realm `default` and the client `kubectl`
+  token ([ADR 0002](https://github.com/holos-run/distro/blob/v0.5.0/docs/adr/0002-oidc-id-tokens.md)). For the realm `default` and the client `kubectl`
   it has `aud` `kubectl`, carries the user's full-path `groups`, and lasts five minutes.
 
 **kubelogin**
@@ -270,13 +271,13 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 : The upstream project agent-substrate/substrate, Go module `go.ate.dev/substrate`, which runs
   agents as actors in gVisor sandboxes. The distro builds it from the fork holos-run/substrate, at
   the commit each cluster pins, whose files the platform reads are vendored at
-  `holos/vendor/substrate/<commit>`, one tree per pinned commit, by `go generate ./...` ([the forks](https://github.com/holos-run/distro/blob/v0.4.0/docs/forks.md), [Substrate](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#substrate)). Its names start with `ate`.
+  `holos/vendor/substrate/<commit>`, one tree per pinned commit, by `go generate ./...` ([the forks](https://github.com/holos-run/distro/blob/v0.5.0/docs/forks.md), [Substrate](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#substrate)). Its names start with `ate`.
 
 **atespace**
 : Substrate's tenant: a named group of actor templates and actors, such as `demo` or `kagent`. It
   is an object in Substrate's database, not a Kubernetes namespace. A ProjectClaim makes one of the
   project's name, on a cluster that names `substrate` and `substrate-shim`
-  ([Projects](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#projects)).
+  ([Projects](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#projects)).
 
 **actor template**
 : The immutable recipe for an actor: its image, by digest, and its environment.
@@ -317,13 +318,13 @@ details live in [holos/README.md](https://github.com/holos-run/distro/blob/v0.4.
 **key pools**
 : The CA Secrets in `ate-system` that every pod certificate, actor token and egress MITM
   certificate chains to. ate-setup creates them once per cluster, by hand, and Argo CD does not
-  track them ([Bringing Substrate up](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#bringing-substrate-up)).
+  track them ([Bringing Substrate up](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#bringing-substrate-up)).
 
 **Substrate shim**, **shim**
 : Component `substrate-shim`, the Istio Gateway `substrate-shim/ate` that is how a person reaches
   an actor, at `https://<actor>.<atespace>.ate.treasury.bank.internal`. It checks the caller's ID
   token and groups, sets `ate-target-actor`, and connects to the router with mutual TLS
-  ([The Substrate shim](https://github.com/holos-run/distro/blob/v0.4.0/holos/README.md#the-substrate-shim)).
+  ([The Substrate shim](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#the-substrate-shim)).
 
 **`ate-gateway`**, **`AteGateway`**
 : `ate-gateway` is the ksa the shim's gateway pods run as, whose SPIFFE ID is on the router's

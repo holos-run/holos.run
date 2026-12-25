@@ -1,6 +1,6 @@
 ---
 source_path: docs/getting-started.md
-source_ref: v0.4.0
+source_ref: v0.5.0
 source_repo: holos-run/distro
 summary: 'The distro is climbed in three rungs, each a choice to go further: look at a render, build a cluster on your own machine with a workload of yours on it, then run it for real. This guide is where the commands for the first two are written, from a clone to your own workload behind sign-in; follow it alone, top to bottom. AGENTS.md says what each rung takes and what tidepool does to your machine, and terms with a meaning of their own here are in the glossary.'
 title: Getting started
@@ -11,7 +11,7 @@ The distro is climbed in three rungs, each a choice to go further: look at a
 render, build a cluster on your own machine with a workload of yours on it,
 then run it for real. This guide is where the commands for the first two are
 written, from a clone to your own workload behind sign-in; follow it alone,
-top to bottom. [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.4.0/AGENTS.md) says what each rung takes and what
+top to bottom. [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.5.0/AGENTS.md) says what each rung takes and what
 tidepool does to your machine, and terms with a meaning of their own here are
 in the [glossary](/docs/distro/glossary/).
 
@@ -48,7 +48,7 @@ and can be run again at any time; it downloads only what is missing.
 
 `render.sh` checks those tools first, and stops there,
 having changed nothing, if one is missing or at another version. Then it
-runs `cue vet ./...` and `holos render platform`. The render itself removes
+runs `cue vet` of every package and `holos render platform`. The render itself removes
 a file the CUE no longer renders: `deploy/holos.manifest.json` lists what it
 wrote last. On a 16-core Linux machine, on 2026-12-05, the vet took 26
 seconds, the render 25, and `render.sh` 53 in all. On a fresh Debian 13 VM
@@ -194,7 +194,7 @@ This guide forks, because its goal is your own workload.
   does), and `certutil` for the browser's trust.
 - Ports 443, 80 and 5001 free on the loopback, and tidepool's subnet free:
   `subnet` in
-  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.4.0/providers/talos/clusters/tidepool/talosvm.json)
+  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.5.0/providers/talos/clusters/tidepool/talosvm.json)
   names it.
 - A GitHub account, and a way to push to your fork from this machine: an SSH
   key or a token.
@@ -562,7 +562,7 @@ Logging in with kubectl for `kubectl` as yourself through Keycloak.
 
 **Temporal.** On shipyard, the one cluster that runs Temporal for claims, a
 claim opts in with `temporal: true`, and its owners and editors run workers for its
-workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.4.0/docs/temporal.md) is
+workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.5.0/docs/temporal.md) is
 the guide, from opting in to a worker and what to check when a call is
 refused.
 
@@ -657,8 +657,10 @@ cluster up, and its ending prints the trust step.
 - **Your claim's quota.** On tidepool a claim's namespace may request 1 CPU
   and 256 MiB of memory in all, limit its pods to 1 GiB, and run 10 pods,
   and a container that states no resources gets 10m, 32 MiB and a 256 MiB
-  limit. A pod past that is refused with `exceeded quota:
-  platform-quota-ask-site-owners`; a claim asks for more, up to the
+  limit. It may also ask for 10 GiB of storage, and have one database cluster, two
+  buckets and two workloads. The quota is a little larger than this, and keeps the rest for one
+  restore of a database. A pod past that is refused with a message that names
+  `platform-quota-ask-site-owners`; a claim asks for more, up to the
   cluster's cap, with `quota` in its file (`holos/README.md`, A claim's
   quota).
 - **What sign-in keeps out.** A claim's route lets in its owners, editors and

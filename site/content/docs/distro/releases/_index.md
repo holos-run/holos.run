@@ -1,6 +1,6 @@
 ---
 source_path: docs/releases/README.md
-source_ref: v0.4.0
+source_ref: v0.5.0
 source_repo: holos-run/distro
 summary: The notes of each release of the distro, one file per tag, newest first.
 title: Releases
