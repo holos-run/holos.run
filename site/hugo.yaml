@@ -135,10 +135,10 @@ cascade:
 
 params:
   # The groups of the foundation pages, in the order the lists show them
-  # (layouts/_partials/capabilities/data.html). A foundation page names
+  # (layouts/_partials/foundation/data.html). A foundation page names
   # its group by slug. The control group reads Govern, so that nobody takes it
   # for the controls, which are true of the whole platform (/capabilities/).
-  capability_groups:
+  foundation_groups:
     - slug: secure
       title: Secure
     - slug: contain

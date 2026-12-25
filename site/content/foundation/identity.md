@@ -23,7 +23,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: People sign in through one identity provider that federates to your existing enterprise SSO provider, so no users are migrated. Product engineering and platform teams keep authorization and RBAC, with their groups in git and enforced at the Kubernetes API; security teams keep authentication and can revoke credentials quickly. Agents and workloads carry identities of their own.
 title: Identity for people and agents
-type: capabilities
+type: foundation
 vendors:
   - name: Red Hat
     offer: Red Hat build of Keycloak

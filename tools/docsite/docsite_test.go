@@ -395,7 +395,7 @@ func TestLinks(t *testing.T) {
 		"docs/sub/README.md": "# Sub\n",
 		"docs/pic.png":       "png",
 		"docs/off.md":        "---\ndocsite: false\n---\n# Off\n",
-		"docs/cap.md": "---\ntype: capabilities\ntitle: Cap\ngroup: g\noutcome: o\nplanned: true\ncomponents: []\nprojects: []\nvendors: []\n---\n" +
+		"docs/cap.md": "---\ntype: foundation\ntitle: Cap\ngroup: g\noutcome: o\nplanned: true\ncomponents: []\nprojects: []\nvendors: []\n---\n" +
 			"## What it does\n\nx\n\n## How Holos delivers it\n\nx\n\n## Evidence\n\nx\n",
 		"docs/links.md": "# Links\n\n" +
 			"[guide](guide.md#top) [sub](sub/) [sub readme](sub/README.md) [self](links.md)\n" +
@@ -459,9 +459,9 @@ func TestLinks(t *testing.T) {
 	}
 }
 
-func TestCapability(t *testing.T) {
+func TestFoundation(t *testing.T) {
 	good := map[string]string{
-		"type":       "capabilities",
+		"type":       "foundation",
 		"title":      "Identity",
 		"group":      "secure",
 		"outcome":    "People sign in once.",
@@ -501,21 +501,21 @@ func TestCapability(t *testing.T) {
 	}{
 		{"good", page(good, sections), nil},
 		{"empty lists", page(with("vendors", "[]"), sections), nil},
-		{"no title", page(without("title"), sections), []string{"docs/cap.md:1: capability page has no title", "docs/cap.md:17: no title in the front matter and no leading # heading"}},
-		{"no group", page(without("group"), sections), []string{"docs/cap.md:1: capability page has no group"}},
-		{"empty outcome", page(with("outcome", `""`), sections), []string{"docs/cap.md:4: capability outcome must be a non-empty string"}},
-		{"section line in a fence", page(good, "## What it does\n\n```\n## Not a section\n```\n\n## How Holos delivers it\n\nx\n\n## Evidence\n\nx\n"), []string{`docs/cap.md:22: capability page has a line that starts with "## " in a code fence, which the site would read as a section; indent it`}},
-		{"no outcome", page(without("outcome"), sections), []string{"docs/cap.md:1: capability page has no outcome"}},
-		{"no planned", page(without("planned"), sections), []string{"docs/cap.md:1: capability page has no planned"}},
-		{"planned not bool", page(with("planned", "maybe"), sections), []string{"docs/cap.md:5: capability planned must be true or false"}},
-		{"no components", page(without("components"), sections), []string{"docs/cap.md:1: capability page has no components"}},
-		{"no projects", page(without("projects"), sections), []string{"docs/cap.md:1: capability page has no projects"}},
-		{"no vendors", page(without("vendors"), sections), []string{"docs/cap.md:1: capability page has no vendors"}},
-		{"project without url", page(with("projects", "\n  - name: Keycloak"), sections), []string{"docs/cap.md:6: capability projects[0] has no url"}},
-		{"vendor unknown key", page(with("vendors", "\n  - name: A\n    offer: B\n    project: C\n    url: D\n    price: E"), sections), []string{"docs/cap.md:12: capability vendors[0] has an unknown key price"}},
-		{"missing section", page(good, "## What it does\n\nx\n\n## Evidence\n\nx\n"), []string{`docs/cap.md:1: capability page has no section "## How Holos delivers it"`}},
-		{"unknown section", page(good, sections+"\n## Pricing\n\nx\n"), []string{`docs/cap.md:31: capability page has an unknown section "Pricing"; the sections are What it does, How Holos delivers it, Evidence`}},
-		{"text before the sections", page(good, "Intro.\n\n"+sections), []string{"docs/cap.md:19: capability page has text before its first section"}},
+		{"no title", page(without("title"), sections), []string{"docs/cap.md:1: foundation page has no title", "docs/cap.md:17: no title in the front matter and no leading # heading"}},
+		{"no group", page(without("group"), sections), []string{"docs/cap.md:1: foundation page has no group"}},
+		{"empty outcome", page(with("outcome", `""`), sections), []string{"docs/cap.md:4: foundation outcome must be a non-empty string"}},
+		{"section line in a fence", page(good, "## What it does\n\n```\n## Not a section\n```\n\n## How Holos delivers it\n\nx\n\n## Evidence\n\nx\n"), []string{`docs/cap.md:22: foundation page has a line that starts with "## " in a code fence, which the site would read as a section; indent it`}},
+		{"no outcome", page(without("outcome"), sections), []string{"docs/cap.md:1: foundation page has no outcome"}},
+		{"no planned", page(without("planned"), sections), []string{"docs/cap.md:1: foundation page has no planned"}},
+		{"planned not bool", page(with("planned", "maybe"), sections), []string{"docs/cap.md:5: foundation planned must be true or false"}},
+		{"no components", page(without("components"), sections), []string{"docs/cap.md:1: foundation page has no components"}},
+		{"no projects", page(without("projects"), sections), []string{"docs/cap.md:1: foundation page has no projects"}},
+		{"no vendors", page(without("vendors"), sections), []string{"docs/cap.md:1: foundation page has no vendors"}},
+		{"project without url", page(with("projects", "\n  - name: Keycloak"), sections), []string{"docs/cap.md:6: foundation projects[0] has no url"}},
+		{"vendor unknown key", page(with("vendors", "\n  - name: A\n    offer: B\n    project: C\n    url: D\n    price: E"), sections), []string{"docs/cap.md:12: foundation vendors[0] has an unknown key price"}},
+		{"missing section", page(good, "## What it does\n\nx\n\n## Evidence\n\nx\n"), []string{`docs/cap.md:1: foundation page has no section "## How Holos delivers it"`}},
+		{"unknown section", page(good, sections+"\n## Pricing\n\nx\n"), []string{`docs/cap.md:31: foundation page has an unknown section "Pricing"; the sections are What it does, How Holos delivers it, Evidence`}},
+		{"text before the sections", page(good, "Intro.\n\n"+sections), []string{"docs/cap.md:19: foundation page has text before its first section"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -528,14 +528,31 @@ func TestCapability(t *testing.T) {
 			}
 			if tt.want == nil {
 				f := file(t, res, "docs/cap.md")
-				if !f.Capability || f.URL != "/foundation/cap/" {
-					t.Errorf("capability %v at %s, want true at /foundation/cap/", f.Capability, f.URL)
+				if !f.Foundation || f.URL != "/foundation/cap/" {
+					t.Errorf("foundation %v at %s, want true at /foundation/cap/", f.Foundation, f.URL)
 				}
 				if f.FrontMatter["summary"] != f.FrontMatter["outcome"] {
 					t.Errorf("summary %q, want the outcome %q", f.FrontMatter["summary"], f.FrontMatter["outcome"])
 				}
 			}
 		})
+	}
+}
+
+// TestOldFoundationType checks that a page of a release with the older type is
+// a foundation page, and reaches the site with the new type.
+func TestOldFoundationType(t *testing.T) {
+	res := build(t, map[string]string{
+		"docs/_index.md": "---\ndocsite: true\ntitle: Docs\n---\n",
+		"docs/cap.md": "---\ntype: capabilities\ntitle: Cap\ngroup: g\noutcome: o\nplanned: true\ncomponents: []\nprojects: []\nvendors: []\n---\n" +
+			"## What it does\n\nx\n\n## How Holos delivers it\n\nx\n\n## Evidence\n\nx\n",
+	})
+	if got := problems(res); len(got) > 0 {
+		t.Fatalf("problems:\n%s", strings.Join(got, "\n"))
+	}
+	f := file(t, res, "docs/cap.md")
+	if !f.Foundation || f.URL != "/foundation/cap/" || f.FrontMatter["type"] != "foundation" {
+		t.Errorf("foundation %v of type %v at %s, want true of type foundation at /foundation/cap/", f.Foundation, f.FrontMatter["type"], f.URL)
 	}
 }
 
@@ -584,8 +601,8 @@ func TestGoodFixture(t *testing.T) {
 	}
 	want := []string{
 		"docs/_index.md",
-		"docs/capabilities/identity.md",
 		"docs/diagram.svg",
+		"docs/foundation/identity.md",
 		"docs/page.html",
 		"docs/tutorial/README.md",
 		"docs/tutorial/_setup/script-01/command.sh",

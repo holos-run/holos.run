@@ -419,24 +419,21 @@ h3, .h3 { font-size: $h3-font-size; }
   }
 }
 
-// Capabilities: the grouped list (_partials/capabilities/list.html) and the
-// status badge (_partials/capabilities/status.html). The badge is text on the
-// page's own background with a coloured border, so its contrast is the body
-// text's, on screen and in print.
+// Foundation: the grouped list (_partials/foundation/list.html).
 // Docsy pads every section for the landing page's blocks; a group is a
 // section inside one, so it takes only a margin.
-.hr-capabilities .hr-capabilities__group {
+.hr-foundation .hr-foundation__group {
   padding: 0;
   margin-bottom: 1.5rem;
 }
 
-.hr-capabilities__list {
+.hr-foundation__list {
   list-style: none;
   padding-left: 0;
   margin-bottom: 0;
 }
 
-.hr-capabilities__item {
+.hr-foundation__item {
   margin-bottom: 1.25rem;
 
   &:last-child {
@@ -444,12 +441,12 @@ h3, .h3 { font-size: $h3-font-size; }
   }
 }
 
-.hr-capabilities__name {
+.hr-foundation__name {
   font-weight: $font-weight-bold;
   margin-right: 0.5rem;
 }
 
-.hr-capabilities__outcome {
+.hr-foundation__outcome {
   margin: 0.25rem 0 0;
 }
 
@@ -593,9 +590,9 @@ h3, .h3 { font-size: $h3-font-size; }
   }
 }
 
-// The compact capability list (_partials/capabilities/compact.html): a row a
-// verb, the capabilities and their short badges inline.
-.hr-capabilities-compact {
+// The compact foundation list (_partials/foundation/compact.html): a row a
+// verb, the parts inline.
+.hr-foundation-compact {
   width: 100%;
   margin-bottom: 1rem;
   color: $sol-base1;
@@ -691,12 +688,12 @@ h3, .h3 { font-size: $h3-font-size; }
     }
 
     // A link in running text, the booking URL, keeps its underline; the
-    // capability names stand alone in their table and need none.
-    .hr-capabilities-compact a {
+    // names of the parts stand alone in their table and need none.
+    .hr-foundation-compact a {
       text-decoration: none;
     }
 
-    .hr-capabilities-compact {
+    .hr-foundation-compact {
       margin-bottom: 3pt;
       max-width: none;
       color: $hr-print-text !important;

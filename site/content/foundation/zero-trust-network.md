@@ -23,7 +23,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at waypoints and gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
 title: Zero-trust network
-type: capabilities
+type: foundation
 vendors:
   - name: Solo.io
     offer: Solo Enterprise for Istio

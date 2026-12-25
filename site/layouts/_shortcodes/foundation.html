@@ -1,0 +1,10 @@
+{{/* {{< foundation level="3" >}}: the parts of the foundation
+     (_partials/foundation/list.html).
+     {{< foundation compact="true" >}}: one row a group, each part
+     by name (_partials/foundation/compact.html), for the
+     one-page briefing. */ -}}
+{{ if eq (.Get "compact") "true" -}}
+{{ partial "foundation/compact.html" dict -}}
+{{ else -}}
+{{ partial "foundation/list.html" (dict "level" (.Get "level" | default 2)) -}}
+{{ end -}}

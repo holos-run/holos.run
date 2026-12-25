@@ -149,9 +149,9 @@ func writeTree(t *testing.T, dir string, files map[string]string) {
 	}
 }
 
-const capabilityPage = `---
+const foundationPage = `---
 title: Identity
-type: capabilities
+type: foundation
 group: secure
 outcome: People sign in once.
 planned: false
@@ -175,13 +175,13 @@ The audit log.
 
 // v1 is the first release of the widgets fixture.
 var v1 = map[string]string{
-	"README.md":                     "# Widgets\n",
-	"docs/_index.md":                "---\ndocsite: true\ntitle: Widgets\n---\n\nThe widgets docs.\n",
-	"docs/guide.md":                 "# The guide\n\nRead the [setup](setup.md).\n",
-	"docs/setup.md":                 "---\ntitle: Setup\ndescription: Set it up.\n---\n\nRun it.\n",
-	"docs/diagram.svg":              "<svg/>\n",
-	"docs/internal/_index.md":       "---\ndocsite: false\ntitle: Internal\n---\n\nNot for the site.\n",
-	"docs/capabilities/identity.md": capabilityPage,
+	"README.md":                   "# Widgets\n",
+	"docs/_index.md":              "---\ndocsite: true\ntitle: Widgets\n---\n\nThe widgets docs.\n",
+	"docs/guide.md":               "# The guide\n\nRead the [setup](setup.md).\n",
+	"docs/setup.md":               "---\ntitle: Setup\ndescription: Set it up.\n---\n\nRun it.\n",
+	"docs/diagram.svg":            "<svg/>\n",
+	"docs/internal/_index.md":     "---\ndocsite: false\ntitle: Internal\n---\n\nNot for the site.\n",
+	"docs/foundation/identity.md": foundationPage,
 }
 
 // others are the files another source wrote, which a run for widgets must
@@ -225,10 +225,10 @@ func TestGenerate(t *testing.T) {
 			t.Errorf("%s =\n%s\nwant\n%s", name, got[name], content)
 		}
 	}
-	capability := got["foundation/identity.md"]
-	for _, s := range []string{"source_repo: acme/widgets\n", "source_ref: v1.0.0\n", "source_path: docs/capabilities/identity.md\n", "type: capabilities\n", "\n## Evidence\n\nThe audit log.\n"} {
-		if !strings.Contains(capability, s) {
-			t.Errorf("foundation/identity.md has no %q:\n%s", s, capability)
+	foundation := got["foundation/identity.md"]
+	for _, s := range []string{"source_repo: acme/widgets\n", "source_ref: v1.0.0\n", "source_path: docs/foundation/identity.md\n", "type: foundation\n", "\n## Evidence\n\nThe audit log.\n"} {
+		if !strings.Contains(foundation, s) {
+			t.Errorf("foundation/identity.md has no %q:\n%s", s, foundation)
 		}
 	}
 	wantNames := append(slices.Collect(maps.Keys(want)), "foundation/identity.md")
@@ -252,7 +252,7 @@ func TestGenerateNewRelease(t *testing.T) {
 	c1 := fx.release("v1.0.0", v1)
 	v2 := maps.Clone(v1)
 	delete(v2, "docs/setup.md")
-	delete(v2, "docs/capabilities/identity.md")
+	delete(v2, "docs/foundation/identity.md")
 	v2["docs/guide.md"] = "# The guide\n\nVersion two.\n"
 	c2 := fx.release("v1.1.0", v2)
 
@@ -314,7 +314,7 @@ func TestGenerateFails(t *testing.T) {
 	bad := newFixture(t, base, "acme/broken")
 	broken := maps.Clone(v1)
 	broken["docs/guide.md"] = "# The guide\n\nRead the [missing page](missing.md).\n"
-	broken["docs/capabilities/identity.md"] = strings.Replace(capabilityPage, "## Evidence", "## Proof", 1)
+	broken["docs/foundation/identity.md"] = strings.Replace(foundationPage, "## Evidence", "## Proof", 1)
 	badCommit := bad.release("v1.0.0", broken)
 	moved := newFixture(t, base, "acme/moved")
 	movedFiles := maps.Clone(v1)
@@ -365,7 +365,7 @@ func TestGenerateFails(t *testing.T) {
 		{
 			name: "problems",
 			src:  pins.Source{Name: "broken", Repo: "acme/broken", Tag: "v1.0.0", Commit: badCommit, Docs: []pins.Docs{{Path: "docs"}}},
-			want: []string{"breaks the docsite contract", "docs/guide.md:3:", "missing.md", "docs/capabilities/identity.md", "Proof"},
+			want: []string{"breaks the docsite contract", "docs/guide.md:3:", "missing.md", "docs/foundation/identity.md", "Proof"},
 		},
 		{
 			name: "missing docs directory",

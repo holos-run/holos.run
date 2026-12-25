@@ -1,8 +1,8 @@
 {{/* The foundation in a table of one row a group, verb first, each part by
      name, for a page that must fit on one printed sheet. The outcomes are on
      the foundation pages. */ -}}
-{{ $data := partial "capabilities/data.html" . -}}
-<table class="hr-capabilities-compact">
+{{ $data := partial "foundation/data.html" . -}}
+<table class="hr-foundation-compact">
   <caption class="visually-hidden">The foundation by verb</caption>
   <tbody>
   {{ range $data.groups -}}
@@ -10,8 +10,8 @@
       <th scope="row">{{ .title }}</th>
       <td>
         <ul>
-        {{ range .capabilities -}}
-          {{ $c := index $data.capabilities . -}}
+        {{ range .parts -}}
+          {{ $c := index $data.parts . -}}
           <li><a href="{{ printf "/foundation/%s/" $c.slug | relURL }}">{{ $c.name }}</a></li>
         {{ end -}}
         </ul>

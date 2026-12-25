@@ -60,10 +60,9 @@ type File struct {
 	URL string
 	// Page reports whether the file is a page. A page has front matter.
 	Page bool
-	// Capability reports whether the page is a page of the foundation, of
-	// type capabilities, which the site publishes at /foundation/<name>/.
-	// The type and this package keep the name the pages had before.
-	Capability bool
+	// Foundation reports whether the page is a page of the foundation, of
+	// type foundation, which the site publishes at /foundation/<name>/.
+	Foundation bool
 	// FrontMatter is the front matter of a page after the transform. It is
 	// nil for a file that is not a page.
 	FrontMatter map[string]any
@@ -385,7 +384,7 @@ func (b *builder) siteURL(e *entry) string {
 	if e.page == nil {
 		return e.dir.SitePath + e.rel
 	}
-	if e.page.isCapability() {
+	if e.page.isFoundation() {
 		name := strings.TrimSuffix(path.Base(e.rel), path.Ext(e.rel))
 		if name == "_index" || name == "index" || name == "README" {
 			name = path.Base(path.Dir(path.Join(e.dir.Path, e.rel)))

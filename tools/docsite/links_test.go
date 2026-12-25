@@ -165,16 +165,16 @@ func TestTitleFromLinkedHeading(t *testing.T) {
 	}
 }
 
-func TestCapabilityFences(t *testing.T) {
+func TestFoundationFences(t *testing.T) {
 	res := build(t, map[string]string{
 		"docs/_index.md": "---\ndocsite: true\ntitle: Docs\n---\n",
-		"docs/cap.md": "---\ntype: capabilities\ntitle: Cap\ngroup: g\noutcome: o\nplanned: true\ncomponents: []\nprojects: []\nvendors: []\n---\n" +
+		"docs/cap.md": "---\ntype: foundation\ntitle: Cap\ngroup: g\noutcome: o\nplanned: true\ncomponents: []\nprojects: []\nvendors: []\n---\n" +
 			"## What it does\n\n````markdown\n```\n## Not a section\n```\n## Still not one\n````\n\n" +
 			"## How Holos delivers it\n\n~~~\n## Nor this\n~~~\n\n## Evidence\n\nx\n",
 	})
 	// The fences hide the lines from the section check, so none is an
 	// unknown section, but the site splits on them, so each is a problem.
-	const msg = `capability page has a line that starts with "## " in a code fence, which the site would read as a section; indent it`
+	const msg = `foundation page has a line that starts with "## " in a code fence, which the site would read as a section; indent it`
 	want := []string{"docs/cap.md:15: " + msg, "docs/cap.md:17: " + msg, "docs/cap.md:23: " + msg}
 	if got := problems(res); !slices.Equal(got, want) {
 		t.Errorf("problems:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

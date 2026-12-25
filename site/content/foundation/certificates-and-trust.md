@@ -20,7 +20,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Every workload gets certificates from a private authority, issued under policy, with the trust bundle in every namespace. Holos builds on industry standards, such as X.509, TLS 1.3, SPIFFE, OIDC and JWT, and invents no encryption or signature algorithm of its own.
 title: Certificates and trust
-type: capabilities
+type: foundation
 vendors: []
 weight: 20
 ---

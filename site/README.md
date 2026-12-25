@@ -176,36 +176,35 @@ On the site, a capability is something a platform team offers and a project
 uses, and a control is something that is true of the whole platform.
 `pages/capabilities/_index.md`, at `/capabilities/`, says so. What both stand
 on, such as identity or the network, is the foundation. Do not call a part of
-it a capability on a page. The page type, the layouts, the shortcode and the
-CSS classes below keep the older name, `capabilities`, which no reader sees.
+it a capability.
 
-A part of the foundation is a page of type `capabilities` at
+A part of the foundation is a page of type `foundation` at
 `/foundation/<slug>/`, in the form of the contract's foundation pages: `title`, `group`,
 `outcome`, `planned`, `components`, `projects` and `vendors` in its front
 matter, and a body of three sections, What it does, How Holos delivers it and
 Evidence. Its `weight` orders it within its group. holos-run/distro
-publishes them from its `docs/capabilities/`, and `go generate` writes them
+publishes them from its docs, and `go generate` writes them
 to `content/foundation/`. `pages/foundation/_index.md` is the list page
 at `/foundation/`.
 
-- `params.capability_groups` in `hugo.yaml` lists the groups, Secure,
+- `params.foundation_groups` in `hugo.yaml` lists the groups, Secure,
   Contain, Govern, Monitor, Evaluate and Platform, in the order the lists
   show them. Govern is the group `control`, renamed on the site so that nobody
   takes it for the controls. A page whose group is not there fails the build.
-- `layouts/_partials/capabilities/data.html` reads the foundation pages
+- `layouts/_partials/foundation/data.html` reads the foundation pages
   into the groups, each by weight, then title. A build with no foundation
   page fails.
-- `layouts/capabilities/page.html` renders a foundation page. It places the
-  three sections, which `layouts/_partials/capabilities/prose.html` splits,
+- `layouts/foundation/page.html` renders a foundation page. It places the
+  three sections, which `layouts/_partials/foundation/prose.html` splits,
   between the parts it renders from the front matter. A missing or unknown
   section, or text before the first, fails the build.
-  `layouts/_partials/capabilities/markdown.html` makes the same page as
+  `layouts/_partials/foundation/markdown.html` makes the same page as
   Markdown, for its Markdown form and `llms-full.txt`.
-- `layouts/_partials/capabilities/list.html` groups them by verb, then the
-  platform group; the `capabilities` shortcode puts it on
+- `layouts/_partials/foundation/list.html` groups them by verb, then the
+  platform group; the `foundation` shortcode puts it on
   `/foundation/`.
-- `{{< capabilities compact="true" >}}` is the short form,
-  `layouts/_partials/capabilities/compact.html`: a row a verb, each
+- `{{< foundation compact="true" >}}` is the short form,
+  `layouts/_partials/foundation/compact.html`: a row a verb, each
   part by name, for the one-page briefing.
 
 ## Machine-readable docs
@@ -220,7 +219,7 @@ Hugo writes, beside the HTML:
   Markdown with site links made absolute.
 
 All three use `layouts/_partials/raw-markdown.html`, which turns the site's
-own `capabilities` shortcode into Markdown
+own `foundation` shortcode into Markdown
 (`layouts/_partials/site-shortcodes-markdown.html`). A holos page's source
 is mostly shortcodes, so `layouts/_partials/cli-markdown.html` rewrites each
 into Markdown first: a readfile becomes the file in a code fence, a tab its

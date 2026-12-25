@@ -9,7 +9,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Holos offers a robust configuration layer that lets your existing SRE, platform and product teams add the dashboards and alerts they need most.
 title: Monitoring
-type: capabilities
+type: foundation
 vendors: []
 weight: 10
 ---

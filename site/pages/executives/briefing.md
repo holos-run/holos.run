@@ -35,7 +35,7 @@ The parts of the foundation are integrated, so they change together. When a need
 arrives, such as post-quantum encryption, Holos distributes the change once,
 integrated with every vendor's work.
 
-{{< capabilities compact="true" >}}
+{{< foundation compact="true" >}}
 
 ## Who is behind it
 

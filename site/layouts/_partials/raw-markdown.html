@@ -4,13 +4,13 @@
      bundle. The holos docs, published from holos-run/holos under /docs/holos/,
      are made of shortcodes, which cli-markdown.html turns into Markdown;
      site-shortcodes-markdown.html does the same for the site's own. A
-     foundation page is the whole page, from capabilities/markdown.html. A
+     foundation page is the whole page, from foundation/markdown.html. A
      page go generate wrote names its source. */ -}}
 {{- $body := .RawContent -}}
 {{- if or (eq .Path "/docs/holos") (strings.HasPrefix .Path "/docs/holos/") -}}
   {{- $body = partial "cli-markdown.html" . -}}
-{{- else if and .IsPage (eq .Type "capabilities") -}}
-  {{- $body = partial "capabilities/markdown.html" . -}}
+{{- else if and .IsPage (eq .Type "foundation") -}}
+  {{- $body = partial "foundation/markdown.html" . -}}
 {{- end -}}
 {{- $page := . -}}
 {{- $body = partial "site-shortcodes-markdown.html" $body -}}

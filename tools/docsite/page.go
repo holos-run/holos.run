@@ -88,9 +88,14 @@ func (pg *page) keyLine(key string) int {
 	return 1
 }
 
-func (pg *page) isCapability() bool {
+// oldFoundationType is the type of a foundation page in a release made before
+// the type was named foundation. The page reaches the site with the new type.
+// It goes once sources.cue pins no such release.
+const oldFoundationType = "capabilities"
+
+func (pg *page) isFoundation() bool {
 	t, _ := pg.fm["type"].(string)
-	return t == "capabilities"
+	return t == "foundation" || t == oldFoundationType
 }
 
 // transform applies the contract to one entry. It reports false when the
@@ -108,7 +113,7 @@ func (b *builder) transform(e *entry) (File, bool) {
 	}
 	pg := e.page
 	f.Page = true
-	f.Capability = pg.isCapability()
+	f.Foundation = pg.isFoundation()
 	fm := make(map[string]any, len(pg.fm)+2)
 	for k, v := range pg.fm {
 		if k != "docsite" {
@@ -147,8 +152,8 @@ func (b *builder) transform(e *entry) (File, bool) {
 		outcome, _ := fm["outcome"].(string)
 		switch {
 		case desc || sum:
-		case f.Capability && strings.TrimSpace(outcome) != "":
-			// A capability page's summary is its outcome.
+		case f.Foundation && strings.TrimSpace(outcome) != "":
+			// A foundation page's summary is its outcome.
 			fm["summary"] = outcome
 		default:
 			if s := inferSummary(body); s != "" {
@@ -156,8 +161,9 @@ func (b *builder) transform(e *entry) (File, bool) {
 			}
 		}
 	}
-	if f.Capability {
-		b.checkCapability(e.repo, pg)
+	if f.Foundation {
+		fm["type"] = "foundation"
+		b.checkFoundation(e.repo, pg)
 	}
 	if len(b.problems) > nproblems {
 		return f, false
