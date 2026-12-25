@@ -88,14 +88,9 @@ func (pg *page) keyLine(key string) int {
 	return 1
 }
 
-// oldFoundationType is the type of a foundation page in a release made before
-// the type was named foundation. The page reaches the site with the new type.
-// It goes once sources.cue pins no such release.
-const oldFoundationType = "capabilities"
-
 func (pg *page) isFoundation() bool {
 	t, _ := pg.fm["type"].(string)
-	return t == "foundation" || t == oldFoundationType
+	return t == "foundation"
 }
 
 // transform applies the contract to one entry. It reports false when the
@@ -162,7 +157,6 @@ func (b *builder) transform(e *entry) (File, bool) {
 		}
 	}
 	if f.Foundation {
-		fm["type"] = "foundation"
 		b.checkFoundation(e.repo, pg)
 	}
 	if len(b.problems) > nproblems {

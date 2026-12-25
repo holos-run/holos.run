@@ -539,23 +539,6 @@ func TestFoundation(t *testing.T) {
 	}
 }
 
-// TestOldFoundationType checks that a page of a release with the older type is
-// a foundation page, and reaches the site with the new type.
-func TestOldFoundationType(t *testing.T) {
-	res := build(t, map[string]string{
-		"docs/_index.md": "---\ndocsite: true\ntitle: Docs\n---\n",
-		"docs/cap.md": "---\ntype: capabilities\ntitle: Cap\ngroup: g\noutcome: o\nplanned: true\ncomponents: []\nprojects: []\nvendors: []\n---\n" +
-			"## What it does\n\nx\n\n## How Holos delivers it\n\nx\n\n## Evidence\n\nx\n",
-	})
-	if got := problems(res); len(got) > 0 {
-		t.Fatalf("problems:\n%s", strings.Join(got, "\n"))
-	}
-	f := file(t, res, "docs/cap.md")
-	if !f.Foundation || f.URL != "/foundation/cap/" || f.FrontMatter["type"] != "foundation" {
-		t.Errorf("foundation %v of type %v at %s, want true of type foundation at /foundation/cap/", f.Foundation, f.FrontMatter["type"], f.URL)
-	}
-}
-
 func TestSplitCodeSpans(t *testing.T) {
 	tests := []struct {
 		in   string
