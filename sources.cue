@@ -43,8 +43,8 @@ sources: {
 	}
 	"secrets-manager": {
 		repo:   "holos-run/secrets-manager"
-		tag:    "v0.21.1"
-		commit: "3a9cae5bff9c09a8198d0709b4f2021063887767"
+		tag:    "v0.23.1"
+		commit: "02baf540e968b3257aa7e1bb6b8dc5ae9914497a"
 		docs: [{path: "docs/user"}]
 	}
 }
