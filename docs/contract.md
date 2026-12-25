@@ -85,8 +85,7 @@ error. Use `_index.md` for a directory that holds more pages.
 A page with `type: foundation` in its front matter is a foundation page: it
 describes one part of the foundation that capabilities and controls stand on.
 The site publishes it at `/foundation/<name>/`, where `<name>` is the file
-name without `.md`. The older name of the type, `capabilities`, still works
-until the site takes a release of each source with the new one.
+name without `.md`.
 
 Its front matter must have each of these keys. A list may be empty, but the
 key must be there.
@@ -132,7 +131,7 @@ day, after a maintainer merges the pull request that bumps the source.
 Add the tool to the `go.mod` of the source:
 
 ```sh
-go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@v0.6.0
+go get -tool github.com/holos-run/holos.run/tools/cmd/docsite@v0.7.0
 ```
 
 The tool is in the module `github.com/holos-run/holos.run/tools`, in the
