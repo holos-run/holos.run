@@ -1,0 +1,21 @@
+{{/* The parts of the foundation grouped by verb, then the platform group,
+     each with its outcome. Takes the heading level of the groups, 2 or 3,
+     so it sits on the Foundation page and inside a landing page section. */ -}}
+{{ $data := partial "foundation/data.html" . -}}
+{{ $level := .level | default 2 | int -}}
+<div class="hr-foundation">
+{{ range $data.groups -}}
+  <section class="hr-foundation__group" aria-labelledby="group-{{ .slug }}">
+    {{ printf "<h%d id=\"group-%s\">%s</h%d>" $level .slug .title $level | safeHTML }}
+    <ul class="hr-foundation__list">
+    {{ range .parts -}}
+      {{ $c := index $data.parts . -}}
+      <li class="hr-foundation__item">
+        <a class="hr-foundation__name" href="{{ printf "/foundation/%s/" $c.slug | relURL }}">{{ $c.name }}</a>
+        <p class="hr-foundation__outcome">{{ $c.outcome }}</p>
+      </li>
+    {{ end -}}
+    </ul>
+  </section>
+{{ end -}}
+</div>

@@ -1,11 +1,11 @@
-{{/* One foundation page, from a page of type capabilities
+{{/* One foundation page, from a page of type foundation
      (site/README.md, Foundation): what it does, who builds it, how Holos
      delivers it, and the evidence. The front matter gives the outcome, the
      projects, the vendors and the components; the body's three sections,
-     which capabilities/prose.html splits, give the prose. */ -}}
+     which foundation/prose.html splits, give the prose. */ -}}
 {{ define "main" -}}
 {{ $c := .Params -}}
-{{ $prose := partial "capabilities/prose.html" . -}}
+{{ $prose := partial "foundation/prose.html" . -}}
 <div class="container hr-page td-content">
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ $c.outcome }}</p>

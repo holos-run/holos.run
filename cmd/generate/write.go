@@ -93,7 +93,7 @@ func plan(s pins.Source, files []docsite.File, out, pages string) ([]output, err
 			return nil, fmt.Errorf("%s: docs directory %q is not pinned", f.Source, f.Dir)
 		}
 		var rel string
-		if f.Capability {
+		if f.Foundation {
 			name := strings.TrimSuffix(strings.TrimPrefix(f.URL, "/foundation/"), "/")
 			if !safePath(name) || strings.Contains(name, "/") {
 				return nil, fmt.Errorf("%s: foundation page URL %s is not /foundation/<name>/", f.Source, f.URL)

@@ -13,7 +13,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: A developer publishes a site or runs a stack in their own project, with one call, inside the platform's guard rails.
 title: Developer delivery
-type: capabilities
+type: foundation
 vendors: []
 weight: 10
 ---

@@ -100,11 +100,11 @@ func TestCheckBroken(t *testing.T) {
 			want:    "docs/_index.md:8: link ../main.go: main.go does not exist",
 		},
 		{
-			name: "capability page without vendors",
-			changes: map[string]string{"docs/capabilities/storage.md": "---\ntype: capabilities\ntitle: Storage\ngroup: platform\n" +
+			name: "foundation page without vendors",
+			changes: map[string]string{"docs/foundation/storage.md": "---\ntype: foundation\ntitle: Storage\ngroup: platform\n" +
 				"outcome: Volumes.\nplanned: true\ncomponents: []\nprojects: []\n---\n\n" +
 				"## What it does\n\nx\n\n## How Holos delivers it\n\nx\n\n## Evidence\n\nx\n"},
-			want: "docs/capabilities/storage.md:1: capability page has no vendors",
+			want: "docs/foundation/storage.md:1: foundation page has no vendors",
 		},
 	}
 	for _, tt := range tests {

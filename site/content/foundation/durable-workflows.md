@@ -16,7 +16,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Teams run long-lived workflows that survive restarts, with each team's namespace and workers kept apart.
 title: Durable workflows
-type: capabilities
+type: foundation
 vendors:
   - name: Temporal Technologies
     offer: Temporal Cloud

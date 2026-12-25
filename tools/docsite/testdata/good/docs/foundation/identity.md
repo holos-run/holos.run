@@ -1,5 +1,5 @@
 ---
-type: capabilities
+type: foundation
 title: Identity for people and agents
 group: secure
 outcome: People sign in through one identity provider.

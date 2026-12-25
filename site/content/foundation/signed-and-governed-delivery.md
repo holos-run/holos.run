@@ -19,7 +19,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: Argo CD syncs a cluster only from commits signed by a trusted key, and images are stored in a registry inside the platform.
 title: Signed and governed delivery
-type: capabilities
+type: foundation
 vendors:
   - name: Akuity
     offer: Akuity Platform

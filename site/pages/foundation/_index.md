@@ -14,4 +14,4 @@ The page of each part says what it does, who builds it, how Holos delivers it
 and the evidence it leaves. The list is built from the distro's CUE, never
 written by hand.
 
-{{< capabilities level="2" >}}
+{{< foundation level="2" >}}

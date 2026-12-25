@@ -9,7 +9,7 @@ source_ref: v0.4.0
 source_repo: holos-run/distro
 summary: 'Planned: a contract stating each control the platform claims, and one schema for the evidence that it holds.'
 title: Controls contract and evidence
-type: capabilities
+type: foundation
 vendors: []
 weight: 10
 ---
