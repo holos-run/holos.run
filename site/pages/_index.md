@@ -48,8 +48,8 @@ cryptography of its own.
 The [capabilities](/capabilities/) on top of it are commercial. Two are for
 sale: [preview environments](/capabilities/#preview-environments), a running
 copy of an app for each pull request, and [static
-sites](/capabilities/#static-sites), published at a link that only the people
-you choose can open.
+sites](/capabilities/#static-sites), which the people you choose open with their
+sign-in.
 
 A single vendor's software package cannot configure itself because it must
 operate in the context of the whole platform. Holos distributes the integration
