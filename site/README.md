@@ -174,9 +174,10 @@ uses for its jobs.
 
 On the site, a capability is something a platform team offers and a project
 uses, and a control is something that is true of the whole platform.
-`pages/capabilities/_index.md`, at `/capabilities/`, says so. What both stand
-on, such as identity or the network, is the foundation. Do not call a part of
-it a capability.
+`pages/capabilities/_index.md`, at `/capabilities/`, says so. It lists the
+capabilities that are for sale, and the site offers no other: list one there
+only when it is built and works. What both stand on, such as identity or the
+network, is the foundation. Do not call a part of it a capability.
 
 A part of the foundation is a page of type `foundation` at
 `/foundation/<slug>/`, in the form of the contract's foundation pages: `title`, `group`,

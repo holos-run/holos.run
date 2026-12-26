@@ -15,6 +15,13 @@ Operations LLC. There is no Contributor License Agreement: contributors sign
 off each commit under the
 [Developer Certificate of Origin](/blog/developer-certificate-of-origin/).
 
+## Capabilities
+
+The [capabilities](/capabilities/) are sold under a commercial agreement, apart
+from the distribution. The distribution's releases up to `v0.5.0` hold capability
+files. Those files were published under the Apache License 2.0 and stay under
+it. The distribution is becoming the open source foundation alone.
+
 ## The projects Holos integrates
 
 Holos integrates other open source projects. Each ships under its own license,
