@@ -55,8 +55,8 @@ for good or until a date. Publishing again replaces the site at
 the same link.
 
 **What the platform team controls.** It decides which projects may publish, and
-whether a page may keep data in the reader's browser. Every site is behind the
-company's own sign-in.
+whether a page may keep data in the reader's browser. Readers open a site with
+the company's own sign-in.
 
 **The limits today.**
 
