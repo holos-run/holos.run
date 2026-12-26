@@ -70,7 +70,7 @@ current API is v1beta1. To learn it on its own, follow the
 ## Preview environments
 
 [Preview environments](/capabilities/#preview-environments) are a commercial
-capability: a running copy of your app for each pull request. They are not part
-of the open source distribution, and there is no public sign-up.
+capability: a running copy of your app for each pull request. There is no public
+sign-up.
 
 To see one, or to ask for access, [book a briefing]({{< param booking_url >}}).
