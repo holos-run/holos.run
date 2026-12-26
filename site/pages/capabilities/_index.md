@@ -1,10 +1,74 @@
 ---
-title: "Capabilities and controls"
-linkTitle: "Capabilities"
+title: "Capabilities"
 description: >
-  A capability is something a platform team offers and a project uses. A
-  control is something that is true of the whole platform.
+  Two commercial capabilities for the teams on your platform: a preview
+  environment for each pull request, and static sites behind your sign-in.
 ---
+
+A capability is something a platform team offers and a project uses. Two are
+for sale. Both run today on one of [the project's own clusters](/clusters/):
+
+- [Preview environments](#preview-environments): a running copy of your app for
+  each pull request.
+- [Static sites](#static-sites): a page or a folder, published at a private
+  link.
+
+Capabilities are commercial. The [distribution](/docs/distro/) under them is the
+open source [foundation](/foundation/).
+
+## Preview environments
+
+Each pull request of a connected GitHub repository gets a running copy of the
+app, so a reviewer opens the change itself and not only its diff.
+
+**What a team can do.** The team describes its app once, in one recipe file in
+the repository. From then on, a comment on each pull request holds the link to
+its preview. The project's members open it after they sign in, and nobody else
+can. A new commit replaces what runs, and the preview goes when the pull request
+closes.
+
+**What the platform team controls.** It decides which projects may have
+previews and which GitHub organizations they may connect. It also sets how many
+previews run at once, where their images may come from, and which hosts outside
+the cluster they may reach.
+
+**The limits today.**
+
+- It works with GitHub only.
+- Your own build makes the images, and pushes a public image for each commit.
+- The pull request's branch is in the repository itself. A pull request from a
+  fork gets no preview.
+- The author may push to the repository, or is on the platform team's list. For
+  anyone else, a maintainer adds a label first.
+
+**[Book a briefing about preview environments]({{< param booking_url >}})**
+
+## Static sites
+
+A person asks Claude to publish a page or a folder, such as a report, a
+prototype or a set of docs, and gets a link to share. A program can publish the
+same way.
+
+**What a team can do.** The project's members open the site after they sign in.
+Its owners and editors publish it, and can let in more people by email address,
+for good or until a date. Publishing again replaces the site at
+the same link.
+
+**What the platform team controls.** It decides which projects may publish, and
+whether a page may keep data in the reader's browser. Every site is behind the
+company's own sign-in.
+
+**The limits today.**
+
+- A site is files alone, with no server program behind it: at most 1,000 files
+  and 10 MiB in all.
+- A person named by email needs an account on the platform. Holos sends no
+  invitation.
+- A site keeps no older versions. Its source stays with the team.
+
+**[Book a briefing about static sites]({{< param booking_url >}})**
+
+## A capability and a control
 
 A capability is something a platform team offers to product teams who claim
 projects that host the capability. Its CUE definition holds a contract, access
@@ -17,8 +81,6 @@ A control is something that is true of the whole platform. The platform team
 turns it on, and it then holds for everyone, whether they know about it or
 not.
 
-## A capability and a control
-
 The test is whether a project uses it.
 
 | | Capability | Control |
@@ -28,11 +90,6 @@ The test is whether a project uses it.
 | Settings | One set for the cluster configured by platform engineers, and one set for projects configured by project owners | One set for the cluster |
 | Access rules | Which humans and agents may access resources provided by the capability. Managed by Google Docs style sharing rules. | None, since it applies to everyone |
 | Result | What product teams produce in their projects | Evidence the platform conforms to policy controls, or findings where it does not |
-
-**An example of a capability: static sites.** A product engineer asks a coding
-agent to publish a folder of pages. The agent publishes it through the
-cluster's MCP connector, and the site is open to the members of the project,
-behind sign-in. The platform team decides which projects may publish.
 
 **An example of a control: signed changes only.** Argo CD syncs a cluster only
 when a trusted key signed the newest commit. No project asks for this or can
@@ -46,19 +103,20 @@ identity, certificates, the network, signed delivery and the like. A static
 site uses the foundation's sign-in, network and registry, and its author sets
 up none of them. A control is mostly a setting of the foundation's components.
 
-The distribution is the foundation together with the capability definitions
-that ship in it. Today nearly all of it is foundation. Capabilities are added
-on top over time.
+The distribution is the open source foundation, and the capabilities are
+commercial. Up to `v0.5.0` its releases hold capability files too. It is
+becoming the foundation alone, and the [License](/license/) page says what that
+means for the files already published.
 
 ## How Holos helps with both
 
 | Step | What works today | What is planned |
 | --- | --- | --- |
-| Set it up | The platform engineer sets the values of the cluster in CUE, in git, and `cue vet` checks them before a merge | Packages of capabilities and controls to import |
+| Set it up | The platform engineer sets the values of the cluster in CUE, in git, and `cue vet` checks them before a merge | Packages of controls to import |
 | Turn it on | Argo CD applies it, and only from a signed commit | |
-| Limit a capability | The platform team offers it to every project or only to those it names | A project's owner enables it in the console |
-| Use a capability | Static sites, through a coding agent or a program | Forms in the Holos Console, and more capabilities over time |
-| Show that it works | A project's members see the sites it made, and git holds the history of every setting | Daily counts of use, and evidence from the live cluster that a control holds |
+| Limit a capability | The platform team offers it to every project or only to those it names | |
+| Use a capability | Preview environments, from a pull request, and static sites, through Claude or a program | |
+| Show that it works | A project's members see its previews and its sites, and git holds the history of the platform team's settings | Evidence from the live cluster that a control holds |
 
 A contract that states each control, and a schema for its evidence, are
 planned too: [Controls contract and
