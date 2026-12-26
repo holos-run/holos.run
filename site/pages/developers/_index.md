@@ -6,7 +6,7 @@ description: >
 
 Holos is a Kubernetes platform written in CUE. You can try it today on your
 own machine, with no account with us and no access from us. This page says where to
-start, and who can use a cluster with preview environments today.
+start, and how to ask for preview environments, which are commercial.
 
 ## Start with your coding agent
 
@@ -67,12 +67,10 @@ current API is v1beta1. To learn it on its own, follow the
 [CLI tutorial](/docs/holos/v1beta1/tutorial/overview/), or start at the
 [CLI docs](/docs/holos/).
 
-## Preview environments: who can use them today
+## Preview environments
 
-Preview environments run on the project's own clusters ([Where Holos runs](/clusters/)).
-Today a person can use them only once the maintainer adds them as a member of
-the cluster `marina`. There is no public sign-up.
+[Preview environments](/capabilities/#preview-environments) are a commercial
+capability: a running copy of your app for each pull request. There is no public
+sign-up.
 
-To ask for access, [book a briefing]({{< param booking_url >}}), or
-[open an issue](https://github.com/holos-run/distro/issues/new) on
-holos-run/distro and say what you want to try.
+To see one, or to ask for access, [book a briefing]({{< param booking_url >}}).
