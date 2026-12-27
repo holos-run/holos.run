@@ -1,6 +1,6 @@
 ---
 title: "Security"
-description: "How to report a vulnerability, how commits and releases are signed, and how to check a commercial image."
+description: "How to report a vulnerability, how commits and releases are signed, and which keys sign the packages and images."
 ---
 
 ## Report a vulnerability
@@ -64,6 +64,27 @@ it. How to sign off is in the
 - The Substrate and kagent forks the platform builds from are pinned to full
   commit SHAs, never to a tag or a branch
   ([`docs/forks.md`](https://github.com/holos-run/distro/blob/main/docs/forks.md#pins)).
+
+## Foundation packages
+
+The open source foundation is released as signed CUE module packages from
+[holos-run/foundation](https://github.com/holos-run/foundation). Nothing is
+released yet.
+
+Holos signs these packages with a key of its own, which signs no commercial
+software. The public key is [`holos-foundation.pub`](/keys/holos-foundation.pub).
+Its SHA-256 is:
+
+```text
+b7556864d2726c452ed5943828d5d5b959b92cb71efbd03f85d514cfc009fba7
+```
+
+Download the key and compare its SHA-256 with the one above:
+
+```shell
+curl -fsSLO https://holos.run/keys/holos-foundation.pub
+sha256sum holos-foundation.pub
+```
 
 ## Commercial images
 
