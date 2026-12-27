@@ -1,6 +1,6 @@
 ---
 title: "Security"
-description: "How to report a vulnerability, and how commits and releases are signed."
+description: "How to report a vulnerability, how commits and releases are signed, and how to check a commercial image."
 ---
 
 ## Report a vulnerability
@@ -64,3 +64,37 @@ it. How to sign off is in the
 - The Substrate and kagent forks the platform builds from are pinned to full
   commit SHAs, never to a tag or a branch
   ([`docs/forks.md`](https://github.com/holos-run/distro/blob/main/docs/forks.md#pins)).
+
+## Commercial images
+
+The Holos API is commercial software and not open source. Your use of it is
+governed by your agreement with Holos Distributes, Inc. You can check that an
+image of it comes from us.
+
+Holos signs the digest of each release with a key of its own, and sends nothing to
+a public log. The public key is [`holos-commercial.pub`](/keys/holos-commercial.pub).
+Its SHA-256 is:
+
+```text
+201d9e096aeba83069ea3d08fd416d1bf17573914894a418b3d9a8fb841489be
+```
+
+Download the key and compare its SHA-256 with the one above:
+
+```shell
+curl -fsSLO https://holos.run/keys/holos-commercial.pub
+sha256sum holos-commercial.pub
+```
+
+Then check the image by its digest, with
+[cosign](https://github.com/sigstore/cosign) 3:
+
+```shell
+cosign verify --key holos-commercial.pub --insecure-ignore-tlog=true \
+  ghcr.io/holos-run/holos-api@sha256:<digest>
+```
+
+`--insecure-ignore-tlog=true` tells cosign that the signature is in no public log,
+which is so by design. The signature is still checked against the key, and a
+changed image or another key fails. Install the image by the digest that you
+checked, since a tag can name another image later.
