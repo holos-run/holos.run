@@ -1,7 +1,42 @@
 ---
 title: "About"
-description: "Who is behind Holos, how it is used today, and how to reach the maintainer."
+description: >
+  The Holos foundation: a trusted, digitally signed, holistic integration of
+  mature projects that supports advanced agentic AI capabilities and workflows.
 ---
+
+## The Holos foundation
+
+The Holos foundation is a trusted, digitally signed, holistic integration of
+mature projects. It supports the delivery of advanced agentic AI capabilities
+and workflows on Kubernetes offered through a commercial subscription model.
+
+- **Mature projects.** Holos builds on open source projects such as Argo CD,
+  cert-manager, Cilium and Istio. The [Foundation](/foundation/) page lists each
+  one, what it does and who builds it.
+- **A holistic integration.** The projects are configured to work together, as one
+  platform: identity, certificates, the network, secrets, monitoring and
+  delivery. Your platform team builds on the result instead of assembling it.
+- **Digitally signed.** Every commit to the foundation's repository is signed.
+  Each package will be signed too when it is released, with a key of the
+  foundation's own. The public key is on the
+  [Security](/security/#foundation-packages) page.
+- **Ready for agents.** Agents run in sandboxes, and the tools they call over MCP
+  sit behind [a proxy that checks who is
+  calling](/foundation/agent-and-mcp-control/). The [capabilities](/capabilities/)
+  that product teams and their coding agents use stand on the foundation.
+
+### Where it stands today
+
+- The foundation is open source and freely available.
+- The packages in the foundation are built in the repository
+  [holos-run/foundation](https://github.com/holos-run/foundation).
+- Holos is built and tested on Dell Intel servers on premises ([Where Holos
+  runs](/clusters/)). The reference platform operates on all conformant
+  Kubernetes clusters, including EKS, GKE, AKS.
+
+How it is licensed is on the [License](/license/) page, and how it handles
+security on the [Security](/security/) page.
 
 ## Who is behind Holos
 
@@ -20,37 +55,22 @@ Open Infrastructure Services, Jeff's company, stewards Holos.
 
 ## Use in production
 
-The maintainer's statement, which the repository cannot show:
+The maintainer's statement:
 
 > Holos is used in production. A neocloud's platform team has used Holos since
 > 2025 to spin up clusters and resources for its customers. A large enterprise
 > has deployed Holos to integrate vendor software and acquired businesses into
 > its platform efficiently and smoothly, and has decided to integrate future
-> acquisitions, both vendor software and other assets, using Holos. This
-> repository, the Holos distro, packages that approach as a distribution.
+> acquisitions, both vendor software and other assets, using Holos. The Holos
+> foundation distribution packages that approach.
 
 Neither user is named here. "Holos" in the statement is the `holos` tool and
 the Bank of Holos reference platform, which the distribution is built from.
 Both have run in production platforms since late 2024 and early 2025.
-
-## The distribution today
-
-- It is one maintainer's project: every commit has the same author.
-- Its repository, [holos-run/distro](https://github.com/holos-run/distro), was
-  created in October 2026.
-- It is released as signed tags, `v0.1.0` and `v0.2.0` so far, with notes in
-  [`docs/releases/`](https://github.com/holos-run/distro/tree/main/docs/releases).
-- It is built and tested on Talos clusters on the project's own hardware
-  ([Where Holos runs](/clusters/)). It has not run on a cloud yet.
-- Its contracts still change between commits, with no deprecation period.
-
-[`AGENTS.md`](https://github.com/holos-run/distro/blob/main/AGENTS.md) says how to check each of these in the repository.
-How it is licensed is on the [License](/license/) page, and how it handles
-security on the [Security](/security/) page.
 
 ## Contact
 
 - [Book a briefing]({{< param booking_url >}}) with Jeff McCune.
 - [Jeff McCune on LinkedIn](https://www.linkedin.com/in/jeffmccune).
 - Ask in the open on [Discord](https://discord.gg/JgDVbNpye7) or
-  [GitHub](https://github.com/holos-run/distro).
+  [GitHub](https://github.com/holos-run/foundation).
