@@ -31,9 +31,9 @@ and workflows on Kubernetes offered through a commercial subscription model.
 - The foundation is open source and freely available.
 - The packages in the foundation are built in the repository
   [holos-run/foundation](https://github.com/holos-run/foundation).
-- Holos is built and tested on Dell Intel servers on premises.
-  hardware ([Where Holos runs](/clusters/)).  The reference platform operates
-  on all conformant Kubernetes clusters, including EKS, GKE, AKS.
+- Holos is built and tested on Dell Intel servers on premises ([Where Holos
+  runs](/clusters/)). The reference platform operates on all conformant
+  Kubernetes clusters, including EKS, GKE, AKS.
 
 How it is licensed is on the [License](/license/) page, and how it handles
 security on the [Security](/security/) page.
