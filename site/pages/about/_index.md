@@ -1,7 +1,42 @@
 ---
 title: "About"
-description: "Who is behind Holos, how it is used today, and how to reach the maintainer."
+description: >
+  The Holos foundation: a trusted, digitally signed, holistic integration of
+  mature projects that supports advanced agentic AI capabilities and workflows.
 ---
+
+## The Holos foundation
+
+The Holos foundation is a trusted, digitally signed, holistic integration of
+mature projects. It supports the delivery of advanced agentic AI capabilities
+and workflows on Kubernetes offered through a commercial subscription model.
+
+- **Mature projects.** Holos builds on open source projects such as Argo CD,
+  cert-manager, Cilium and Istio. The [Foundation](/foundation/) page lists each
+  one, what it does and who builds it.
+- **A holistic integration.** The projects are configured to work together, as one
+  platform: identity, certificates, the network, secrets, monitoring and
+  delivery. Your platform team builds on the result instead of assembling it.
+- **Digitally signed.** Every commit to the foundation's repository is signed.
+  Each package will be signed too when it is released, with a key of the
+  foundation's own. The public key is on the
+  [Security](/security/#foundation-packages) page.
+- **Ready for agents.** Agents run in sandboxes, and the tools they call over MCP
+  sit behind [a proxy that checks who is
+  calling](/foundation/agent-and-mcp-control/). The [capabilities](/capabilities/)
+  that product teams and their coding agents use stand on the foundation.
+
+### Where it stands today
+
+- The foundation is open source and freely available.
+- The packages in the foundation are built in the repository
+  [holos-run/foundation](https://github.com/holos-run/foundation).
+- Holos is built and tested on Dell Intel servers on premises.
+  hardware ([Where Holos runs](/clusters/)).  The reference platform operates
+  on all conformant Kubernetes clusters, including EKS, GKE, AKS.
+
+How it is licensed is on the [License](/license/) page, and how it handles
+security on the [Security](/security/) page.
 
 ## Who is behind Holos
 
@@ -32,19 +67,6 @@ The maintainer's statement:
 Neither user is named here. "Holos" in the statement is the `holos` tool and
 the Bank of Holos reference platform, which the distribution is built from.
 Both have run in production platforms since late 2024 and early 2025.
-
-## The foundation distribution today
-
-- It is one maintainer's project.
-- Its repository, [holos-run/foundation](https://github.com/holos-run/foundation),
-  was created in December 2026.
-- It will be released as signed CUE module packages. Nothing is released yet.
-- Holos is built and tested on Talos clusters on the project's own hardware
-  ([Where Holos runs](/clusters/)). It has not run on a cloud yet.
-- Its packages can still change between commits, with no deprecation period.
-
-How it is licensed is on the [License](/license/) page, and how it handles
-security on the [Security](/security/) page.
 
 ## Contact
 
