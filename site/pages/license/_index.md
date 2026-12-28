@@ -1,32 +1,43 @@
 ---
 title: "License"
-description: "The licenses of the Holos distribution, the holos CLI and the projects they integrate."
+description: "The licenses of the Holos foundation, the programs of Holos and the projects they integrate."
 ---
 
 ## Holos
 
-| Project | License | Where it says so |
+| Project | License | Repository |
 | --- | --- | --- |
-| The Holos distribution, [holos-run/distro](https://github.com/holos-run/distro) | Apache License 2.0 | [`LICENSE`](https://github.com/holos-run/distro/blob/main/LICENSE), [`NOTICE`](https://github.com/holos-run/distro/blob/main/NOTICE) |
-| The `holos` CLI, [holos-run/holos](https://github.com/holos-run/holos) | Apache License 2.0 | [`LICENSE`](https://github.com/holos-run/holos/blob/main/LICENSE) |
+| The Holos foundation, [holos-run/foundation](https://github.com/holos-run/foundation) | [Apache License 2.0](https://github.com/holos-run/foundation/blob/main/LICENSE) | Public |
+| The `holos` CLI, [holos-run/holos](https://github.com/holos-run/holos) | [Apache License 2.0](https://github.com/holos-run/holos/blob/main/LICENSE) | Public |
+| The API contracts and their Go client code, [holos-run/api](https://github.com/holos-run/api) | Apache License 2.0 | Private |
+| The Holos API server, [holos-run/holos-api](https://github.com/holos-run/holos-api) | Commercial | Private |
+| The Holos broker, the agent that runs on your cluster, [holos-run/agent](https://github.com/holos-run/agent) | Commercial | Private |
+| The capabilities, [holos-run/capabilities](https://github.com/holos-run/capabilities) | Commercial | Private |
+| The Holos console, [holos-run/console](https://github.com/holos-run/console) | Commercial | Private |
 
-The distribution's `NOTICE` names the copyright holder, Open Infrastructure
-Operations LLC. There is no Contributor License Agreement: contributors sign
-off each commit under the
+Commercial software is copyright Holos Distributes, Inc., all rights reserved.
+Your use of it is governed by your agreement with Holos Distributes, Inc.
+
+There is no Contributor License Agreement: contributors to the open source
+projects sign off each commit under the
 [Developer Certificate of Origin](/blog/developer-certificate-of-origin/).
+
+### Access to private repositories
+
+Access to the private repositories is available to customers upon request.
+GitHub answers "not found" on their links until you have access. To ask for it,
+[contact us](/about/#contact).
 
 ## Capabilities
 
 The [capabilities](/capabilities/) are sold under a commercial agreement, apart
-from the distribution. The distribution's releases up to `v0.5.0` hold capability
-files. Those files were published under the Apache License 2.0 and stay under
-it. The distribution is becoming the open source foundation alone.
+from the foundation.
 
 ## The projects Holos integrates
 
 Holos integrates other open source projects. Each ships under its own license,
-and Holos does not change it. The distribution renders each project's own
-published releases wherever it can, pinned to exact versions.
+and Holos does not change it. Holos uses each project's own published releases
+wherever it can, pinned to exact versions.
 
 Some projects are built from forks in the holos-run organization, which carry
 changes upstream has not taken yet. Each fork keeps its upstream's license.
@@ -37,5 +48,5 @@ changes upstream has not taken yet. Each fork keeps its upstream's license.
 | [holos-run/kagent](https://github.com/holos-run/kagent) | [kagent-dev/kagent](https://github.com/kagent-dev/kagent) | Apache-2.0 |
 
 holos-run publishes images built from the Substrate and kagent forks, and a
-Temporal server image built in the distribution's own repository, to
-`ghcr.io/holos-run`. Each is under the license of the project it is built from.
+Temporal server image, to `ghcr.io/holos-run`. Each is under the license of the
+project it is built from.

@@ -104,9 +104,7 @@ site uses the foundation's sign-in, network and registry, and its author sets
 up none of them. A control is mostly a setting of the foundation's components.
 
 The distribution is the open source foundation, and the capabilities are
-commercial. Up to `v0.5.0` its releases hold capability files too. It is
-becoming the foundation alone, and the [License](/license/) page says what that
-means for the files already published.
+commercial. The [License](/license/) page says how each is licensed.
 
 ## How Holos helps with both
 
