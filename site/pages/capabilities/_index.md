@@ -16,6 +16,24 @@ for sale. Both run today on one of [the project's own clusters](/clusters/):
 Capabilities are commercial. The [distribution](/docs/distro/) under them is the
 open source [foundation](/foundation/).
 
+## How a team gets a project
+
+Product engineers ask a platform team for the same things again and again: a
+project, access for a colleague, a preview, a place to publish. With Holos, the
+platform team answers those requests once.
+
+- **The platform engineer starts.** They install the platform broker, one program
+  on each cluster. In git they set who may claim a project, how many, and which
+  capabilities are offered.
+- **The product engineer serves themselves.** They claim a project in the Holos
+  Console, or ask their coding agent to. The broker makes the project on the
+  cluster, within the rules of the platform team.
+- **The platform team stays in control.** The broker makes a project only for a
+  person whom the claim policy allows, and a project can use only what the team
+  offers.
+
+The broker and the console are commercial, as the capabilities are.
+
 ## Preview environments
 
 Each pull request of a connected GitHub repository gets a running copy of the
