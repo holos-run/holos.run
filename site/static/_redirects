@@ -185,6 +185,12 @@
 /docs/adr/0003-control-plane-service-contract/ https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
 /docs/distro/adr/0003-control-plane-service-contract https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
 /docs/distro/adr/0003-control-plane-service-contract/ https://github.com/holos-run/distro/blob/main/docs/adr/0003-control-plane-service-contract.md 301
+# The guide to the commercial packages. The README and the notes in each
+# released package name /packages/, and a released package never changes, so
+# keep this address. It is a 302, since the guide may move to a page of the
+# site.
+/packages                      https://github.com/holos-run/distro/blob/main/docs/install-packages.md 302
+/packages/                     https://github.com/holos-run/distro/blob/main/docs/install-packages.md 302
 # distro's page on the foundation was at capabilities/ up to v0.4.0.
 /docs/capabilities             /docs/distro/foundation/ 301
 /docs/capabilities/            /docs/distro/foundation/ 301

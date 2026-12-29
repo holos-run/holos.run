@@ -108,14 +108,18 @@ sha256sum holos-commercial.pub
 ```
 
 Then check the image by its digest, with
-[cosign](https://github.com/sigstore/cosign) 3:
+[cosign](https://github.com/sigstore/cosign) 3.1.7 or later:
 
 ```shell
-cosign verify --key holos-commercial.pub --insecure-ignore-tlog=true \
+cosign verify --key holos-commercial.pub --rekor-threshold=0 \
   ghcr.io/holos-run/holos-api@sha256:<digest>
 ```
 
-`--insecure-ignore-tlog=true` tells cosign that the signature is in no public log,
+`--rekor-threshold=0` tells cosign that the signature is in no public log,
 which is so by design. The signature is still checked against the key, and a
 changed image or another key fails. Install the image by the digest that you
 checked, since a tag can name another image later.
+
+The same key signs the CUE modules of the commercial packages. [The install
+guide](/packages/) says how to check a module, and which image has another
+signature.

@@ -15,8 +15,8 @@
 #   sitemap site/public/sitemap.xml: 165
 #   list site/testdata/urls.txt: 416
 #   list site/testdata/urls-blog.txt: 20
-#   list site/static/_redirects: 185
-# Total: 486
+#   list site/static/_redirects: 187
+# Total: 488
 /
 /about/
 /blog/
@@ -499,6 +499,8 @@
 /license/
 /markdown-page
 /markdown-page/
+/packages
+/packages/
 /post-quantum
 /post-quantum/
 /privacy/
