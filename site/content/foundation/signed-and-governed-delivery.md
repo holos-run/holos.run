@@ -18,7 +18,7 @@ projects:
   - name: Clair
     url: https://quay.github.io/clair/
 source_path: docs/foundation/signed-and-governed-delivery.md
-source_ref: v0.5.0
+source_ref: v0.6.0
 source_repo: holos-run/distro
 summary: Argo CD syncs a cluster only from commits signed by a trusted key, and images are stored in a registry inside the platform.
 title: Signed and governed delivery

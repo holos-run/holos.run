@@ -1,16 +1,23 @@
 ---
 source_path: docs/platform-broker.md
-source_ref: v0.5.0
+source_ref: v0.6.0
 source_repo: holos-run/distro
-summary: This guide is for a platform engineer who installs the platform broker on a cluster and did not build it. The broker connects one cluster to the Holos Console. When a person claims a project in the console, the broker makes the project's namespace on the cluster. When a person releases a project, the broker cuts access, and deletes the namespace after a hold.
+summary: 'This guide is for a platform engineer who installs the platform broker on a cluster and did not build it. The broker lets a platform team answer the many requests of product engineers without doing each one by hand. You set the rules once, in git: who may claim a project, how many, and what a project can use. Product engineers then serve themselves within them.'
 title: 'The platform broker: install, operate and uninstall'
 ---
 
 This guide is for a platform engineer who installs the platform broker on a
-cluster and did not build it. The broker connects one cluster to the Holos
+cluster and did not build it. The broker lets a platform team answer the many
+requests of product engineers without doing each one by hand. You set the
+rules once, in git: who may claim a project, how many, and what a project can
+use. Product engineers then serve themselves within them.
+
+The broker connects one cluster to the Holos
 Console. When a person claims a project in the console, the broker makes the
 project's namespace on the cluster. When a person releases a project, the
-broker cuts access, and deletes the namespace after a hold.
+broker cuts access, and deletes the namespace after a hold. It is the only
+part of Holos that you install to connect a cluster. Nothing of it runs in a
+project's namespace.
 
 You need a kubeconfig that is a cluster admin of the cluster, a checkout of
 the repository that Argo CD syncs, and the Cluster Admin role in your
@@ -41,12 +48,8 @@ error names what is missing.
 | `delegatedWrites.enabled: true`, with the audience of your cluster | `holos/clusters.cue` |
 | The broker's version and digest | `pins.holosBroker` |
 
-Three more things the render does not check:
+Two more things the render does not check:
 
-- **The project agent.** From 0.19.0 the broker puts no agent in a project it
-  makes. Name `holos-agent` and set `pins.holosAgent` all the same: the render
-  needs it on a cluster that names `kro`, and a release removes the agent an
-  older broker made.
 - **Constrained impersonation.** It needs Kubernetes 1.36 or later. On an
   older cluster set `constrainedImpersonation: false`. The broker then makes
   each root as itself, and the audit log names the broker and not the person.
@@ -57,7 +60,8 @@ Three more things the render does not check:
 
 ### 2. Register the cluster in the console
 
-Open **Clusters** in the console and choose **Register a cluster**. The new
+Open **Clusters** in the console and choose **Register a cluster**. As its ID, use
+the cluster's name in `holos/clusters.cue`: the render refuses another one. The new
 cluster is unmanaged: a name, and nothing more. Its page shows two values you
 need next:
 
@@ -66,6 +70,9 @@ need next:
   `organizations/example-bank/clusters/prod-1`
 
 ### 3. Set the site's values
+
+The broker is the signed module `packages.holos.run/broker`. Add it to your fork or
+your site directory first, as [Add the broker](/docs/distro/packages/#add-the-broker) says.
 
 In the cluster's entry in `holos/clusters.cue`, or in your site directory
 ([A site of your own](/docs/distro/sites/)), add `holos-broker` to `components` and set
@@ -95,7 +102,7 @@ broker: claimPolicy: {
 | `allowedEmails` | These addresses may claim too | none |
 | `maxProjectsPerPerson` | How many projects one person may hold on the cluster; 0 is no cap | 0 |
 | `maxProjects` | How many projects the cluster may hold; 0 is no cap | 0 |
-| `hold` | How long a released project is kept; at least `1h` | `720h`, 30 days |
+| `hold` | How long a released project is kept; at least `1h`, with the hours first, such as `1h30m` | `720h`, 30 days |
 
 With no domain and no address, nobody may claim. Always change the policy in
 git: Argo CD puts back a change made with kubectl.
@@ -114,14 +121,13 @@ broker: connector: {
 ```
 
 In `holos/pins/<cluster>.cue`, set the version and the digest of the broker's
-image. Each [release of holos-run/agent](https://github.com/holos-run/agent/releases)
-names the digest in its notes:
+image that the package installs. The file `CHANGELOG.md` of the package names both
+for each of its versions. Raise the pin together with the package:
 
 ```cue
-holosAgent: version: "0.18.0"
 holosBroker: {
-	version: "0.20.0"
-	digest:  "sha256:7e182f217333689b2bd331a37388a94ca53dee12d17c3f469a9b4a73a6d4ab94"
+	version: "0.39.1"
+	digest:  "sha256:73e2dc2ffa5dc5f1a80e572cf0bd3cefe4ee8a0052e470cce33925828afd9c89"
 }
 ```
 
@@ -153,15 +159,19 @@ Secret empty.
 3. Make sure that kubectl points at the cluster you enroll. The first broker
    to enroll fixes which cluster this is, by the UID of `kube-system`.
 4. Copy the commands from the console and run them in order, as they are.
-   The namespace is always `holos-broker`:
+   The namespace is `holos-system`. If the console's commands say `holos-broker`, they are for a
+   broker before v0.4.0 of its package: use only the URL, with the last command below.
 
    ```
-   kubectl create namespace holos-broker --dry-run=client -o yaml | kubectl apply --server-side=true -f -
-   kubectl wait --for=jsonpath='{.status.phase}'=Active namespace/holos-broker --timeout=60s
-   kubectl apply -n holos-broker --server-side=true -f <the one-time URL>
+   kubectl create namespace holos-system --dry-run=client -o yaml | kubectl apply --server-side=true -f -
+   kubectl wait --for=jsonpath='{.status.phase}'=Active namespace/holos-system --timeout=60s
+   kubectl apply -n holos-system --server-side=true -f <the one-time URL>
    ```
 
-   The first two change nothing here, since the package made the namespace.
+   The first two change nothing here, since the package made the namespace. The last one
+   keeps its URL in the history of your shell.
+   [Install the packages](/docs/distro/install-packages/#7-connect-the-cluster-with-the-broker), under
+   **Enroll it**, has one that does not.
 
 The URL's Secret is `holos-broker-provisioning`. Git holds it empty, and Argo
 CD ignores its data, so the token never enters git. The broker sees the token
@@ -177,7 +187,7 @@ Check these three, in this order.
 **1. The broker's conditions.** Each must be `True`:
 
 ```bash
-kubectl -n holos-broker get configmap holos-broker-status -o jsonpath='{.data.status\.json}' | jq -r '.conditions[] | [.type, .status, .reason, .message] | @tsv'
+kubectl -n holos-system get configmap holos-broker-status -o jsonpath='{.data.status\.json}' | jq -r '.conditions[] | [.type, .status, .reason, .message] | @tsv'
 ```
 
 | Condition | Healthy reason | It says |
@@ -189,6 +199,7 @@ kubectl -n holos-broker get configmap holos-broker-status -o jsonpath='{.data.st
 | `ImagePinned` | `Pinned` | The broker runs the image git pins. `EmergencyUpdateOff` is healthy too, where you opted out. |
 | `Publishing` | `Allowed` | The allowlist denied no message since the broker started. |
 | `CapabilitiesReported` | `Reported` | The console has what the cluster offers its projects. `NoHolosAPI` is healthy too: the cluster runs no Holos API, and the console knows. |
+| `GitProjectsReported` | `Reported` | The console has [the projects claimed in Git](#the-projects-claimed-in-git). `Withheld` is healthy too: you keep them from the console. So is `NotGiven`: the broker's package names none. |
 | `ProjectObjectsReported` | `Reported` | The console has what the projects made with the capabilities. `ObjectsUnreadable` names a kind that the broker has no right to read, or that the cluster does not serve. |
 | `UsageReported` | `Reported` | The console has the counts of what the projects made. `KindsNotCounted` names a kind that the broker has no right to list, or that the cluster does not serve. |
 
@@ -214,37 +225,20 @@ the resource, the names it is held to, and the verbs. The list is the one the
 package's test holds the render to.
 
 ```
-<each root's namespace>: configmaps [holos-agent-status] get
-<each root's namespace>: console.holos.run/holosagents [holos-agent] delete
 <each root's namespace>: rbac.authorization.k8s.io/rolebindings delete,list
-<each root's namespace>: secrets [holos-agent-provisioning] create,patch
-cluster: api.holos.run/staticsites get,list,watch
-cluster: api.holos.run/staticsites list
-cluster: api.kagent.dev/agents get,list,watch
-cluster: api.kagent.dev/agents list
-cluster: api.kagent.dev/agenttemplates list
-cluster: api.kagent.dev/harnesses list
+cluster: argoproj.io/applications get
 cluster: configmaps [holos-project-adoption] get
 cluster: console.holos.run/projectroots delete,get,list,patch,watch
-cluster: example.holos.run/maintenancewindows get,list,watch
-cluster: example.holos.run/maintenancewindows list
-cluster: monitoring.coreos.com/podmonitors list
-cluster: monitoring.coreos.com/prometheusrules list
-cluster: monitoring.coreos.com/servicemonitors list
 cluster: namespaces get,patch
 cluster: policy.cert-manager.io/certificaterequestpolicies [deny-all] use
-cluster: postgresql.cnpg.io/clusters get,list,watch
-cluster: postgresql.cnpg.io/clusters list
-cluster: postgresql.cnpg.io/databaseroles get,list,watch
-cluster: postgresql.cnpg.io/databaseroles list
 cluster: rbac.authorization.k8s.io/clusterroles delete
 cluster: resourcequotas [platform-quota-ask-site-owners] get,list,watch
 holos-api: api.holos.run/capabilities get,list,watch
-holos-broker: apps/statefulsets [holos-broker] get,patch
-holos-broker: configmaps [holos-broker-status,holos-broker-placements] get,patch
-holos-broker: console.holos.run/claimpolicies get,list,watch
-holos-broker: events create
-holos-broker: secrets [holos-broker-provisioning] delete,get
+holos-system: apps/statefulsets [holos-broker] get,patch
+holos-system: configmaps [holos-broker-status,holos-broker-placements] get,patch
+holos-system: console.holos.run/claimpolicies get,list,watch
+holos-system: events create
+holos-system: secrets [holos-broker-provisioning] delete,get
 istio-ingress: secrets delete
 ```
 
@@ -252,29 +246,34 @@ Admission policies hold five of these to less than RBAC can say:
 
 | Right | Held to |
 |---|---|
-| Delete RoleBindings | `<project>-owners`, `<project>-editors`, `<project>-owners-holos-api`, `<project>-editors-holos-api` and `<project>-viewers-holos-api` in the project's namespace; and, once that namespace is labelled as released, each one there with a subject that is not a ServiceAccount of the namespace itself |
+| Delete RoleBindings | `<project>-owners`, `<project>-editors`, `<project>-viewers` on a cluster that pins `holosAuthenticator.viewers`, `<project>-owners-holos-api`, `<project>-editors-holos-api` and `<project>-viewers-holos-api` in the project's namespace; and, once that namespace is labelled as released, each one there with a subject that is not a ServiceAccount of the namespace itself |
 | Delete ClusterRoles | `project-root-<project>-writes-identity` |
 | Delete Secrets in `istio-ingress` | `sites-project-<project>-tls`, the certificate of the static sites of a project claimed through the console. Not one of a project claimed in git, and not the platform's own |
-| Patch Namespaces | the label `console.holos.run/adopt`; and, on the namespace of a project claimed in Git, the annotations `holos.run/enabled-capabilities`, `holos.run/approved-hosts` and `console.holos.run/enabled-capabilities-revision` |
+| Patch Namespaces | the label `console.holos.run/adopt`; and, on the namespace of a project claimed in Git, the annotations `holos.run/enabled-capabilities` and `console.holos.run/enabled-capabilities-revision` |
 | Patch the StatefulSet | the image of its own container, by digest |
 
+The first line comes from the ClusterRole `holos-broker-seed`. KRO binds it in
+the namespace of each root, to the broker alone, and the broker uses it to take
+people's access away when a project is released. Do not remove it while the
+broker is installed: a release then cannot finish.
+
 The `deny-all` line is a right of every account on the cluster, and approves
-nothing. The two `staticsites` lines come from the capability `static-sites`, the
-four of `postgresql.cnpg.io` from `postgres`, the three of
-`monitoring.coreos.com` from `telemetry`, and the two `maintenancewindows` lines
-from the [example](/docs/distro/your-own-capability/) of a capability of your own. A line
+nothing. A line
 with `list` alone is there for each kind that a capability offers, so that the
 broker can [count its objects](#how-many-objects-each-project-made). The other
 is there for each kind that a capability [lists in the console](#what-a-project-made). The `holos-api`
 line is there only where the cluster runs the Holos API, and the `istio-ingress`
-line only where it has [static sites](https://github.com/holos-run/distro/blob/v0.5.0/docs/static-sites.md). Where
+line only where it has [static sites](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md), or had them. Where
 `constrainedImpersonation` is `false`, the broker may also create roots.
 
 The broker makes a root as the person who claimed, through the
 authenticator, and not as itself. [Delegated writes](/docs/distro/delegated-writes/)
 says how. The same holds for a change that a person makes with a form in the
 console, such as sharing a static site (holos-broker 0.26.0 or later): the
-broker has no right of its own to make it, so no line above names one.
+broker has no right of its own to make it, so no line above names one. The same
+holds for the delete of an object in the console (0.31.0 or later). The
+`applications` line is there for it: the broker reads which Git repository holds an
+object, since Argo CD makes such an object again.
 
 ## What the broker sends to the console
 
@@ -286,9 +285,7 @@ that denies by default. The rules name each field, so a field they do not name
 does not leave the cluster. The text of a message is always one sentence of a fixed list, but for the words you wrote to
 describe a capability or a project claimed in Git, and the values of
 [what a project made](#what-a-project-made). An error of the Kubernetes API or of KRO stays in the broker's
-log on the cluster. [The broker's
-document](https://github.com/holos-run/agent/blob/main/docs/broker.md#what-the-broker-sends)
-quotes the rules and the list, and says what the allowlist does not cover.
+log on the cluster. The rules are compiled into the image, so the image's signature covers them.
 
 The state of a project names, by email address, each person on the project
 who has no account on the cluster yet. Your claim policy includes
@@ -326,6 +323,8 @@ needs holos-broker 0.25.0 or later.
 | The name of each object | Every other field of the object, also its labels and its annotations |
 | The value of each field that a column of the list, its link, or a field of a form names. For a column of the format `Count`, the number of entries alone. | The objects in a namespace that is not a project's |
 | How many objects there are | The objects of a project that a person released |
+| The UID of each object, and whether it is being deleted | |
+| What makes an object again: the Argo CD Application with the address of its Git repository, or the kind and the name of the object that owns it | Every other field of the Application or the owner |
 
 For the static sites these are the name, the address, the state, who published
 it and when, the email addresses of the people it is shared with, and the number
@@ -449,7 +448,7 @@ broker: publishRule: #"!("pending_members" in fields)"#
 each message and connects to nothing:
 
 ```bash
-kubectl -n holos-broker exec statefulset/holos-broker -- /holos-broker check-rule '!("pending_members" in fields)'
+kubectl -n holos-system exec statefulset/holos-broker -- /holos-broker check-rule '!("pending_members" in fields)'
 ```
 
 A rule denies a whole message and not one field of it, and the broker does
@@ -463,9 +462,6 @@ ones. A rule that does not compile denies every message.
 
 Know these limits before you install:
 
-- **A stolen broker key.** The console still gives a broker the enrollment of
-  a project agent on its cluster, although a broker from 0.19.0 never asks for
-  one. Whoever holds the broker's key can get it.
 - **A compromised console.** It can claim projects for people your policy
   allows, and it can sign owner changes. It cannot run code on the broker.
 - **The offline Holos release key.** Whoever holds it can run an image as the
@@ -501,14 +497,14 @@ broker: emergencyUpdate: false
 - An event on the StatefulSet, which Kubernetes keeps for a short time:
 
   ```bash
-  kubectl -n holos-broker get events --field-selector involvedObject.name=holos-broker
+  kubectl -n holos-system get events --field-selector involvedObject.name=holos-broker
   ```
 
 **If the emergency image does not start**, the broker cannot move itself
 back. Set the image to git's pin:
 
 ```bash
-kubectl -n holos-broker set image statefulset/holos-broker "broker=$(kubectl -n holos-broker get statefulset holos-broker -o jsonpath='{.metadata.annotations.console\.holos\.run/broker-image}')"
+kubectl -n holos-system set image statefulset/holos-broker "broker=$(kubectl -n holos-system get statefulset holos-broker -o jsonpath='{.metadata.annotations.console\.holos\.run/broker-image}')"
 ```
 
 ## Owners, editors and viewers
@@ -522,7 +518,7 @@ email.
 |---|---|
 | Owner | `admin` in the project's namespace with `kubectl`, and the writes the console makes for them |
 | Editor | `edit` in the project's namespace with `kubectl` |
-| Viewer | Opens the project's sites. No access with `kubectl`. |
+| Viewer | Opens the project's sites. `view` in the project's namespace with `kubectl`, on a cluster that pins `holosAuthenticator.viewers`: it reads the logs too, and no Secret. No access with `kubectl` on any other cluster. |
 
 On a cluster that runs the Holos API, each role also has its rank in the API:
 admin, editor or viewer of the project's objects.
@@ -538,9 +534,6 @@ kubectl get projectroot demo -o jsonpath='{.status.pendingMembers}'
 A person who loses a role leaves its group. A token they already have names
 the group until it expires.
 
-An owner can also keep the project's resources in a git repository, where the
-platform allows it: [Keep a project's resources in git](/docs/distro/project-git/).
-
 ## The project's name and description
 
 An owner names and describes the project on its page in the console. The
@@ -555,7 +548,7 @@ kubectl get namespace demo -o jsonpath='{.metadata.annotations.holos\.run/descri
 
 On a cluster that runs the Holos API, its projects and their MCP tools carry
 both too. Change them in the console: KRO puts back a change made on the
-namespace. They need holos-agent and holos-broker 0.17.0 or later. The
+namespace. They need holos-broker 0.17.0 or later. The
 broker's messages to the console never hold either.
 
 ## What the project's owners enabled
@@ -582,50 +575,10 @@ kubectl get namespace demo -o jsonpath='{.metadata.annotations.holos\.run/enable
 An admission policy, `holos-broker-enabled-capabilities`, refuses a change of the
 annotation by anyone else, also by you: enable a capability for a project in the
 capability's `enabledProjects`, in Git. When an owner turns a capability off,
-what the project made with it keeps running, and nobody makes or changes one.
+what the project made with it keeps running, and nobody makes or changes one. The
+console lists what still runs, and offers to delete it as the owner
+([Objects that people delete in the console](/docs/distro/delegated-writes/#objects-that-people-delete-in-the-console)).
 This needs holos-broker 0.23.0 or later.
-
-## The hosts that the project's owners approved
-
-An owner of a project can approve a host outside the cluster for one app or
-agent, and take the approval back. The cluster holds the approvals, so its rules
-hold when the console cannot be reached. **Your lists always win**: the broker
-refuses an approval of a host that you deny, of a host of a model provider and of
-a name in the cluster, and gives the reason to the console
-([Hosts outside the cluster](https://github.com/holos-run/distro/blob/v0.5.0/docs/outside-hosts.md#what-an-owner-can-approve)).
-
-The broker writes the approvals to the root as `spec.approvedHosts`, and KRO
-writes them to the project's namespace as the annotation
-`holos.run/approved-hosts`. For a project claimed in Git the broker writes the
-annotation itself. The policy `holos-broker-enabled-capabilities` lets nobody
-else change it. A project has at most 100. To see the ones of a project named
-`demo`:
-
-```bash
-kubectl get namespace demo -o jsonpath='{.metadata.annotations.holos\.run/approved-hosts}'
-```
-
-The broker reads what you deny from the ConfigMap `holos-broker-host-lists`, which
-the render makes from `outsideHosts`. When you deny a host that an owner approved,
-the broker takes the approval away within minutes.
-
-The broker's log has a line for each approval that is applied, refused or taken
-back:
-
-```bash
-kubectl -n holos-broker logs statefulset/holos-broker | grep host_approval
-```
-
-| Field | What it has |
-|---|---|
-| `event.name` | `host_approval.applied`, `host_approval.refused` or `host_approval.removed` |
-| `holos.project` | the project |
-| `client.service.kind`, `client.service.name` | the app or agent |
-| `server.address` | the host |
-| `holos.approver` | the ID in the console of the owner who approved it, never their email. A removed one has none |
-| `reason` | why a refused one is refused |
-
-This needs holos-broker 0.29.0 or later, and a console that sends approvals.
 
 ## The limits that the project's owners raised
 
@@ -633,12 +586,12 @@ An owner of a project claimed in the console raises a limit of the project, such
 its memory or how many databases it may have, with no pull request to you. **Your
 maximum always wins.** You set the default and the maximum of each limit in
 `claimQuota` of the cluster, in `holos/clusters.cue`
-([A claim's quota](https://github.com/holos-run/distro/blob/v0.5.0/holos/README.md#a-claims-quota)):
+([A claim's quota](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#a-claims-quota)):
 
 - The broker refuses a raise above the maximum, and the console tells the owner what
   is used, the limit and the maximum.
 - KRO holds each figure to the default and the maximum again when it writes the
-  `ResourceQuota`, and adds the room for a restore on top. So a root that somebody
+  `ResourceQuota`. So a root that somebody
   changed by hand never gives a project more.
 - When you lower a maximum, a project whose owner raised the limit above it goes down
   to it, within minutes of the sync. What runs keeps running.
@@ -663,7 +616,7 @@ console: its limits are the `quota` of its claim, and a pull request changes the
 The broker's log has a line for each limit that is raised, lowered or refused:
 
 ```bash
-kubectl -n holos-broker logs statefulset/holos-broker | grep project_limit
+kubectl -n holos-system logs statefulset/holos-broker | grep project_limit
 ```
 
 | Field | What it has |
@@ -682,7 +635,7 @@ This needs holos-broker 0.30.0 or later, and a console that sends the limits.
 
 | When | What happens |
 |---|---|
-| At once | The broker deletes the RoleBindings that give the owners, editors and viewers access, the grant that lets the console write as the owners, and the project's `HolosAgent`. |
+| At once | The broker deletes the RoleBindings that give the owners, editors and viewers access, and the grant that lets the console write as the owners. |
 | Seconds later | KRO labels the namespace `console.holos.run/released=true`, and the admission policy `project-root-released` refuses every change a person makes in it. The broker then deletes each RoleBinding people made by hand, and only then reports the project as released. |
 | During the hold | Workloads keep running. **Restore** on the project's page, which claims the project again, gives the members their access back. |
 | When the hold ends | The broker deletes the root. The namespace goes with it, with everything in it. Then the broker deletes the Secret of the certificate of the project's static sites, with its private key, and reports the project as deleted. |
@@ -699,7 +652,7 @@ namespace, also one that names a workload beside them. Give a workload a
 RoleBinding of its own. The broker's log says what each one held:
 
 ```bash
-kubectl -n holos-broker logs statefulset/holos-broker | grep 'made by hand'
+kubectl -n holos-system logs statefulset/holos-broker | grep 'made by hand'
 ```
 
 **Not cut at a release:** the namespace's own ServiceAccounts, since the
@@ -714,6 +667,30 @@ delete time it has:
 ```bash
 kubectl get projectroots -o custom-columns=NAME:.metadata.name,RELEASED:.spec.releasedAt,DELETE:.spec.deleteAt
 ```
+
+## Move a broker to holos-system
+
+`broker` v0.4.0, which `artifacts` v0.6.0 brings, runs the broker in the namespace `holos-system`. Before
+that the namespace was `holos-broker`. Nothing else has another name. A cluster with no broker yet
+needs none of this.
+
+The new broker has no identity, so it has to enroll again, with a new token from the console. The
+projects on the cluster run on, and stay claimed by the same people. A change that somebody makes in the console waits
+until the new broker is connected.
+
+Take the package and the distro commit that names `holos-system` in one sync. With one and not the
+other, the broker cannot do its work, since the policies of the distro name its account.
+
+The notes of `broker` v0.4.0, in its `CHANGELOG.md`, have each step with its commands, and two ways
+back. [Read the notes](/docs/distro/install-packages/#read-the-notes) says where that file is. In short:
+
+1. Before you sync, annotate the old StatefulSet and the ConfigMap `holos-broker-placements`, so that
+   Argo CD keeps them. The ConfigMap is the record of who claimed which project.
+2. Sync, and stop the old broker.
+3. Copy the record to `holos-system`, before the new broker has its token.
+4. Issue a token and apply it, as in [Enroll the broker](#5-enroll-the-broker).
+5. When each condition is `True` and the console says **Connected**, delete the namespace
+   `holos-broker`.
 
 ## Uninstall
 
@@ -771,22 +748,25 @@ object it made.
 Stop the broker. Its volume, with its identity, goes with it:
 
 ```bash
-kubectl -n holos-broker delete statefulset holos-broker
+kubectl -n holos-system delete statefulset holos-broker
 ```
+
+With `state: "Secret"` its identity stays in the Secret `holos-broker-state` until you delete
+the namespace below.
 
 Check that each root is `ACTIVE`, and that no binding of the broker's is left
 in a project's namespace:
 
 ```bash
 kubectl get projectroots
-kubectl get rolebindings -A --field-selector metadata.namespace!=holos-broker | grep holos-broker-seed
+kubectl get rolebindings -A --field-selector metadata.namespace!=holos-system | grep holos-broker-seed
 ```
 
 The second command must print nothing. KRO takes the bindings away within a
 few minutes of the sync. Then delete the namespace:
 
 ```bash
-kubectl delete namespace holos-broker
+kubectl delete namespace holos-system
 ```
 
 Delete the broker's rights and its admission policies:
@@ -817,7 +797,6 @@ kubectl delete customresourcedefinition claimpolicies.console.holos.run
 | Left on the cluster | Keep it or remove it |
 |---|---|
 | Each `ProjectRoot`, its namespace and what is in it | Keep it while the project runs. Step 6 removes one. |
-| Each project's `HolosAgent` | Keep it: the agent has its own identity and still reports. It goes with the root. |
 | `kro` and `console-project-root` | Keep them while a root exists. See the warning. |
 | The ClusterRole and ClusterRoleBinding `project-root-broker-owners` | They belong to `console-project-root`. They name an account that no longer exists, so they give nobody a right. |
 | `delegatedWrites` and the authenticator's Backends | Turn them off after the last root is gone, if nothing else uses them. |
@@ -856,7 +835,7 @@ Start with the broker's conditions, in The signal that it works. Each message
 ends with what to do. If it is not enough, read the log:
 
 ```bash
-kubectl -n holos-broker logs statefulset/holos-broker --tail=100
+kubectl -n holos-system logs statefulset/holos-broker --tail=100
 ```
 
 A new token means: issue one on the cluster's page and run its command, as in
@@ -888,6 +867,8 @@ Install, step 5.
 | `Publishing` | `PublishRuleInvalid` | Your `publishRule` does not compile, so nothing is sent. Correct it in git. |
 | `CapabilitiesReported` | `CapabilitiesUnreadable` | Check the Role and the RoleBinding `holos-broker-capabilities` in the namespace `holos-api`. |
 | `CapabilitiesReported` | `CapabilitiesNotSent` | Look at `UplinkConnected` and `Publishing` first. The broker sends them once the uplink is back. |
+| `GitProjectsReported` | `GitProjectsUnreadable` | The ConfigMap `holos-broker-git-projects` is missing or changed. Render, commit and sync again. |
+| `GitProjectsReported` | `GitProjectsNotSent` | Look at `UplinkConnected` and `Publishing` first. The broker sends them once the uplink is back. |
 
 What the cluster's page says when the console refused the broker:
 

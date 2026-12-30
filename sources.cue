@@ -25,8 +25,8 @@ sources: {
 	}
 	distro: {
 		repo:   "holos-run/distro"
-		tag:    "v0.5.0"
-		commit: "be405dac430c9dcc41026add711fea5f386ad336"
+		tag:    "v0.6.0"
+		commit: "a6fb510a1f4c4e8c414e153085be13d658760e5f"
 		docs: [{path: "docs"}]
 	}
 	controller: {

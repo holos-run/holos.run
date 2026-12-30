@@ -1,6 +1,6 @@
 ---
 source_path: docs/delegated-writes.md
-source_ref: v0.5.0
+source_ref: v0.6.0
 source_repo: holos-run/distro
 summary: This page is for a platform team whose cluster takes delegated writes from the Holos Console. It covers what a role bound to a person does to delegated writes, how to answer "who made this", and which side owns each way delegated writes can stop.
 title: 'Delegated writes: bindings, the report and the runbook'
@@ -69,11 +69,12 @@ the console.
      `system:serviceaccount:seabank-authenticator:delegated-writes` for a
      contract write or delete, `delegated-first-write` for the claim of a
      project, `delegated-form-writes` for a change that the person filled in in
-     a form of the console, or `delegated-site-writes` for a static site that
-     they shared with one;
+     a form of the console or an object that they deleted there, or
+     `delegated-site-writes` for a static site that they shared or deleted;
    - `impersonatedUser.username` is the person, `oidc:<email>`;
    - `impersonatedUser.extra` holds the record's project, kind, name and
-     request id.
+     request id. For the two form accounts it holds the purpose too:
+     `form-write` or `object-delete`.
 3. Ask the console's staff for the request by its id. The console keeps
    every request, the person who made it, and the cluster's answer. The
    console's runbook, section 13, shows the query.
@@ -99,10 +100,35 @@ forms there are: they are in the `Capability` objects of the cluster
   longer an owner or an editor of the project.
 - Whether the project may use the capability is for the kind's own admission rule
   to say, as for
-  every other write ([Capabilities of a project](https://github.com/holos-run/distro/blob/v0.5.0/docs/project-capabilities.md)).
+  every other write ([Capabilities of a project](https://github.com/holos-run/distro/blob/v0.6.0/docs/project-capabilities.md)).
 - The person needs the right to write the kind in their project, as with
   `kubectl`.
 - A form creates and changes objects. It never deletes one.
+
+## Objects that people delete in the console
+
+An owner or an editor of a project can delete one object of a capability in the
+console, such as a database. An owner who turns a capability off can delete what
+still runs with it in the same step. A capability that is off does not stop a
+delete: only a new object and a change need it on.
+
+- The record has a purpose of its own, `object-delete`, and names one object. The
+  same two Backends take it. An admission policy, `delegated-form-writes`, lets it
+  delete that object and do nothing else, and lets the record of a form delete
+  nothing. There is no delete of every object of a kind.
+- The broker deletes the object with the UID that the person saw. An object of the
+  same name that was made since stays.
+- The person needs the right to delete the kind in their project, as with
+  `kubectl`. The broker has no such right of its own.
+- The kinds are those that the list of a capability shows in the console
+  (`PlatformAuthenticator.formChanges.deletes`,
+  `holos/components/holos-authenticator.cue`). An owner alone deletes a contract
+  kind, such as a `PreviewRepository`.
+- The console offers no delete of an object that Argo CD or another object makes
+  again. It names the Git repository or the object to change.
+
+This needs holos-broker 0.31.0 or later, and for a static site `deletes: true` in
+the pin of the Holos API.
 
 ## When delegated writes stop
 
@@ -116,6 +142,7 @@ symptom below names the side that owns it.
 | A Backend shows `Programmed=False`, reason `DiscoveryFailed`, and every record is refused at its host | The authenticator's pods cannot reach the console's host on 443 | Allow egress from the authenticator's namespace to the console's host on 443 |
 | Every record is refused, and the authenticator logs `wrong_audience` | The cluster's `delegatedWrites.audience` is not the identifier the console issued for the cluster | Set it to the identifier the console's Cluster page shows, `organizations/<organization>/clusters/<cluster>` |
 | kubectl and the Secrets Manager stop too | The authenticator is down, and every Backend with it | Bring the authenticator back. Its Deployment is in `seabank-authenticator` |
+| The console offers no delete of a kind that its list shows | The broker is older than 0.31.0, or for a static site the Holos API's pin does not set `deletes` | Move the pins of both |
 | The console says that the cluster's broker takes no changes from forms | The broker is older than 0.26.0, or the Holos API's pin does not set `forms` | Move the pins of both |
 | Records are refused as `token_expired` or not yet valid, though fresh | A node's clock is off by minutes | Fix the node's time sync. A record lives 10 minutes, with a minute of skew |
 
@@ -144,7 +171,7 @@ the cluster's identifier, with the console's staff command
 `console delegation sign`. The record is a bearer token for that one object
 for 10 minutes, so treat it as a secret until it expires.
 
-Present it from a pod in the broker's namespace, `holos-broker`, labelled
+Present it from a pod in the broker's namespace, `holos-system`, labelled
 `app.kubernetes.io/name: holos-broker`. The Backends' NetworkPolicies
 admit no other pod. Use holos-authenticator's `present-record`:
 
