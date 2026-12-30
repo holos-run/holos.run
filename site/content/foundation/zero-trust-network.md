@@ -9,7 +9,7 @@ components:
   - ztunnel
   - ingress-gateway
 group: contain
-outcome: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at waypoints and gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
+outcome: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at each node and at the gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
 planned: false
 projects:
   - name: Istio
@@ -19,9 +19,9 @@ projects:
   - name: Gateway API
     url: https://gateway-api.sigs.k8s.io/
 source_path: docs/foundation/zero-trust-network.md
-source_ref: v0.5.0
+source_ref: v0.6.0
 source_repo: holos-run/distro
-summary: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at waypoints and gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
+summary: Workloads enrolled in the ambient mesh get a mesh identity and mutual TLS between them, with policy enforced at each node and at the gateways, for a defense in depth security posture that can evolve rapidly to keep pace with the innovation across the industry today and in the coming years.
 title: Zero-trust network
 type: foundation
 vendors:

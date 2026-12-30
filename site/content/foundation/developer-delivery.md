@@ -9,7 +9,7 @@ projects:
   - name: kro
     url: https://kro.run/
 source_path: docs/foundation/developer-delivery.md
-source_ref: v0.5.0
+source_ref: v0.6.0
 source_repo: holos-run/distro
 summary: A developer publishes a site or runs a workload in their own project, with one call, inside the platform's guard rails.
 title: Developer delivery

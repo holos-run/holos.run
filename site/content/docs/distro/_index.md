@@ -2,7 +2,7 @@
 description: A Kubernetes platform written in CUE, rendered into plain manifests that Argo CD syncs to Talos clusters.
 linkTitle: Distro
 source_path: docs/_index.md
-source_ref: v0.5.0
+source_ref: v0.6.0
 source_repo: holos-run/distro
 title: Holos distro
 ---
@@ -11,7 +11,7 @@ title: Holos distro
 The Holos distro is a Kubernetes platform written in CUE. The `holos` CLI
 renders it into plain manifests, and Argo CD syncs them to Talos clusters. Its
 brand is the fictional Bank of the Salish Sea, set in one place,
-[`holos/brand.cue`](https://github.com/holos-run/distro/blob/v0.5.0/holos/brand.cue), so a vendor's distribution sets its
+[`holos/brand.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/brand.cue), so a vendor's distribution sets its
 own brand there and the names follow.
 
 The distro is young. It has one maintainer, releases tagged `v*`, and
@@ -21,7 +21,15 @@ latest release. The source is
 
 ## Where to start
 
-Climb it one rung at a time:
+Holos starts with a platform engineer. They install the platform broker once on
+each cluster, say who may claim a project there, and offer capabilities. Product
+engineers then claim projects and use what is offered, so the platform team does
+not do each request by hand.
+[Getting started](/docs/distro/getting-started/#the-platform-engineer) has the steps, from no
+cluster to a claimed project. The broker is commercial, and needs an account in the
+Holos console.
+
+With no account, climb the open source distro one rung at a time:
 
 1. **Look.** Clone, render and read the manifests, on Linux or macOS, with no
    cluster.
@@ -30,20 +38,18 @@ Climb it one rung at a time:
 3. **Run it for real.** Talos on Proxmox as the maintainer's clusters run it,
    then a cloud, which it has not run on yet.
 
-- [Getting started](/docs/distro/getting-started/) has the commands, from a clone to
-  your own workload on tidepool.
-- [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.5.0/AGENTS.md) says,
+- [Getting started](/docs/distro/getting-started/) has the steps of the platform engineer and the
+  product engineer, and the commands of the first two rungs.
+- [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.6.0/AGENTS.md) says,
   for you or your coding agent, how far each claim can be checked, what each
   rung takes, and where to stop and ask.
-- [`README.md`](https://github.com/holos-run/distro/blob/v0.5.0/README.md) says
+- [`README.md`](https://github.com/holos-run/distro/blob/v0.6.0/README.md) says
   what the distro is for and which projects it brings together.
 - [Foundation](/docs/distro/foundation/) lists what the distro does for a platform, and
   what capabilities and controls stand on.
+- [Install and upgrade the Holos packages](/docs/distro/install-packages/) adds the Holos API, static
+  sites and the broker to a cluster. They are commercial.
 - [The platform broker](/docs/distro/platform-broker/) connects a cluster to the Holos
   Console: how to install it, tell that it works and uninstall it.
-- [Offer a capability of your own](/docs/distro/your-own-capability/) takes something that
-  your team built, and lets projects find it and use it.
-- [Keep a project's resources in git](/docs/distro/project-git/) says how a project's
-  owners sync its resources from a repository, and how to allow it.
 - [Glossary](/docs/distro/glossary/) defines the distro's own words.
 - [Releases](/docs/distro/releases/) has the notes of each release.

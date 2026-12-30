@@ -1,19 +1,147 @@
 ---
 source_path: docs/getting-started.md
-source_ref: v0.5.0
+source_ref: v0.6.0
 source_repo: holos-run/distro
-summary: 'The distro is climbed in three rungs, each a choice to go further: look at a render, build a cluster on your own machine with a workload of yours on it, then run it for real. This guide is where the commands for the first two are written, from a clone to your own workload behind sign-in; follow it alone, top to bottom. AGENTS.md says what each rung takes and what tidepool does to your machine, and terms with a meaning of their own here are in the glossary.'
+summary: Holos starts with a platform engineer. They install the platform broker once on each cluster, say who may claim a project there, and offer capabilities, such as static sites. Product engineers then claim projects and use what is offered, by themselves or through their coding agent. So a platform team can answer the many requests of product engineers without doing each one by hand.
 title: Getting started
 weight: 10
 ---
 
-The distro is climbed in three rungs, each a choice to go further: look at a
-render, build a cluster on your own machine with a workload of yours on it,
-then run it for real. This guide is where the commands for the first two are
-written, from a clone to your own workload behind sign-in; follow it alone,
-top to bottom. [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.5.0/AGENTS.md) says what each rung takes and what
-tidepool does to your machine, and terms with a meaning of their own here are
-in the [glossary](/docs/distro/glossary/).
+Holos starts with a platform engineer. They install the platform broker once on
+each cluster, say who may claim a project there, and offer capabilities, such as
+static sites. Product engineers then claim projects and use what is offered, by
+themselves or through their coding agent. So a platform team can answer the many
+requests of product engineers without doing each one by hand.
+
+This guide has two ways in. Take the one that fits you:
+
+- **With an account in the Holos console.** Start with [The platform
+  engineer](#the-platform-engineer). It goes from no cluster to a project that a
+  product engineer claimed. The packages that it installs are commercial.
+- **With no account.** Start with [Rung 1](#rung-1-look). The distro is open source.
+  You can look at a render, and build a cluster on your own machine with a workload
+  of yours on it.
+
+[`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.6.0/AGENTS.md) says what each rung takes and what a laptop cluster does
+to your machine. The [glossary](/docs/distro/glossary/) has the terms with a meaning of their own
+here.
+
+## The platform engineer
+
+You do this part once for each cluster. The commands are in [Install and upgrade the
+Holos packages](/docs/distro/install-packages/), and this part says in which order to run them.
+It uses `tidepool-large`, a cluster on one Linux machine with 24 GB of memory.
+
+You need an account in the Holos console, with the role Cluster Admin or Owner in an
+organization. [Connect the cluster with the
+broker](/docs/distro/install-packages/#7-connect-the-cluster-with-the-broker) says how to get one.
+
+### 1. Make the cluster, with the packages
+
+1. Prepare the machine, as [What it takes](#what-it-takes) says. Give it 24 GB of
+   memory in place of 16.
+2. [Fork and clone](#fork-and-clone) the distro.
+3. Follow steps 2 to 6 of [Install and upgrade the Holos
+   packages](/docs/distro/install-packages/#2-tell-cue-where-the-packages-are). At the end the
+   cluster runs, and it offers static sites.
+
+Where you have a cluster of the distro already, start with the third.
+
+### 2. Install the broker, and set the claim policy
+
+Follow [step 7](/docs/distro/install-packages/#7-connect-the-cluster-with-the-broker) of the same
+guide, up to the broker's conditions. In it you:
+
+- register the cluster in the console,
+- write the claim policy, which says who may claim a project on the cluster and how many,
+- install the broker, and enroll it with a token from the console.
+
+The claim policy is in Git, so a change of it is a pull request. [Set the site's
+values](/docs/distro/platform-broker/#3-set-the-sites-values) has each of its fields.
+
+### 3. Offer a capability
+
+A capability is something that a project can use. The files of the first step offer
+`static-sites` to every project on the cluster. See it on the cluster:
+
+```sh
+kubectl -n holos-api get capabilities
+```
+
+The page of the cluster in the console lists it too, under **Capabilities**.
+
+You decide who has it, in Git. For example, let the owners of each project turn it on
+themselves. In `holos/packages.cue`, add `enabledByDefault` beside `contact`:
+
+```cue
+		contact:          "the platform team"
+		enabledByDefault: false
+```
+
+Then render, commit and push, as in step 6 of the install guide. This turns the
+capability off for the projects that you have already, such as `sample`, until an owner
+turns it on. [Limit them to some projects](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#limit-them-to-some-projects)
+has the other choices.
+
+### 4. Give the product engineer a sign-in on the cluster
+
+A person who claims a project needs a user in the cluster's Keycloak with the same email
+address as in the console. Without one, the project still becomes **Ready**, but the
+person cannot sign in to the cluster, and the project's page says under **Members** that
+they have no account there. Add a file for each person, such as `holos/people/rosa.cue`:
+
+```cue
+package people
+
+people: "rosa@example.com": {
+	firstName: "Rosa"
+	lastName:  "Diaz"
+	clusterSelector: matchLabels: "holos.run/cluster-name": "tidepool-large"
+}
+```
+
+Render, commit and push. Argo CD makes the user within a few minutes. The password is in
+a Secret on the cluster, named for the local part of the address:
+
+```sh
+kubectl -n keycloak get secret seabank-user-rosa -o jsonpath='{.data.password}' | base64 -d; echo
+```
+
+## The product engineer
+
+You need an account in the same organization of the console, and the sign-in on the
+cluster that your platform team gave you. You install nothing on the cluster.
+
+### 1. Claim a project
+
+1. In the console, open **Projects** and choose **Claim a project**.
+2. Give it an ID, and choose the billing account and the cluster.
+3. Wait on the project's page until its state on the cluster is **Ready**. The broker has
+   then made the project's namespace, with the same name, and you are its owner.
+
+When the claim policy does not allow you, the page says so. Ask your platform team.
+
+### 2. Turn on what you need
+
+The project's page lists what the project can use, under **Capabilities**. Where a
+capability says **Not enabled**, choose **Enable**. You need no pull request for it.
+
+### 3. Use it
+
+Connect your coding agent to the cluster. The project's page shows the command under
+**Connect Claude to a cluster**. For Claude Code, on the machine that runs the cluster:
+
+```sh
+claude mcp add --transport http holos https://holos-api.tidepool-large.localhost/mcp
+```
+
+Run Claude Code in the same folder, and run `/mcp` to sign in. Use the email address and
+the password of the cluster, not your account of the console. Then ask for a page to be
+published in your project. [Check that they
+work](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#check-that-they-work) says how to see it.
+
+When you no longer need the project, release it on its page. [What a release
+does](/docs/distro/platform-broker/#what-a-release-does) says what happens then.
 
 ## Rung 1: look
 
@@ -61,14 +189,13 @@ manifests in git are exactly what the CUE renders, and CI holds every pull
 request to it.
 
 What was rendered is in `deploy/clusters/<cluster>/components/<component>/`.
-Four clusters, `treasury`, `marina`, `shipyard` and `ate1`,
-are the ones the project runs in its own garage, and the fifth, `tidepool`, is
-a newcomer's laptop cluster, Talos in Docker; `clusters.cue` describes them. A good first
+`tidepool` is a newcomer's laptop cluster, Talos in Docker,
+and `estuary` is an example that nobody runs; `clusters.cue` describes them. A good first
 read is one small component and the CUE it came from:
 
 ```sh
-ls deploy/clusters/treasury/components/
-ls deploy/clusters/treasury/components/cert-manager/
+ls deploy/clusters/estuary/components/
+ls deploy/clusters/estuary/components/cert-manager/
 less components/cert-manager/cert-manager.cue
 ```
 
@@ -99,7 +226,7 @@ they stand, because they refer to one of those names. One of them shows both
 fields at work:
 
 ```sh
-git diff deploy/clusters/treasury/components/keycloak-realm/keycloakrealmimport-default.yaml
+git diff deploy/clusters/estuary/components/keycloak-realm/keycloakrealmimport-default.yaml
 ```
 
 The realm's `displayName` goes from Bank of the Salish Sea to Example Bank,
@@ -123,33 +250,37 @@ git status                        # nothing to commit
 
 A tenant gets its place on a cluster through a claim, one small file in
 `projects/` that names the project, the clusters it lands on and its owners.
-`projects/checkout.cue` is a sample. Copy it under a new name and render:
+Write one and render:
 
 ```sh
-sed 's/"checkout"/"my-project"/' projects/checkout.cue > projects/my-project.cue
-cat projects/my-project.cue
+cat > projects/my-project.cue <<'EOF'
+package projects
+
+projects: "my-project": {
+	clusterSelector: matchLabels: "holos.run/cluster-name": "estuary"
+	owners: "lena@example.internal": _
+}
+EOF
 ./render.sh
 git status --short
 ```
 
-The claim selects `treasury`, and only `treasury` changes. New there:
+The claim selects `estuary`. New there:
 
-- `deploy/clusters/treasury/components/project-my-project/`, what the
+- `deploy/clusters/estuary/components/project-my-project/`, what the
   platform makes for the project: its namespace, the owners' RoleBinding,
   its Keycloak groups and the owner's user, its Quay organization, its Argo
   CD AppProject and Application, its wildcard certificate and listener, and
   its Substrate atespace;
 - `components/argocd-apps/application-project-my-project.yaml`, the
   Application that syncs that directory;
-- `deploy/clusters/treasury/projects/my-project/`, the directory the
+- `deploy/clusters/estuary/projects/my-project/`, the directory the
   project's own Application syncs.
 
-Changed there: the authenticator's allowlist gains the project's owner
-group, in two files. Every claim's Application shares a sync wave, so no
-other Application moves.
+Every claim's Application shares a sync wave, so no other Application moves.
 
 ```sh
-ls deploy/clusters/treasury/components/project-my-project/
+ls deploy/clusters/estuary/components/project-my-project/
 git diff
 ```
 
@@ -194,7 +325,7 @@ This guide forks, because its goal is your own workload.
   does), and `certutil` for the browser's trust.
 - Ports 443, 80 and 5001 free on the loopback, and tidepool's subnet free:
   `subnet` in
-  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.5.0/providers/talos/clusters/tidepool/talosvm.json)
+  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.6.0/providers/talos/clusters/tidepool/talosvm.json)
   names it.
 - A GitHub account, and a way to push to your fork from this machine: an SSH
   key or a token.
@@ -283,7 +414,8 @@ builds `ate-setup` and `kubectl ate` from (`holos/substrate/` in the user's
 cache directory: `$XDG_CACHE_HOME`, else `~/.cache`, on Linux), Docker, and its state directory, `~/.config/holos/talos/tidepool`.
 
 The first run takes two and a half to three minutes, most of it Go fetching its
-toolchain and building the programs `up` runs. It writes `holos/fork.cue`,
+toolchain and building the programs `up` runs. With 6 CPUs it took a little more than four.
+It writes `holos/fork.cue`,
 which points tidepool at your fork's branch, renders, and stops with exit
 status 2, printing a `git add`, a `git commit` and a `git push`. Run them: the
 render Argo CD syncs is the one in your fork. Then run it again, and leave
@@ -489,8 +621,7 @@ diff shows those, the image and the port. The `Service` keeps port 80, which
 reaches the container's port by its name, `http`, so the route's `port: 80`
 holds. A claim's manifests may be `Deployment`, `StatefulSet`, `Job`,
 `CronJob`, `Service`, `ConfigMap`, `ServiceAccount`, `PersistentVolumeClaim`,
-`HorizontalPodAutoscaler`, `NetworkPolicy` and, where the cluster runs KRO,
-`HolosAgent`, in the claim's namespace; the render refuses anything else
+`HorizontalPodAutoscaler` and `NetworkPolicy`, in the claim's namespace; the render refuses anything else
 with the file in the message.
 
 **5. Render, commit and push.**
@@ -560,9 +691,9 @@ field of a claim and what its render holds, A claim's own manifests for what a
 claim may sync, A claim's route for how sign-in works, Adding a person, and
 Logging in with kubectl for `kubectl` as yourself through Keycloak.
 
-**Temporal.** On shipyard, the one cluster that runs Temporal for claims, a
+**Temporal.** On a cluster that runs Temporal for claims, such as `estuary`, a
 claim opts in with `temporal: true`, and its owners and editors run workers for its
-workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.5.0/docs/temporal.md) is
+workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.6.0/docs/temporal.md) is
 the guide, from opting in to a worker and what to check when a call is
 refused.
 
@@ -614,6 +745,12 @@ While your machine still trusts the old root, the ending prints the
 `talosvm untrust` command that removes it in place of the trust step. Run it,
 and the commands it prints, then run `./tidepool.sh up` again: it finds the
 cluster up, and its ending prints the trust step.
+
+**A larger one.** tidepool has no room for the [packages](/docs/distro/packages/), such as the Holos
+API. `tidepool-large` does, on a machine with 24 GB of memory. Use it in place of
+tidepool: tear tidepool down first, and give each command its name, such as
+`./tidepool.sh up -cluster tidepool-large`. The names on it are
+`<service>.tidepool-large.localhost`. [On a laptop](/docs/distro/packages/#on-a-laptop) says more.
 
 ## The limits
 
