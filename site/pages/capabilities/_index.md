@@ -6,7 +6,9 @@ description: >
 ---
 
 A capability is something a platform team offers and a project uses. Holos
-publishes two. Both run today on one of [the project's own clusters](/clusters/):
+publishes two. Static sites runs today on [the project's own
+clusters](/clusters/). Preview environments ran there until January 2027, and
+come back as a signed package:
 
 - [Preview environments](#preview-environments): a running copy of your app for
   each pull request. It needs a subscription.
@@ -149,8 +151,8 @@ commercial. The [License](/license/) page says how each is licensed.
 | Set it up | The platform engineer sets the values of the cluster in CUE, in git, and `cue vet` checks them before a merge | Packages of controls to import |
 | Turn it on | Argo CD applies it, and only from a signed commit | |
 | Limit a capability | The platform team offers it to every project or only to those it names | |
-| Use a capability | Preview environments, from a pull request, and static sites, through Claude or a program | |
-| Show that it works | A project's members see its previews and its sites, and git holds the history of the platform team's settings | Evidence from the live cluster that a control holds |
+| Use a capability | Static sites, through Claude or a program | Preview environments, from a pull request, as a signed package |
+| Show that it works | A project's members see its sites, and git holds the history of the platform team's settings | Evidence from the live cluster that a control holds |
 
 A contract that states each control, and a schema for its evidence, are
 planned too: [Controls contract and
