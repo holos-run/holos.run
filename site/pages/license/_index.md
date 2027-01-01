@@ -30,8 +30,9 @@ GitHub answers "not found" on their links until you have access. To ask for it,
 
 ## Capabilities
 
-The [capabilities](/capabilities/) are sold under a commercial agreement, apart
-from the foundation.
+The [capabilities](/capabilities/) are under a commercial agreement, apart from
+the foundation. Static sites is free with an account in the Holos Console. The
+others need a subscription.
 
 ## The projects Holos integrates
 

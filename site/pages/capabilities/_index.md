@@ -1,20 +1,21 @@
 ---
 title: "Capabilities"
 description: >
-  Two commercial capabilities for the teams on your platform: a preview
-  environment for each pull request, and static sites behind your sign-in.
+  Two capabilities for the teams on your platform: static sites behind your
+  sign-in, free with an account, and a preview environment for each pull request.
 ---
 
-A capability is something a platform team offers and a project uses. Two are
-for sale. Both run today on one of [the project's own clusters](/clusters/):
+A capability is something a platform team offers and a project uses. There are
+two. Both run today on one of [the project's own clusters](/clusters/):
 
 - [Preview environments](#preview-environments): a running copy of your app for
-  each pull request.
+  each pull request. It needs a subscription.
 - [Static sites](#static-sites): a page or a folder, published at a private
-  link.
+  link. It is free with an account in the Holos Console.
 
-Capabilities are commercial. The [distribution](/docs/distro/) under them is the
-open source [foundation](/foundation/).
+Capabilities are commercial software, the free one too. Designing a capability
+of your own needs a subscription. The [foundation](/foundation/) under them is
+open source.
 
 ## How a team gets a project
 
@@ -65,7 +66,8 @@ the cluster they may reach.
 
 A person asks Claude to publish a page or a folder, such as a report, a
 prototype or a set of docs, and gets a link to share. A program can publish the
-same way.
+same way. Static sites is free with an account in the Holos Console, so that you
+can see what a capability is.
 
 **What a team can do.** The project's members open the site after they sign in.
 Its owners and editors publish it, and can let in more people by email address,

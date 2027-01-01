@@ -190,12 +190,14 @@
 # keep this address. It is a 302, since the guide may move again.
 /packages                      /docs/distro/install-packages/ 302
 /packages/                     /docs/distro/install-packages/ 302
-# distro v0.6.0 took these two guides away, with the services that they are
-# about. The newest release that has them is v0.5.0.
+# distro v0.6.0 took this guide away, with the services that it is about. The
+# newest release that has it is v0.5.0.
 /docs/distro/project-git       https://github.com/holos-run/distro/blob/v0.5.0/docs/project-git.md 302
 /docs/distro/project-git/      https://github.com/holos-run/distro/blob/v0.5.0/docs/project-git.md 302
-/docs/distro/your-own-capability https://github.com/holos-run/distro/blob/v0.5.0/docs/your-own-capability.md 302
-/docs/distro/your-own-capability/ https://github.com/holos-run/distro/blob/v0.5.0/docs/your-own-capability.md 302
+# distro has no guide to a capability of your own since v0.6.0. Capabilities are
+# commercial, and their page says what there is.
+/docs/distro/your-own-capability /capabilities/ 302
+/docs/distro/your-own-capability/ /capabilities/ 302
 # distro's page on the foundation was at capabilities/ up to v0.4.0.
 /docs/capabilities             /docs/distro/foundation/ 301
 /docs/capabilities/            /docs/distro/foundation/ 301
