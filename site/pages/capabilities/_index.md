@@ -5,17 +5,33 @@ description: >
   sign-in, free with an account, and a preview environment for each pull request.
 ---
 
-A capability is something a platform team offers and a project uses. There are
-two. Both run today on one of [the project's own clusters](/clusters/):
+A capability is something a platform team offers and a project uses. Holos
+publishes two. Both run today on one of [the project's own clusters](/clusters/):
 
 - [Preview environments](#preview-environments): a running copy of your app for
   each pull request. It needs a subscription.
 - [Static sites](#static-sites): a page or a folder, published at a private
   link. It is free with an account in the Holos Console.
 
-Capabilities are commercial software, the free one too. Designing a capability
-of your own needs a subscription. The [foundation](/foundation/) under them is
-open source.
+The [Capability Studio](#capability-studio), with which your platform team designs
+and delivers its own, is planned.
+
+Capabilities are commercial software, the free one too. The
+[foundation](/foundation/) under them is open source.
+
+## Capability Studio
+
+The Capability Studio is how your platform team becomes a publisher of
+capabilities. It is planned, and not available yet. It will need a subscription.
+
+- **Design.** Your platform engineers will define what a capability offers, who may
+  use it, and the form that people fill in.
+- **Sign and deliver.** Your team will sign each capability with a key of your
+  own, and deliver it from your own git repository.
+- **Decide whom to trust.** Your security team will decide which publishers
+  your clusters accept. Holos Distributes will be one publisher among them.
+
+**[Book a briefing about the Capability Studio]({{< param booking_url >}})**
 
 ## How a team gets a project
 
