@@ -1,6 +1,6 @@
 ---
 source_path: docs/getting-started.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: Holos starts with a platform engineer. They install the platform broker once on each cluster, say who may claim a project there, and offer capabilities, such as static sites. Product engineers then claim projects and use what is offered, by themselves or through their coding agent. So a platform team can answer the many requests of product engineers without doing each one by hand.
 title: Getting started
@@ -22,7 +22,7 @@ This guide has two ways in. Take the one that fits you:
   You can look at a render, and build a cluster on your own machine with a workload
   of yours on it.
 
-[`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.6.0/AGENTS.md) says what each rung takes and what a laptop cluster does
+[`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.7.0/AGENTS.md) says what each rung takes and what a laptop cluster does
 to your machine. The [glossary](/docs/distro/glossary/) has the terms with a meaning of their own
 here.
 
@@ -59,7 +59,7 @@ guide, up to the broker's conditions. In it you:
 The claim policy is in Git, so a change of it is a pull request. [Set the site's
 values](/docs/distro/platform-broker/#3-set-the-sites-values) has each of its fields.
 
-### 3. Offer a capability
+### 3. Offer static sites
 
 A capability is something that a project can use. The files of the first step offer
 `static-sites` to every project on the cluster. See it on the cluster:
@@ -68,7 +68,9 @@ A capability is something that a project can use. The files of the first step of
 kubectl -n holos-api get capabilities
 ```
 
-The page of the cluster in the console lists it too, under **Capabilities**.
+The page of the cluster in the console lists it too, under **Capabilities**. Static
+sites is free with your account. More capabilities, and ones that you design yourself,
+need a subscription ([What is free](/docs/distro/install-packages/#what-is-free)).
 
 You decide who has it, in Git. For example, let the owners of each project turn it on
 themselves. In `holos/packages.cue`, add `enabledByDefault` beside `contact`:
@@ -80,7 +82,7 @@ themselves. In `holos/packages.cue`, add `enabledByDefault` beside `contact`:
 
 Then render, commit and push, as in step 6 of the install guide. This turns the
 capability off for the projects that you have already, such as `sample`, until an owner
-turns it on. [Limit them to some projects](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#limit-them-to-some-projects)
+turns it on. [Limit them to some projects](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md#limit-them-to-some-projects)
 has the other choices.
 
 ### 4. Give the product engineer a sign-in on the cluster
@@ -128,8 +130,10 @@ capability says **Not enabled**, choose **Enable**. You need no pull request for
 
 ### 3. Use it
 
-Connect your coding agent to the cluster. The project's page shows the command under
-**Connect Claude to a cluster**. For Claude Code, on the machine that runs the cluster:
+Connect your coding agent to the cluster. On the project's page, under **Clusters**, the
+link **Connect agents to** your cluster opens the page with the command. The console lists
+every cluster's connector under **Connectors** too. For Claude Code, on the machine that
+runs the cluster:
 
 ```sh
 claude mcp add --transport http holos https://holos-api.tidepool-large.localhost/mcp
@@ -138,7 +142,7 @@ claude mcp add --transport http holos https://holos-api.tidepool-large.localhost
 Run Claude Code in the same folder, and run `/mcp` to sign in. Use the email address and
 the password of the cluster, not your account of the console. Then ask for a page to be
 published in your project. [Check that they
-work](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#check-that-they-work) says how to see it.
+work](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md#check-that-they-work) says how to see it.
 
 When you no longer need the project, release it on its page. [What a release
 does](/docs/distro/platform-broker/#what-a-release-does) says what happens then.
@@ -325,7 +329,7 @@ This guide forks, because its goal is your own workload.
   does), and `certutil` for the browser's trust.
 - Ports 443, 80 and 5001 free on the loopback, and tidepool's subnet free:
   `subnet` in
-  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.6.0/providers/talos/clusters/tidepool/talosvm.json)
+  [`providers/talos/clusters/tidepool/talosvm.json`](https://github.com/holos-run/distro/blob/v0.7.0/providers/talos/clusters/tidepool/talosvm.json)
   names it.
 - A GitHub account, and a way to push to your fork from this machine: an SSH
   key or a token.
@@ -693,7 +697,7 @@ Logging in with kubectl for `kubectl` as yourself through Keycloak.
 
 **Temporal.** On a cluster that runs Temporal for claims, such as `estuary`, a
 claim opts in with `temporal: true`, and its owners and editors run workers for its
-workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.6.0/docs/temporal.md) is
+workflows. tidepool does not take Temporal. [`temporal.md`](https://github.com/holos-run/distro/blob/v0.7.0/docs/temporal.md) is
 the guide, from opting in to a worker and what to check when a call is
 refused.
 

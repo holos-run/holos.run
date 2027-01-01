@@ -1,6 +1,6 @@
 ---
 source_path: docs/packages.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: A package is a component that is not in the distro. It is a signed CUE module below packages.holos.run, such as the Holos API, packages.holos.run/api. You pin a version, and your render gets the module from its registry. The package names its own image, so your cluster needs no registry of its own.
 title: 'Packages: a component as a signed module'
@@ -39,7 +39,7 @@ and the fork stays as it is.
 
 ## Add the Holos API to a fork
 
-[`examples/holos-api/`](https://github.com/holos-run/distro/tree/v0.6.0/examples/holos-api) has the files of the first three rows.
+[`examples/holos-api/`](https://github.com/holos-run/distro/tree/v0.7.0/examples/holos-api) has the files of the first three rows.
 You need a cluster with the ingress Gateway and Keycloak, which every cluster of the
 distro has. It needs no Quay.
 
@@ -89,7 +89,7 @@ curl -sS https://holos-api.<ingress domain>/healthz
 
 ## What you write, and what the distro knows
 
-The distro has one struct, `Packages` ([`holos/components/packages.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/components/packages.cue)),
+The distro has one struct, `Packages` ([`holos/components/packages.cue`](https://github.com/holos-run/distro/blob/v0.7.0/holos/components/packages.cue)),
 with what it knows of the cluster for each package: the names of the hosts, the
 Gateway, the issuer of the tokens, the groups, the user of Argo CD and the bundle of
 CAs. So a call is short:
@@ -112,7 +112,7 @@ render with `field not allowed`, and so does a value of the wrong form.
 | `broker` | `packages.holos.run/broker` | nothing |
 | `artifacts` | `packages.holos.run/artifacts` | nothing |
 
-`actors` and `"static-sites"` are there on a cluster with [static sites](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md),
+`actors` and `"static-sites"` are there on a cluster with [static sites](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md),
 and `broker` on one that names `holos-broker`.
 
 ## Add the broker
@@ -141,7 +141,7 @@ if Takes["holos-broker"] {
 The check compares the version alone, so take the digest from the notes of the same version.
 
 Put this in `components/holos-broker/holos-broker.cue`, copy `typemeta.cue` and
-`typemeta.yaml` of [`examples/holos-api/`](https://github.com/holos-run/distro/tree/v0.6.0/examples/holos-api) beside it, and add
+`typemeta.yaml` of [`examples/holos-api/`](https://github.com/holos-run/distro/tree/v0.7.0/examples/holos-api) beside it, and add
 `"holos-broker"` to `site: components`, such as in a file `packages.cue`:
 
 ```cue
@@ -157,7 +157,7 @@ have yet. In a fork, from its root:
 touch holos/cue.mod/holos.keys
 grep -vxFf holos/cue.mod/holos.keys examples/artifacts/holos/cue.mod/holos.keys >> holos/cue.mod/holos.keys
 export CUE_REGISTRY=packages.holos.run=quay.io/holos-run
-(cd holos && cue mod get packages.holos.run/broker@v0.4.0 && holos module check)
+(cd holos && cue mod get packages.holos.run/broker@v0.7.0 && holos module check)
 ```
 
 [Set the site's values](/docs/distro/platform-broker/#3-set-the-sites-values) has the values of the
@@ -307,7 +307,7 @@ The render then leaves out the component, its Application, and the Capability of
 same name. You can leave the names in `components` and in `capabilities` of the cluster,
 so to turn the package on again you remove the field. No other Application changes.
 KRO's right to make the kind goes too, when `if Takes["static-sites"]` gives it
-([Turn them on](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#turn-them-on)).
+([Turn them on](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md#turn-them-on)).
 
 - **`static-sites`** can go alone. `actors` stays, and still admits the image of the
   static sites. Set `packages: actors: config: imagePrefixes` for other images.
@@ -322,7 +322,7 @@ KRO's right to make the kind goes too, when `if Takes["static-sites"]` gives it
 Before you turn a package off on a cluster that runs it, decide what becomes of the
 objects that exist, such as the sites that people published. We tested the render, and
 not what happens to them on a live cluster. For static sites, read
-[Turn them off](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#turn-them-off) first.
+[Turn them off](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md#turn-them-off) first.
 
 ## Use a copy of the image
 

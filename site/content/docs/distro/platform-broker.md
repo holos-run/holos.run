@@ -1,6 +1,6 @@
 ---
 source_path: docs/platform-broker.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: 'This guide is for a platform engineer who installs the platform broker on a cluster and did not build it. The broker lets a platform team answer the many requests of product engineers without doing each one by hand. You set the rules once, in git: who may claim a project, how many, and what a project can use. Product engineers then serve themselves within them.'
 title: 'The platform broker: install, operate and uninstall'
@@ -111,7 +111,9 @@ Where the cluster runs the Holos API, the broker also tells the console [what
 the cluster offers its projects](#what-the-cluster-offers), and where the
 cluster's connector is. The address is the Holos API's own unless you set
 another. Say whether Claude's cloud can reach it. It cannot reach a name that
-only your network resolves, and the console then sends people to Claude Code:
+only your network resolves. Where the console then says what a project can use,
+it sends people to Claude Code. The steps on the cluster's page under
+**Connectors** are the same either way:
 
 ```cue
 broker: connector: {
@@ -126,8 +128,8 @@ for each of its versions. Raise the pin together with the package:
 
 ```cue
 holosBroker: {
-	version: "0.39.1"
-	digest:  "sha256:73e2dc2ffa5dc5f1a80e572cf0bd3cefe4ee8a0052e470cce33925828afd9c89"
+	version: "0.42.0"
+	digest:  "sha256:6a56e585be2d03caa890939773621577776f1712c75494a97a04c949a741e211"
 }
 ```
 
@@ -263,7 +265,7 @@ with `list` alone is there for each kind that a capability offers, so that the
 broker can [count its objects](#how-many-objects-each-project-made). The other
 is there for each kind that a capability [lists in the console](#what-a-project-made). The `holos-api`
 line is there only where the cluster runs the Holos API, and the `istio-ingress`
-line only where it has [static sites](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md), or had them. Where
+line only where it has [static sites](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md), or had them. Where
 `constrainedImpersonation` is `false`, the broker may also create roots.
 
 The broker makes a root as the person who claimed, through the
@@ -348,9 +350,27 @@ cluster.
 The broker reads the kinds through the ClusterRole
 `holos-broker-project-objects`, which aggregates each ClusterRole with the
 label `console.holos.run/aggregate-to-holos-broker-project-objects: "true"`. The
-package has one for the kinds that `providers.holosAPI.capabilities` lists. If
-you bring a `Capability` with a list in another way, bring such a role with it,
-with `get`, `list` and `watch` on the kind and nothing else.
+package has one for the kinds that `providers.holosAPI.capabilities` lists.
+
+### The details of an object
+
+A person who may see a project's static sites can open **Details** on one in the
+console. The console asks the broker while the person looks, and the broker reads
+the answer from the cluster. Neither the hub nor the console stores it. This needs
+holos-broker 0.42.0 or later, and `packages.holos.run/actors` v0.5.0 or later.
+
+| Leaves the cluster, while a person looks | Stays on the cluster |
+|---|---|
+| The path and the size of each file of the site | What is in the files |
+| The version, when it was published, and the size and the time of its saved snapshot | Everything else in the bucket |
+
+- **Who can ask.** An owner, an editor or a viewer of the project. The broker checks
+  the person's role on the cluster for each request.
+- **A site that sleeps** is started to list its files, and goes back to sleep by
+  itself. The size of its snapshot needs no start.
+- **To offer none,** take `details` out of the list of the capability `static-sites`.
+- **A broker that was enrolled before** gets the right to answer when it next renews its
+  login. Until then the console says that the broker does not answer for this yet.
 
 ### How many objects each project made
 
@@ -383,20 +403,21 @@ let no such field leave the cluster in a count.
 The broker lists the kinds through the ClusterRole `holos-broker-usage`, which
 aggregates each ClusterRole with the label
 `console.holos.run/aggregate-to-holos-broker-usage: "true"`. The package has one
-for the kinds that `providers.holosAPI.capabilities` offers. If you bring a
-`Capability` in another way, bring such a role with it, with `list` on the kind
-and nothing else. To count nothing of a kind, give the broker no such role.
+for the kinds that `providers.holosAPI.capabilities` offers. To count nothing of a kind, give the broker no such role.
 
 ### The projects claimed in Git
 
 The projects your team claims in Git (`holos/projects/`) are not claimed
 through the console. The broker reports the ones of its cluster, so that the
 console shows them too, marked **From Git**. This needs holos-broker 0.22.0 or
-later.
+later, and 0.40.0 for the icon and the created date. Set `icon` in a claim only
+when your site takes `packages.holos.run/broker` v0.6.0 or later: the render
+stops at the field with an older one.
 
-- **What it sends.** The project's ID, its `displayName` and `description`, and
-  the email addresses of its owners, editors and viewers. It sends all of them
-  within about two minutes of a sync that changes one, and once an hour.
+- **What it sends.** The project's ID, its `displayName`, `description` and
+  `icon`, when its namespace was made, and the email addresses of its owners,
+  editors and viewers. It sends all of them within about two minutes of a sync
+  that changes one, and once an hour.
 - **Who sees it.** Each member of the console's organization sees the project
   and its owners. Only the project's owners, the organization's owners and the
   staff of Holos see the editors and viewers.
@@ -420,7 +441,8 @@ then sends [no count](#how-many-objects-each-project-made) of them either:
 broker: reportGitProjects: false
 ```
 
-To say what a project is for, set both fields in its claim. They also go on its
+To say what a project is for, and to give it an icon, set these fields in its
+claim. `icon` is the name of an icon in the console's list. They also go on its
 namespace, as [the annotations of a project claimed in the
 console](#the-projects-name-and-description) do:
 
@@ -428,6 +450,7 @@ console](#the-projects-name-and-description) do:
 projects: "tax-assistant": {
 	displayName: "Tax assistant"
 	description: "Answers questions about taxes."
+	icon:        "calculator"
 	owners: "dana@example.com": _
 }
 ```
@@ -536,20 +559,21 @@ the group until it expires.
 
 ## The project's name and description
 
-An owner names and describes the project on its page in the console. The
-broker writes both to the root, and KRO writes them to the project's namespace
-as the annotations `holos.run/display-name` and `holos.run/description`, so
-people and agents on the cluster can see what the project is for. To read the
-description of a project named `demo`:
+An owner names and describes the project, and picks its icon, in the console. The
+broker writes them to the root, and KRO writes them to the project's namespace as
+the annotations `holos.run/display-name`, `holos.run/description` and
+`holos.run/icon`, so people and agents on the cluster can see what the project is
+for. To read the description of a project named `demo`:
 
 ```bash
 kubectl get namespace demo -o jsonpath='{.metadata.annotations.holos\.run/description}'
 ```
 
 On a cluster that runs the Holos API, its projects and their MCP tools carry
-both too. Change them in the console: KRO puts back a change made on the
-namespace. They need holos-broker 0.17.0 or later. The
-broker's messages to the console never hold either.
+the name and the description too. Change all three in the console: KRO puts back a
+change made on the namespace. The name and the description need holos-broker 0.17.0
+or later, and the icon 0.40.0. The broker's messages to the console never hold any
+of them.
 
 ## What the project's owners enabled
 
@@ -586,7 +610,7 @@ An owner of a project claimed in the console raises a limit of the project, such
 its memory or how many databases it may have, with no pull request to you. **Your
 maximum always wins.** You set the default and the maximum of each limit in
 `claimQuota` of the cluster, in `holos/clusters.cue`
-([A claim's quota](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#a-claims-quota)):
+([A claim's quota](https://github.com/holos-run/distro/blob/v0.7.0/holos/README.md#a-claims-quota)):
 
 - The broker refuses a raise above the maximum, and the console tells the owner what
   is used, the limit and the maximum.

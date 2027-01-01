@@ -1,6 +1,6 @@
 ---
 source_path: docs/delegated-writes.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: This page is for a platform team whose cluster takes delegated writes from the Holos Console. It covers what a role bound to a person does to delegated writes, how to answer "who made this", and which side owns each way delegated writes can stop.
 title: 'Delegated writes: bindings, the report and the runbook'
@@ -100,7 +100,7 @@ forms there are: they are in the `Capability` objects of the cluster
   longer an owner or an editor of the project.
 - Whether the project may use the capability is for the kind's own admission rule
   to say, as for
-  every other write ([Capabilities of a project](https://github.com/holos-run/distro/blob/v0.6.0/docs/project-capabilities.md)).
+  every other write.
 - The person needs the right to write the kind in their project, as with
   `kubectl`.
 - A form creates and changes objects. It never deletes one.

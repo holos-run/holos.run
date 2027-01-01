@@ -1,6 +1,6 @@
 ---
 source_path: docs/sites.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: 'This guide is for a fork that runs clusters at a site of its own: a few hosts, a network and a resolver, as the garage is for holos-run/distro. It says where the site''s real values go, how to render and build with them, and what a fork commits, so that a public fork does not publish its network.'
 title: A site of your own
@@ -13,7 +13,7 @@ what a fork commits, so that a public fork does not publish its network.
 
 A site's values are its addresses, its domains, its owners and its Ceph
 cluster: `sites.<name>` and the site's clusters in
-[`holos/clusters.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/clusters.cue), and each cluster's
+[`holos/clusters.cue`](https://github.com/holos-run/distro/blob/v0.7.0/holos/clusters.cue), and each cluster's
 `talosvm.json`. They do not go in the fork. The public CUE holds the site and
 its clusters with example values as defaults, and the real values are in a
 site directory, kept outside the checkout, in a private repository of its
@@ -74,18 +74,18 @@ A site directory is laid out as the garage's is:
 - **`network.json`** is the node network of every Proxmox cluster of the
   site: `nodeSubnet`, `gateway`, `nameserver` and the `reservations` no node
   may take, such as the ingress Gateways' addresses. Its format and checks are
-  in [The site's node network](https://github.com/holos-run/distro/blob/v0.6.0/providers/talos/README.md#the-sites-node-network).
+  in [The site's node network](https://github.com/holos-run/distro/blob/v0.7.0/providers/talos/README.md#the-sites-node-network).
 - **`clusters/<cluster>/talosvm.json`** is the cluster's config for
   `talosvm`, its Talos version, sizes and first address
-  ([Config](https://github.com/holos-run/distro/blob/v0.6.0/providers/talos/README.md#config)), and
+  ([Config](https://github.com/holos-run/distro/blob/v0.7.0/providers/talos/README.md#config)), and
   **`clusters/<cluster>/systemd/`** holds the cluster's systemd drop-ins,
   such as the etcd snapshot timer's
-  ([etcd snapshots](https://github.com/holos-run/distro/blob/v0.6.0/providers/talos/README.md#etcd-snapshots)).
+  ([etcd snapshots](https://github.com/holos-run/distro/blob/v0.7.0/providers/talos/README.md#etcd-snapshots)).
 
 The site directory must be outside the fork's checkout: `cmd/render` refuses
 a site directory in the git checkout, or one whose `cue/` is, links resolved.
 
-[`examples/site/`](https://github.com/holos-run/distro/tree/v0.6.0/examples/site) is a complete site directory with
+[`examples/site/`](https://github.com/holos-run/distro/tree/v0.7.0/examples/site) is a complete site directory with
 example values, which sets those of `estuary`, the example cluster: copy it
 out of the clone and put your site's values in place of its examples. Its
 README says how to render and build with it, and the rendertest
@@ -95,9 +95,9 @@ the public CUE.
 ## Adding a site and its clusters
 
 1. **Add the site and its clusters to the public CUE**, in
-   `holos/clusters.cue`, as [Clusters](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#clusters) and
+   `holos/clusters.cue`, as [Clusters](https://github.com/holos-run/distro/blob/v0.7.0/holos/README.md#clusters) and
    [Adding a
-   cluster](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#adding-a-cluster) say, with every value the
+   cluster](https://github.com/holos-run/distro/blob/v0.7.0/holos/README.md#adding-a-cluster) say, with every value the
    site sets written as a default that is an example value: an address in
    RFC 5737's documentation networks, `192.0.2.0/24`, `198.51.100.0/24` and
    `203.0.113.0/24`, a name under `example.com`, `example.net`,
@@ -140,7 +140,7 @@ the public CUE.
 
    Its pins go in `holos/pins/alpha.cue`, a copy of another cluster's with
    the name changed ([Adding a
-   cluster](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#adding-a-cluster), step 2). `source` is where
+   cluster](https://github.com/holos-run/distro/blob/v0.7.0/holos/README.md#adding-a-cluster), step 2). `source` is where
    the cluster's Argo CD syncs from. A fork's own cluster follows the fork,
    not `upstream`, which is holos-run/distro's `main` with the garage's
    signing keys: `fork.repoURL` is the fork's repository, from
@@ -201,14 +201,14 @@ the public CUE.
    value, so check those by hand. It does not
    read a CustomResourceDefinition, or a name under `.invalid` or
    `.localhost` (`cmd/render/main.go`, A site directory;
-   [Render](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#render)).
+   [Render](https://github.com/holos-run/distro/blob/v0.7.0/holos/README.md#render)).
 
 4. **Know where the render can deploy from.** A public fork cannot deploy
    its site's values from git. What a public fork commits is the render with
    the example values; a cluster that synced it from git would run with
    them. Deploying the site's render as an artifact, outside git, takes the
    render worker and a cluster that promotes from artifacts
-   ([What the fork commits](#what-the-fork-commits), below). [Adding a cluster](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#adding-a-cluster) renders
+   ([What the fork commits](#what-the-fork-commits), below). [Adding a cluster](https://github.com/holos-run/distro/blob/v0.7.0/holos/README.md#adding-a-cluster) renders
    with `render.sh`, merges and syncs from git, so its steps 3 and on deploy
    your site's values only from a private fork.
 
@@ -218,15 +218,15 @@ the public CUE.
    restart a Proxmox cluster without one. It also needs `PROXMOX_URL`,
    `PROXMOX_TOKEN_ID` and `PROXMOX_TOKEN_SECRET` in the environment, and the
    Proxmox cluster's CA in a file ([Credentials and the
-   CA](https://github.com/holos-run/distro/blob/v0.6.0/providers/proxmox/README.md#credentials-and-the-ca)):
+   CA](https://github.com/holos-run/distro/blob/v0.7.0/providers/proxmox/README.md#credentials-and-the-ca)):
 
    ```sh
    HOLOS_SITE_DIR=<site directory> go run ./providers/talos/cmd/talosvm create -cluster alpha -dry-run
    ```
 
    The rest of the cluster's steps are [Adding a
-   cluster](https://github.com/holos-run/distro/blob/v0.6.0/holos/README.md#adding-a-cluster) and [Bringing a cluster
-   up](https://github.com/holos-run/distro/blob/v0.6.0/providers/talos/README.md#bringing-a-cluster-up).
+   cluster](https://github.com/holos-run/distro/blob/v0.7.0/holos/README.md#adding-a-cluster) and [Bringing a cluster
+   up](https://github.com/holos-run/distro/blob/v0.7.0/providers/talos/README.md#bringing-a-cluster-up).
    After a change to the site directory,
    `HOLOS_SITE_DIR=<site directory> go test ./providers/talos/...` checks
    every cluster's `talosvm.json` against `network.json` and each other's
@@ -377,14 +377,14 @@ components read of it and nothing more:
 
 - **Its registry entry**, unless the site keeps that too ([A component the fork
   does not name](#a-component-the-fork-does-not-name)), marked `siteOnly: true`
-  ([`holos/registry.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/registry.cue)), so a cluster names it in
+  ([`holos/registry.cue`](https://github.com/holos-run/distro/blob/v0.7.0/holos/registry.cue)), so a cluster names it in
   its `components`, its pin turns it on, and its sync wave holds its place.
   It is alone at its level of the registry, which `cue vet` checks, so the
   wave is its own.
   A render with no site directory renders neither the component nor its
   Application, so the committed render holds no file of it.
 - **The provider's shape** the other components read, such as `HolosAPI` in
-  [`holos/components/holos-api.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/components/holos-api.cue): its
+  [`holos/components/holos-api.cue`](https://github.com/holos-run/distro/blob/v0.7.0/holos/components/holos-api.cue): its
   namespace, roles, hosts and the flags other components pass for it.
 
 The site holds the component's directory whole, at
@@ -479,7 +479,7 @@ site: registry: {
 ```
 
 An entry has the fields of any registry entry (`#Registration`,
-[`holos/registry.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/registry.cue)), such as `requires`,
+[`holos/registry.cue`](https://github.com/holos-run/distro/blob/v0.7.0/holos/registry.cue)), such as `requires`,
 `syncOptions` and `ignoreDifferences`, and says its place by another entry, one
 of the fork's or one of the site's own:
 
@@ -511,10 +511,10 @@ a `siteOnly` entry on any other.
 
 ### A site's own server of static sites
 
-The distro has no program that serves [static sites](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md). A site
+The distro has no program that serves [static sites](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md). A site
 directory, or a fork, brings one as a component of its own, and says who it is in
-`providers: holosAPI: siteServer` ([`holos/clusters.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/clusters.cue)).
-[Static sites](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#turn-them-on) has the steps, and what the distro makes
+`providers: holosAPI: siteServer` ([`holos/clusters.cue`](https://github.com/holos-run/distro/blob/v0.7.0/holos/clusters.cue)).
+[Static sites](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md#turn-them-on) has the steps, and what the distro makes
 for the program.
 
 ## A cluster the site owns
@@ -601,7 +601,7 @@ the site's render, from `cmd/render --site-dir`, out of git.
 
 Its clusters then deploy the site's render as an artifact, outside git, which
 is the path the garage takes: the render worker
-([`render-worker.md`](https://github.com/holos-run/distro/blob/v0.6.0/docs/render-worker.md), The site) reads the site directory
+([`render-worker.md`](https://github.com/holos-run/distro/blob/v0.7.0/docs/render-worker.md), The site) reads the site directory
 with a read-only deploy key of the site's repository alone, renders a pair
 of a distro commit and a site commit, and pushes the render to the cluster's
 registry, which its Argo CD reads once promote has checked it. The site commit
