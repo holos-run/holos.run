@@ -34,6 +34,13 @@ The [capabilities](/capabilities/) are under a commercial agreement, apart from
 the foundation. Static sites is free with an account in the Holos Console. The
 others need a subscription.
 
+## Release channels
+
+The foundation has one release channel, the regular one, and it is free.
+Security fixes come in its latest version, which is the only one supported. A
+stable channel, with security fixes for older versions, is planned for
+subscribers.
+
 ## The projects Holos integrates
 
 Holos integrates other open source projects. Each ships under its own license,

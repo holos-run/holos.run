@@ -45,11 +45,13 @@ Debian is for Linux. New [controls](/capabilities/#a-capability-and-a-control),
 such as post-quantum encryption, reach you through it. Holos builds no
 cryptography of its own.
 
-The [capabilities](/capabilities/) on top of it are commercial. There are two.
+The [capabilities](/capabilities/) on top of it are commercial. Holos publishes two.
 [Static sites](/capabilities/#static-sites), which the people you choose open
 with their sign-in, is free with an account. [Preview
 environments](/capabilities/#preview-environments), a running copy of an app for
-each pull request, needs a subscription.
+each pull request, needs a subscription. The [Capability
+Studio](/capabilities/#capability-studio) is planned: with it, your platform team
+will design, sign and deliver its own.
 
 A single vendor's software package cannot configure itself because it must
 operate in the context of the whole platform. Holos distributes the integration
