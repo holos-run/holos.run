@@ -1,6 +1,6 @@
 ---
 source_path: docs/install-packages.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: 'This guide is for a platform engineer who has a cluster with the Holos distro, or who makes one on a laptop. It installs the four Holos packages from their public registry, checks their signatures, and upgrades them. The registry needs no login. Only the broker needs something from us: an account in the Holos console, to which we invite you (step 7).'
 title: Install and upgrade the Holos packages
@@ -32,6 +32,16 @@ them. Your use of them is governed by your agreement with Holos Distributes, Inc
 without an agreement you have no right to use them. The file `LICENSE` of each package says
 so. The distro itself has the Apache License 2.0.
 
+### What is free
+
+| What | What it takes |
+| --- | --- |
+| The open source components: the distro and the [Holos foundation](https://github.com/holos-run/foundation) | nothing. One release channel, the regular one. Security fixes come in the latest version, the only one supported |
+| Static sites, with the Holos API and the broker that it needs | an account in the Holos console |
+| Every other capability | a subscription |
+| The Capability Studio, to design, sign and deliver capabilities of your own. It is planned, and not available yet | a subscription |
+| A stable release channel, with security fixes for older versions. It is planned too | a subscription |
+
 ### Before you start
 
 - **A fork of the distro, on its branch `main`.** The releases before v0.6.0 are older than the
@@ -44,7 +54,7 @@ so. The distro itself has the Apache License 2.0.
   ports, so take `tidepool` down first.
 - **On another cluster,** look that its `components` in `holos/clusters.cue` have the names
   in the table above. The pages of the packages have the versions and the settings that they
-  need: [static sites](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#what-the-cluster-needs-first), and
+  need: [static sites](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md#what-the-cluster-needs-first), and
   [the broker](/docs/distro/platform-broker/#1-check-what-the-cluster-needs), which also needs
   Kubernetes 1.36 or one more setting.
 - **A [site directory](/docs/distro/sites/),** if you have one: put the files of step 5 in its `cue/`
@@ -114,8 +124,8 @@ grep -F "$(grep -v -e '---' holos-commercial.pub | tr -d '\n')" examples/artifac
 
 ```sh
 cosign verify --key holos-commercial.pub --rekor-threshold=0 \
-  -a module=packages.holos.run/artifacts@v0 -a version=v0.6.0 \
-  quay.io/holos-run/packages.holos.run/artifacts:v0.6.0
+  -a module=packages.holos.run/artifacts@v0 -a version=v0.11.0 \
+  quay.io/holos-run/packages.holos.run/artifacts:v0.11.0
 ```
 
 **An image,** by its digest. The file `CHANGELOG.md` of each package names its image and the
@@ -138,8 +148,8 @@ ours, and that signature is in the public log. The version is in the identity:
 ```sh
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/holos-run/agent/.github/workflows/release.yaml@refs/tags/v0.39.1 \
-  ghcr.io/holos-run/holos-broker@sha256:73e2dc2ffa5dc5f1a80e572cf0bd3cefe4ee8a0052e470cce33925828afd9c89
+  --certificate-identity https://github.com/holos-run/agent/.github/workflows/release.yaml@refs/tags/v0.42.0 \
+  ghcr.io/holos-run/holos-broker@sha256:6a56e585be2d03caa890939773621577776f1712c75494a97a04c949a741e211
 ```
 
 ## 4. Choose all the packages, or one
@@ -148,14 +158,14 @@ cosign verify \
   until step 7.
 - **The Holos API alone.** Follow
   [Add the Holos API to a fork](/docs/distro/packages/#add-the-holos-api-to-a-fork), whose files are in
-  [`examples/holos-api/`](https://github.com/holos-run/distro/tree/v0.6.0/examples/holos-api). It has its own commands to check, render
+  [`examples/holos-api/`](https://github.com/holos-run/distro/tree/v0.7.0/examples/holos-api). It has its own commands to check, render
   and see that it works. Come back for [the laptop cluster](#on-the-laptop-cluster) and for
   step 8.
 - **The broker alone.** Follow [Add the broker](/docs/distro/packages/#add-the-broker), and then step 7.
 
 ## 5. Add the files
 
-All files are in [`examples/artifacts/holos/`](https://github.com/holos-run/distro/tree/v0.6.0/examples/artifacts/holos). Copy them over
+All files are in [`examples/artifacts/holos/`](https://github.com/holos-run/distro/tree/v0.7.0/examples/artifacts/holos). Copy them over
 `holos/` of your fork:
 
 ```sh
@@ -164,16 +174,16 @@ cp -R examples/artifacts/holos/. holos/
 
 | File in `holos/` | What it is |
 | --- | --- |
-| [`packages.cue`](https://github.com/holos-run/distro/blob/v0.6.0/examples/artifacts/holos/packages.cue) | the components that your fork adds, and what `tidepool-large` offers |
-| [`components/artifacts.cue`](https://github.com/holos-run/distro/blob/v0.6.0/examples/artifacts/holos/components/artifacts.cue) | the one call of the packages, `_Artifacts` |
+| [`packages.cue`](https://github.com/holos-run/distro/blob/v0.7.0/examples/artifacts/holos/packages.cue) | the components that your fork adds, and what `tidepool-large` offers |
+| [`components/artifacts.cue`](https://github.com/holos-run/distro/blob/v0.7.0/examples/artifacts/holos/components/artifacts.cue) | the one call of the packages, `_Artifacts` |
 | `components/holos-api/`, `actors/`, `static-sites/`, `holos-broker/` | one component for each package, which takes its part of the call |
-| [`cue.mod/module.cue`](https://github.com/holos-run/distro/blob/v0.6.0/examples/artifacts/holos/cue.mod/module.cue) | the versions |
-| [`cue.mod/holos.keys`](https://github.com/holos-run/distro/blob/v0.6.0/examples/artifacts/holos/cue.mod/holos.keys) | the public keys that the site trusts, one in each line: that of step 3, and that of the Holos foundation, which signs `packages.holos.run/package`, the shared interface of the packages |
-| [`cue.mod/holos.sum`](https://github.com/holos-run/distro/blob/v0.6.0/examples/artifacts/holos/cue.mod/holos.sum) | the digest and the content hash of each module |
+| [`cue.mod/module.cue`](https://github.com/holos-run/distro/blob/v0.7.0/examples/artifacts/holos/cue.mod/module.cue) | the versions |
+| [`cue.mod/holos.keys`](https://github.com/holos-run/distro/blob/v0.7.0/examples/artifacts/holos/cue.mod/holos.keys) | the public keys that the site trusts, one in each line: that of step 3, and that of the Holos foundation, which signs `packages.holos.run/shape`, the shared interface of the packages |
+| [`cue.mod/holos.sum`](https://github.com/holos-run/distro/blob/v0.7.0/examples/artifacts/holos/cue.mod/holos.sum) | the digest and the content hash of each module |
 
 The copy replaces `holos/cue.mod/module.cue`. If your fork pins other modules already, keep
 your three files of `cue.mod/`, add the two lines of `holos.keys`, and run
-`cue mod get packages.holos.run/artifacts@v0.6.0` in `holos/`.
+`cue mod get packages.holos.run/artifacts@v0.11.0` in `holos/`.
 
 For another cluster than `tidepool-large`, change its name and its ingress domain in
 `packages.cue`.
@@ -227,7 +237,7 @@ Check the modules, and render:
 holos/render.sh
 ```
 
-The check prints a line that starts with `verified` for each of the five modules, and then
+The check prints a line that starts with `verified` for each of the six modules, and then
 renders into a temporary directory. When it stops, nothing was written.
 
 Look at what the packages add, and commit the files together with the render:
@@ -334,7 +344,7 @@ kubectl -n sample delete staticsite install-check
 ```
 
 People and their agents publish through the Holos API and not with `kubectl`.
-[Check that they work](https://github.com/holos-run/distro/blob/v0.6.0/docs/static-sites.md#check-that-they-work) has the steps.
+[Check that they work](https://github.com/holos-run/distro/blob/v0.7.0/docs/static-sites.md#check-that-they-work) has the steps.
 
 **To share a site** with a person who has no role in its project, ask your agent to share it
 with their email address. On a cluster with the broker, the project's page in the console has
@@ -391,8 +401,8 @@ before you install it.
 
    ```cue
    	holosBroker: {
-   		version: "0.39.1"
-   		digest:  "sha256:73e2dc2ffa5dc5f1a80e572cf0bd3cefe4ee8a0052e470cce33925828afd9c89"
+   		version: "0.42.0"
+   		digest:  "sha256:6a56e585be2d03caa890939773621577776f1712c75494a97a04c949a741e211"
    	}
    ```
 
@@ -450,6 +460,17 @@ broker from an earlier version needs a new token from the console, so read
 [Move a broker to holos-system](/docs/distro/platform-broker/#move-a-broker-to-holos-system) before you
 take it.
 
+**`artifacts` v0.9.0 has the shared interface of the packages under a new name,**
+`packages.holos.run/shape` in place of `packages.holos.run/package`. When you come from an older one:
+
+1. In `holos/cue.mod/holos.keys`, change the path `packages.holos.run/package` to
+   `packages.holos.run/shape`. The key is the same.
+2. Raise all packages in one change, those of the Holos foundation too, if you have any.
+3. After the `cue mod get` below, run `cue mod tidy` in `holos/`. It takes `packages.holos.run/package`
+   out of `module.cue`. In a site directory, delete that line by hand instead.
+
+Its notes, and those of v0.7.0, name two forms that a site with patches has to change.
+
 **On a laptop cluster, sites can stop while you check and render.** `holos module check` and
 `holos/render.sh` use all CPUs of the machine that they run on. When the cluster runs on it
 too, its sites can fail to open until both end. With 6 CPUs, a site was down for about 3
@@ -463,12 +484,12 @@ Put the version that you want in the second command:
 ```sh
 cd holos
 holos module outdated
-cue mod get packages.holos.run/artifacts@v0.6.0
+cue mod get packages.holos.run/artifacts@v0.11.0
 holos module check
 cd ..
 ```
 
-`v0.6.0` is the version that you have after step 5, so with it nothing changes. The check
+`v0.11.0` is the version that you have after step 5, so with it nothing changes. The check
 gets the new modules, verifies them, and writes their lines in `holos.sum`.
 
 **One package alone.** When you have no `artifacts`, name the package in its place, such as
@@ -484,7 +505,7 @@ check verified. They are not on GitHub. After `holos module check`, read them in
 
 ```sh
 ls "$CUE_CACHE_DIR/mod/extract/packages.holos.run/"
-cat "$CUE_CACHE_DIR/mod/extract/packages.holos.run/artifacts@v0.6.0/CHANGELOG.md"
+cat "$CUE_CACHE_DIR/mod/extract/packages.holos.run/artifacts@v0.11.0/CHANGELOG.md"
 ```
 
 Read those of each package that changes, from the version that you have to the new one. They
@@ -506,6 +527,34 @@ The diff has each object that changes on the cluster, and nothing else changes t
 the notes say that nothing on the cluster changes, `git diff holos/deploy` prints nothing,
 and only `module.cue` and `holos.sum` in `holos/cue.mod/` differ. Commit the files and the
 render in one commit, and push. Argo CD syncs it.
+
+### When holos-api stays on the old version
+
+A version of `api` can add a field to the kind `Capability`, and a version of `static-sites`
+can set it, as v0.4.0 of both do with `details`. When one commit brings both, Argo CD compares the
+new `Capability` with the definition that the cluster still has, which refuses the new field. The
+Application `holos-api` then shows `Synced` and keeps the old version.
+
+So look at the image that runs, not at `Synced`. It is the one that the render names:
+
+```sh
+kubectl -n holos-api get deployment holos-api \
+  -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+```
+
+If it is the old one, sync the definition alone. Then make Argo CD compare again:
+
+```sh
+kubectl -n argocd patch applications.argoproj.io holos-api --type merge -p '{"operation":
+  {"sync":{"syncOptions":["ServerSideApply=true"],"resources":[{"group":"apiextensions.k8s.io",
+  "kind":"CustomResourceDefinition","name":"capabilities.api.holos.run"}]}}}'
+kubectl wait crd/capabilities.api.holos.run --for=condition=Established
+sleep 15
+kubectl -n argocd annotate applications.argoproj.io holos-api \
+  argocd.argoproj.io/refresh=hard --overwrite
+```
+
+Argo CD syncs the rest within a minute.
 
 ### Go back
 

@@ -2,7 +2,7 @@
 description: A Kubernetes platform written in CUE, rendered into plain manifests that Argo CD syncs to Talos clusters.
 linkTitle: Distro
 source_path: docs/_index.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 title: Holos distro
 ---
@@ -11,8 +11,13 @@ title: Holos distro
 The Holos distro is a Kubernetes platform written in CUE. The `holos` CLI
 renders it into plain manifests, and Argo CD syncs them to Talos clusters. Its
 brand is the fictional Bank of the Salish Sea, set in one place,
-[`holos/brand.cue`](https://github.com/holos-run/distro/blob/v0.6.0/holos/brand.cue), so a vendor's distribution sets its
+[`holos/brand.cue`](https://github.com/holos-run/distro/blob/v0.7.0/holos/brand.cue), so a vendor's distribution sets its
 own brand there and the names follow.
+
+**The distro is being replaced by the Holos foundation**, the same kind of open
+source components as signed packages, in
+[holos-run/foundation](https://github.com/holos-run/foundation). Start there for
+something new. The foundation does not have every component of the distro yet.
 
 The distro is young. It has one maintainer, releases tagged `v*`, and
 contracts that still change between releases. These pages are the docs of its
@@ -40,15 +45,16 @@ With no account, climb the open source distro one rung at a time:
 
 - [Getting started](/docs/distro/getting-started/) has the steps of the platform engineer and the
   product engineer, and the commands of the first two rungs.
-- [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.6.0/AGENTS.md) says,
+- [`AGENTS.md`](https://github.com/holos-run/distro/blob/v0.7.0/AGENTS.md) says,
   for you or your coding agent, how far each claim can be checked, what each
   rung takes, and where to stop and ask.
-- [`README.md`](https://github.com/holos-run/distro/blob/v0.6.0/README.md) says
+- [`README.md`](https://github.com/holos-run/distro/blob/v0.7.0/README.md) says
   what the distro is for and which projects it brings together.
 - [Foundation](/docs/distro/foundation/) lists what the distro does for a platform, and
   what capabilities and controls stand on.
 - [Install and upgrade the Holos packages](/docs/distro/install-packages/) adds the Holos API, static
-  sites and the broker to a cluster. They are commercial.
+  sites and the broker to a cluster. They are commercial, and static sites is free with an
+  account.
 - [The platform broker](/docs/distro/platform-broker/) connects a cluster to the Holos
   Console: how to install it, tell that it works and uninstall it.
 - [Glossary](/docs/distro/glossary/) defines the distro's own words.

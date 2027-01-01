@@ -22,7 +22,7 @@ projects:
   - name: Perses
     url: https://perses.dev/
 source_path: docs/foundation/monitoring.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: Holos offers a robust configuration layer that lets your existing SRE, platform and product teams add the dashboards and alerts they need most.
 title: Monitoring

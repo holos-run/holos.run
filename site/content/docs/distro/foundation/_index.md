@@ -1,6 +1,6 @@
 ---
 source_path: docs/foundation/README.md
-source_ref: v0.6.0
+source_ref: v0.7.0
 source_repo: holos-run/distro
 summary: 'The foundation is what capabilities and controls stand on: identity, certificates, a zero-trust network, signed delivery and the like. It is made of components, which upstream projects and their vendors build and the distribution configures to work together. The list, with the components, projects and vendors of each part, is on the website at holos.run/foundation.'
 title: Foundation
@@ -16,23 +16,23 @@ projects and vendors of each part, is on the website at
 
 Three words, each with one meaning:
 
-- The **foundation** is what the other two stand on. Nearly all of the
-  distribution is foundation today.
+- The **foundation** is what the other two stand on. It is open source, and it
+  is what the distribution holds.
 - A **capability** is something a platform team offers to product teams who
-  claim projects that host the capability, such as static sites.
+  claim projects that host the capability, such as static sites. Capabilities
+  are commercial and not in the distribution.
 - A **control** is something that is true of the whole platform, such as
   deploying only signed changes. The platform team turns it on, and it holds
   for everyone.
 
-The distribution is the foundation together with the capability definitions
-that ship in it, which are added on top over time.
+[What is free](/docs/distro/install-packages/#what-is-free) says what needs a subscription.
 [holos.run/capabilities](https://holos.run/capabilities/) says more about
 capabilities and controls.
 
 ## Change a part of the foundation
 
 The parts are defined in CUE in
-[`holos/foundation/`](https://github.com/holos-run/distro/tree/v0.6.0/holos/foundation). Each part names its verb
+[`holos/foundation/`](https://github.com/holos-run/distro/tree/v0.7.0/holos/foundation). Each part names its verb
 (secure, contain, control, monitor or evaluate) or the platform group, a
 one-line outcome, the components that deliver it as the registry knows them,
 the upstream projects, and the vendors who publicly sell a commercial offer on
@@ -47,7 +47,7 @@ Each part has one page in this directory, named by its slug, such as
 `/foundation/<slug>/` under the
 [docsite contract](https://github.com/holos-run/holos.run/blob/main/docs/contract.md). The front matter of the
 page is made from the CUE by `go generate ./...`
-([`cmd/foundation-pages`](https://github.com/holos-run/distro/tree/v0.6.0/cmd/foundation-pages)), and is committed. Do
+([`cmd/foundation-pages`](https://github.com/holos-run/distro/tree/v0.7.0/cmd/foundation-pages)), and is committed. Do
 not edit it by hand. The prose below it is written by hand, in three sections,
 `## What it does`, `## How Holos delivers it` and `## Evidence`. The site
 places the projects and vendors after the first section and the components
