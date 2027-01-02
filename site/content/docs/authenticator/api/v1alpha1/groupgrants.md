@@ -1,7 +1,7 @@
 ---
 description: GroupGrant adds mapped groups to the spec.groupMapping.anyOf allowlist of one Backend in the same namespace.
 source_path: docs/api/v1alpha1/groupgrants.md
-source_ref: v0.24.3
+source_ref: v0.29.0
 source_repo: holos-run/authenticator
 title: GroupGrant
 ---
