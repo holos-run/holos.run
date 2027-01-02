@@ -1,7 +1,7 @@
 ---
 description: Build a local cluster for use with Holos.
 source_path: doc/hugo/v1beta1/topics/local-cluster.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Local Cluster
 weight: 50

@@ -1,6 +1,6 @@
 ---
 source_path: doc/hugo/v1alpha6/glossary.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 summary: This page describes the terms used within the context of Holos.
 title: Glossary

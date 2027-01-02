@@ -1,7 +1,7 @@
 ---
 description: Holos provides values to multiple charts easily and safely.
 source_path: doc/hugo/v1beta1/tutorial/helm-values.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Helm Values
 weight: 40

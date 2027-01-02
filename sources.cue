@@ -19,8 +19,8 @@ package sources
 sources: {
 	holos: {
 		repo:   "holos-run/holos"
-		tag:    "v0.108.2"
-		commit: "3b254866cf04dd72466b24e49586469bc1dfd74e"
+		tag:    "v0.111.0"
+		commit: "867b9a95b28812987dbbaacc8db7381d1f143b7f"
 		docs: [{path: "doc/hugo"}]
 	}
 	distro: {

@@ -2,7 +2,7 @@
 description: Documentation of the holos command line tool, which renders the platform from CUE.
 linkTitle: Holos CLI
 source_path: doc/hugo/_index.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Holos CLI
 weight: 900

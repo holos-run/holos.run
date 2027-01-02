@@ -1,7 +1,7 @@
 ---
 description: Managing Environments - dev, test, stage, prod.
 source_path: doc/hugo/v1beta1/topics/structures/environments.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Environments
 weight: 130

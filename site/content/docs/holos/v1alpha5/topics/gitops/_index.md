@@ -1,7 +1,7 @@
 ---
 description: Managing resources with GitOps.
 source_path: doc/hugo/v1alpha5/topics/gitops/_index.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: GitOps
 weight: 120

@@ -1,7 +1,7 @@
 ---
 description: Learn how Holos integrates software into a holistic platform.
 source_path: doc/hugo/v1alpha5/tutorial/overview.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Overview
 weight: 10

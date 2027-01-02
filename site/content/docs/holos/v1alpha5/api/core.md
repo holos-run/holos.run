@@ -1,7 +1,7 @@
 ---
 description: BuildPlan defines the holos rendering pipeline.
 source_path: doc/hugo/v1alpha5/api/core.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Core Schemas
 weight: 100
@@ -522,7 +522,7 @@ type Transformer struct {
 <a name="Validator"></a>
 ## type [Validator](<https://github.com/holos-run/holos/blob/main/api/core/v1alpha5/types.go#L272-L279>)
 
-Validator validates files. Useful to validate an [Artifact](<#Artifact>) prior to writing it out to the final destination. Holos may execute validators concurrently. See the [validators](<https://holos.run/docs/v1alpha5/tutorial/validators/>) tutorial for an end to end example.
+Validator validates files. Useful to validate an [Artifact](<#Artifact>) prior to writing it out to the final destination. Holos may execute validators concurrently. See the [validators](<https://holos.run/docs/holos/v1alpha5/tutorial/validators/>) tutorial for an end to end example.
 
 ```go
 type Validator struct {

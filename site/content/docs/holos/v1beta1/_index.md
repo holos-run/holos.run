@@ -2,7 +2,7 @@
 description: Documentation of the holos command line tool for the v1beta1 API.
 linkTitle: v1beta1
 source_path: doc/hugo/v1beta1/_index.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Holos CLI v1beta1
 ---

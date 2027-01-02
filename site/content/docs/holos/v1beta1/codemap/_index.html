@@ -2,7 +2,7 @@
 description: 'holos renders Kubernetes manifests from CUE. A v1beta1 platform renders in one process as one graph of tasks: every component compiles in a goroutine, every task joins one platform-wide DAG, and a bounded scheduler runs it. This map shows how that works at holos v0.108.1, from the version switch at the top of the CLI down to the manifest that each render writes.'
 linkTitle: 'Code map: holos v1beta1'
 source_path: doc/hugo/v1beta1/codemap/_index.html
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: 'Code map: holos v1beta1'
 weight: 10
@@ -125,7 +125,8 @@ weight: 10
 <span class="c-tool">-&gt; manifest.Lock</span>      flock on the write-to dir     <span class="c-dim">manifest/lock.go:54</span>
 <span class="c-tool">-&gt; readPrevious</span>       previous holos.manifest.json  <span class="c-dim">engine/manifest.go:69</span>
 <span class="c-tool">-&gt; merge</span>              one graph, canonical IDs      <span class="c-dim">engine/merge.go:53</span>
-<span class="c-tool">-&gt; run</span>                dag.Graph.Run                 <span class="c-ok">rendered &lt;component&gt; in ...</span>
+<span class="c-tool">-&gt; run</span>                dag.Graph.Run, sinks hold     <span class="c-dim">engine/engine.go</span>
+<span class="c-tool">-&gt; unit.write</span>         write the held artifacts      <span class="c-ok">rendered &lt;component&gt; in ...</span>
 <span class="c-tool">-&gt; writeManifest</span>      prune, manifest, sidecar      <span class="c-dim">engine/manifest.go:95</span>
 <span class="c-ok">rendered platform: N tasks, M ran, K reused a run, in 1.2s</span></div>
   </div>

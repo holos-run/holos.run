@@ -1,7 +1,7 @@
 ---
 description: OCI Helm Charts
 source_path: doc/hugo/v1alpha5/topics/oci-helm-charts.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: OCI Helm Charts
 weight: 710

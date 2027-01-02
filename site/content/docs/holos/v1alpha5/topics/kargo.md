@@ -1,7 +1,7 @@
 ---
 description: Kargo
 source_path: doc/hugo/v1alpha5/topics/kargo.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Kargo
 weight: 110

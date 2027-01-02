@@ -1,7 +1,7 @@
 ---
 description: Configuring a Kustomization for each Component.
 source_path: doc/hugo/v1beta1/topics/gitops/flux-kustomization.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Flux Kustomization
 weight: 120

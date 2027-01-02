@@ -1,7 +1,7 @@
 ---
 description: Render component manifests directly from CUE.
 source_path: doc/hugo/v1beta1/tutorial/cue.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: CUE
 weight: 50

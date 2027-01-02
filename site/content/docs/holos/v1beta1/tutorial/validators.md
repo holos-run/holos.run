@@ -1,7 +1,7 @@
 ---
 description: Validate rendered manifests against policy definitions.
 source_path: doc/hugo/v1beta1/tutorial/validators.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Validators
 weight: 60
@@ -348,4 +348,7 @@ You have now seen each kind of task that a component uses: Helm, Resources,
 Kustomize, and Command.  To read more about the tasks and the fields of a
 component, see the [ComponentConfig]({{< relref "../api/author.md#type-componentconfig" >}})
 and [TaskSet]({{< relref "../api/core.md#type-taskset" >}}) reference.
+
+The [Policy]({{< relref "policy.md" >}}) tutorial comes next.  A policy is unified
+with every file of a component, and can add a field as well as check one.
 

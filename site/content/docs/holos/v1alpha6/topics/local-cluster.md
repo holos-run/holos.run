@@ -1,7 +1,7 @@
 ---
 description: Build a local cluster for use with Holos.
 source_path: doc/hugo/v1alpha6/topics/local-cluster.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Local Cluster
 weight: 50
@@ -143,7 +143,7 @@ cd "$tmpdir"
 brew install dnsmasq
 
 cat <<EOF >"$(brew --prefix)/etc/dnsmasq.d/holos.localhost.conf"
-# Refer to https://holos.run/docs/tutorial/local/k3d/
+# Refer to https://holos.run/docs/holos/v1alpha6/topics/local-cluster/
 address=/holos.localhost/127.0.0.1
 EOF
 
