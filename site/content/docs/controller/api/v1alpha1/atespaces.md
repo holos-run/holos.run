@@ -1,7 +1,7 @@
 ---
 description: Atespace declares an atespace in Agent Substrate and its access policy, created, kept and deleted by the platform controller.
 source_path: docs/api/v1alpha1/atespaces.md
-source_ref: v0.33.3
+source_ref: v0.33.5
 source_repo: holos-run/controller
 title: Atespace
 ---

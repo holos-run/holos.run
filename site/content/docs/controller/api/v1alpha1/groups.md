@@ -1,7 +1,7 @@
 ---
 description: Group is the Schema for the groups API.
 source_path: docs/api/v1alpha1/groups.md
-source_ref: v0.33.3
+source_ref: v0.33.5
 source_repo: holos-run/controller
 title: Group
 ---

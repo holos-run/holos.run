@@ -1,7 +1,7 @@
 ---
 description: The custom resources of API version v1alpha1.
 source_path: docs/api/v1alpha1/_index.md
-source_ref: v0.33.3
+source_ref: v0.33.5
 source_repo: holos-run/controller
 title: v1alpha1
 ---

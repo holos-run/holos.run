@@ -1,7 +1,7 @@
 ---
 description: Repository declares a Quay repository in a managed Organization, created and kept in sync by the platform controller.
 source_path: docs/api/v1alpha1/repositories.md
-source_ref: v0.33.3
+source_ref: v0.33.5
 source_repo: holos-run/controller
 title: Repository
 ---
@@ -91,7 +91,7 @@ kept in sync by the platform controller.
 
 **Type:** `object`\
 **Required:** no\
-**Description:** Webhook configures an optional repo_push notification on the repository. When omitted, the controller removes any webhook notification it owns.
+**Description:** Webhook configures an optional repo_push notification on the repository. When omitted, the controller removes any webhook notification it owns. Quay stops a notification after three failed deliveries in a row, retries included; the controller starts it again the next time it reconciles the Repository, at most 30 minutes later with webhook.urlSecretRef.
 
 ## `spec.webhook.url`
 
