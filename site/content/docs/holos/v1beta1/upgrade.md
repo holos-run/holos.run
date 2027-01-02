@@ -2,7 +2,7 @@
 description: Move a v1alpha5 or v1alpha6 platform to v1beta1, then migrate its components one at a time.
 linkTitle: Upgrade
 source_path: doc/hugo/v1beta1/upgrade.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Upgrade to v1beta1
 weight: 5
@@ -751,9 +751,9 @@ deploy/holos.manifest.json.sha256 linguist-generated
 
 ## Pruning
 
-After all tasks succeed, holos deletes each file that the previous manifest
+After all tasks succeed, holos writes the rendered files, then deletes each file that the previous manifest
 lists for a selected component and that this render does not write.  Then it
-removes the directories that are empty.  A failed render prunes nothing.  The
+removes the directories that are empty.  A render in which a task fails writes and prunes nothing.  The
 last line counts the pruned files:
 
 ```text
@@ -926,6 +926,17 @@ only in case gives a hint:
 could not compile component x: component components/x: holos.spec.artifacts: unknown field "artifacts" in TaskSetSpec (components/x/x.cue:7:8)
 component components/x: holos.Spec: unknown field "Spec" in TaskSet (did you mean "spec"?) (components/x/x.cue:6:2)
 ```
+
+**An unknown field in a component of the platform.**  Holos v0.110.0
+and later refuse it.  An older one ignores it.  Remove the field, or put it in
+`parameters` or `annotations`:
+
+```text
+holos.spec.components.app.owner: unknown field "owner" in Component (platform/platform.cue:9:3)
+```
+
+If the platform is closed by `core.#Platform`, CUE finds the field.  To set
+`policyMode` there, [add the schemas](#add-the-v1beta1-schemas) of v0.110.0 or later.
 
 Run `holos render platform --help` for a summary of the counts, the
 manifest, pruning and `--no-prune`.

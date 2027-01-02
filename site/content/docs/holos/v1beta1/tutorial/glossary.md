@@ -1,6 +1,6 @@
 ---
 source_path: doc/hugo/v1beta1/tutorial/glossary.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 summary: This page describes the terms used within the context of Holos. The terms of the distribution built on Holos, such as sites, clusters and variants, are in the distro glossary, which this page does not repeat.
 title: Glossary
@@ -22,7 +22,8 @@ See [TaskSet]({{< relref "../api/core.md#type-taskset" >}}).
 ## Task
 
 A Task is the single unit of work in a TaskSet. Its kind says what it does:
-`Resources`, `Helm`, `File`, `Kustomize`, `Join`, `Command` or `Artifact`.
+`Resources`, `Data`, `Helm`, `File`, `Kustomize`, `Join`, `Command` or
+`Artifact`.
 A task names the tasks it needs in `dependsOn`, which makes the order explicit.
 A Task replaces the Generator, Transformer and Validator of v1alpha6, and a
 validator is a `Command` task that takes inputs and writes no output.

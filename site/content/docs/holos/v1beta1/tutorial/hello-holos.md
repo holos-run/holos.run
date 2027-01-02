@@ -1,7 +1,7 @@
 ---
 description: Configure a simple Hello World service with Holos.
 source_path: doc/hugo/v1beta1/tutorial/hello-holos.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Hello Holos
 weight: 30

@@ -2,7 +2,7 @@
 description: Holos compared to other tools
 linkTitle: Comparison
 source_path: doc/hugo/v1beta1/topics/comparison.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Holos compared to other tools
 weight: 40

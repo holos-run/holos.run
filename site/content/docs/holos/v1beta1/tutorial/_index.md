@@ -1,7 +1,7 @@
 ---
 description: Take a guided tour of Holos features with our tutorial.
 source_path: doc/hugo/v1beta1/tutorial/_index.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Tutorial
 weight: 800

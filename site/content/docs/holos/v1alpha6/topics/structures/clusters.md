@@ -1,7 +1,7 @@
 ---
 description: Managing clusters - management and workload sets.
 source_path: doc/hugo/v1alpha6/topics/structures/clusters.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Clusters
 weight: 100

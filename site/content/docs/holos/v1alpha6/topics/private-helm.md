@@ -1,7 +1,7 @@
 ---
 description: Private Helm Repositories
 source_path: doc/hugo/v1alpha6/topics/private-helm.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Private Helm
 weight: 700

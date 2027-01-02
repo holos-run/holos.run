@@ -2,7 +2,7 @@
 description: 'A task that sets dedupe: true shares one run with every task of the render that has the same identity. The first task runs. The others wait and take a copy of its output. Since holos v0.108.0 dedupe is opt-in: every task runs alone unless it asks to share.'
 linkTitle: Optional task dedupe
 source_path: doc/hugo/v1beta1/codemap/dedupe.html
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Optional task dedupe
 weight: 70
@@ -173,7 +173,7 @@ weight: 70
     <dt>kind</dt><dd>The task kind, such as <code>Helm</code>. Two kinds never collide on the same options.</dd>
     <dt>options</dt><dd>The kind-specific object from the exported task JSON, picked by
     <code>optionsField</code> (<code>engine/identity.go:33-39</code>): <code>resources</code>,
-    <code>helm</code>, <code>file</code>, <code>kustomize</code> or <code>join</code>. The engine
+    <code>data</code>, <code>helm</code>, <code>file</code>, <code>kustomize</code> or <code>join</code>. The engine
     decodes the export with <code>identity.Decode</code>, which uses
     <code>json.Decoder.UseNumber</code> (<code>engine/compile.go:236</code>).</dd>
     <dt>inputs</dt><dd>An ordered list of <code>identity.Input</code> pairs,
@@ -221,6 +221,7 @@ weight: 70
       <tr><td><code>Join</code></td><td>The <code>join</code> object.</td><td>Each declared input
       in declared order. Order matters: a join of <code>b, a</code> differs from <code>a, b</code>.</td></tr>
       <tr><td><code>Resources</code></td><td>The <code>resources</code> object.</td><td>None.</td></tr>
+      <tr><td><code>Data</code></td><td>The <code>data</code> object.</td><td>None.</td></tr>
       <tr><td><code>Command</code></td><td colspan="2">No computed identity. Returns
       <code>notHermeticError</code>: a command may read any file and the network.</td></tr>
       <tr><td><code>Artifact</code>, other</td><td colspan="2">Always runs alone.</td></tr>

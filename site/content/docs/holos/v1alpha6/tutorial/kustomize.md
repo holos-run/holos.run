@@ -1,7 +1,7 @@
 ---
 description: Holos makes it easy to Kustomize configuration.
 source_path: doc/hugo/v1alpha6/tutorial/kustomize.md
-source_ref: v0.108.2
+source_ref: v0.111.0
 source_repo: holos-run/holos
 title: Kustomize
 weight: 45
